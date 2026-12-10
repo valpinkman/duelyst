@@ -476,6 +476,7 @@ async function pinnedGame(page, ctx) {
       const factions = gs.getPlayers().map((p) => gs.getGeneralForPlayer(p).factionId);
       await PackageManager.getInstance().loadGamePackageWithoutActivation(factions);
       window.__visPinnedGame = true;
+      window.__visLiveMulligan = false;
       await seam.App._startGame();
     },
     [ctx.game.session, ctx.game.userId],
@@ -491,9 +492,22 @@ async function pinnedGame(page, ctx) {
  * A live practice game held at the mulligan (#103): the choose-hand dialog
  * and my profile preview are the game screen's own DOM, and the canvas under
  * them is hidden in the .dom image, so the dialog row gates even though the
- * hand is random. Leaves to the main menu, which the next row starts from.
+ * hand is random. Both live rows share one game: a second practice game
+ * cannot start while the first is still in battle, so a row that finds the
+ * mulligan already up captures it as is. The pinned rows after them reset the
+ * session themselves.
  */
 const liveMulligan = async (page) => {
+  const up = await page.evaluate(
+    () =>
+      window.__visLiveMulligan === true &&
+      window.SDK.GameSession.getInstance().isNew() &&
+      document.querySelector('#app-game-choose-hand') != null,
+  );
+  if (up) {
+    await page.mouse.move(2, 2);
+    return;
+  }
   await mainMenu(page);
   await inApp(page, (seam) => seam.App.showPlay(window.SDK.PlayModes.Practice));
   await page.locator('li.deck-preview.f1.starter').click();
@@ -505,6 +519,7 @@ const liveMulligan = async (page) => {
   await page.getByText(/choose starting hand/i).waitFor({ timeout: 60_000 });
   await page.evaluate(() => {
     window.__visPinnedGame = false;
+    window.__visLiveMulligan = true;
   });
   await page.mouse.move(2, 2);
 };
