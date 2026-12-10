@@ -1,0 +1,10 @@
+services:
+  api:
+    ports: !override
+      - 3300:3000
+  game:
+    ports: !override
+      - 8001:8001
+  sp:
+    ports: !override
+      - 8000:8000

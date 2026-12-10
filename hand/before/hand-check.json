@@ -1,0 +1,197 @@
+{
+  "build": "before-037d4fd7",
+  "users": {
+    "a": "n89amxgv78gd",
+    "b": "n89bmxgv7opl"
+  },
+  "results": [
+    {
+      "item": "a. main notification top-left",
+      "ok": true,
+      "details": {
+        "box": {
+          "x": 15,
+          "y": 15,
+          "width": 240.109375,
+          "height": 44
+        }
+      }
+    },
+    {
+      "item": "a. entrance animation present",
+      "ok": true,
+      "details": {
+        "anim": [
+          "showTopRightNotificationContent",
+          "running:showTopRightNotificationContent"
+        ]
+      }
+    },
+    {
+      "item": "a. X dismisses",
+      "ok": true,
+      "details": {
+        "domRows": 0,
+        "collection": 0
+      }
+    },
+    {
+      "item": "b. invite listed after main notifications",
+      "ok": true,
+      "details": {
+        "order": [
+          "Hand check: main after invite",
+          "hand-invite wants to be your buddy Accept"
+        ]
+      }
+    },
+    {
+      "item": "b. CTA calls acceptCTAForNotification, ctaClicked, removed",
+      "ok": true,
+      "details": {
+        "calls": 1,
+        "ctaClicked": true,
+        "sameModel": true,
+        "invitesLeft": 0,
+        "inviteDom": 0
+      }
+    },
+    {
+      "item": "c. quest banner centred",
+      "ok": true,
+      "details": {
+        "box": {
+          "x": 340,
+          "y": 270,
+          "width": 600,
+          "height": 180
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        }
+      }
+    },
+    {
+      "item": "c. auto-dismiss after duration with fade",
+      "ok": true,
+      "details": {
+        "durationS": 4,
+        "fadeS": 0.3,
+        "goneAfterMs": 4319,
+        "fadeSamples": [
+          {
+            "t": 2856,
+            "op": 0.956773
+          },
+          {
+            "t": 2881,
+            "op": 0.885257
+          },
+          {
+            "t": 2908,
+            "op": 0.785357
+          },
+          {
+            "t": 2934,
+            "op": 0.664433
+          },
+          {
+            "t": 2960,
+            "op": 0.531395
+          },
+          {
+            "t": 2986,
+            "op": 0.390928
+          }
+        ],
+        "lastSample": {
+          "t": 3119,
+          "op": null
+        }
+      }
+    },
+    {
+      "item": "c. quest dismiss button works",
+      "ok": true,
+      "details": {
+        "collection": 0
+      }
+    },
+    {
+      "item": "d. bubble bottom-right",
+      "ok": true,
+      "details": {
+        "box": {
+          "x": 1072.125,
+          "y": 516,
+          "width": 162.875,
+          "height": 44
+        }
+      }
+    },
+    {
+      "item": "d. message auto-dismiss after preview duration",
+      "ok": true,
+      "details": {
+        "durationS": 5,
+        "goneAfterMs": 5325
+      }
+    },
+    {
+      "item": "d. 4 messages keep only 3",
+      "ok": true,
+      "details": {
+        "shown": [
+          "Cap message 2",
+          "Cap message 3",
+          "Cap message 4"
+        ]
+      }
+    },
+    {
+      "item": "e. real message from B shows a bubble on the main menu",
+      "ok": true,
+      "details": {
+        "realFrom": "-P8SWGG3xzOEUHInlSzu",
+        "bId": "-P8SWGG3xzOEUHInlSzu",
+        "onMainMenu": true
+      }
+    },
+    {
+      "item": "d. clicking a buddy bubble opens buddy list with that buddy selected",
+      "ok": true,
+      "details": {
+        "listOpen": true,
+        "activeRows": [
+          "n89bmxgv7opl"
+        ]
+      }
+    },
+    {
+      "item": "d. WATCH fires start_replay, does not open buddy list",
+      "ok": true,
+      "details": {
+        "calls": [
+          {
+            "name": "start_replay",
+            "payload": {
+              "gameId": "hand-game-id",
+              "userId": "-P8SWGG3xzOEUHInlSzu"
+            }
+          }
+        ],
+        "buddyListOpen": false,
+        "modal": null
+      }
+    },
+    {
+      "item": "f. zero console/page errors",
+      "ok": true,
+      "details": {
+        "console": [],
+        "page": []
+      }
+    }
+  ]
+}

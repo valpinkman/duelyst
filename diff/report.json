@@ -1,0 +1,62 @@
+{
+  "threshold": 0.1,
+  "maxDiff": 0.5,
+  "maxDiffDom": 0.05,
+  "rows": [
+    {
+      "name": "02-MainMenuItemView.dom",
+      "percent": 0.52734375,
+      "changed": 4860,
+      "sizeChanged": false,
+      "noise": 0.52734375,
+      "limit": 1.0546875,
+      "fail": false
+    },
+    {
+      "name": "02-MainMenuItemView",
+      "percent": 0.5519748263888888,
+      "changed": 5087,
+      "sizeChanged": false,
+      "noise": 1.7075737847222223,
+      "limit": 3.4151475694444446,
+      "fail": false
+    },
+    {
+      "name": "03-NotificationsShell.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "03-NotificationsShell",
+      "percent": 0.21126302083333334,
+      "changed": 1947,
+      "sizeChanged": false,
+      "noise": 0.5932074652777778,
+      "limit": 1.1864149305555556,
+      "fail": false
+    },
+    {
+      "name": "09-BuddiesShell.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "09-BuddiesShell",
+      "percent": 0.20247395833333331,
+      "changed": 1866,
+      "sizeChanged": false,
+      "noise": 0.06098090277777778,
+      "limit": 0.5,
+      "fail": false
+    }
+  ],
+  "failures": 0
+}
