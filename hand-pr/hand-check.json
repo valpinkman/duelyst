@@ -1,0 +1,816 @@
+{
+  "results": {
+    "g_ai_glhf": {
+      "ok": true,
+      "text": "GLHF",
+      "bubbleBox": {
+        "x": 107.5,
+        "y": 95.5,
+        "width": 170,
+        "height": 74.28125
+      },
+      "opponentPortraitBox": [
+        13,
+        -4,
+        145,
+        148
+      ]
+    },
+    "a_panels": {
+      "ok": false,
+      "deckUnderHand": true,
+      "mine": {
+        "id": "app-game-player2",
+        "classes": "player my-player",
+        "transform": "translate(-1.25rem, 0.05rem)",
+        "name": "You",
+        "hp": "25",
+        "mana": "3 / 3",
+        "icons": [
+          "full",
+          "full",
+          "full",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive"
+        ],
+        "hand": "5 / 6",
+        "deck": "22 / 40",
+        "deckStyle": "transform: translate(4.55rem, 65.3rem);",
+        "handVis": {
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "box": [
+            915,
+            59,
+            108,
+            44
+          ]
+        },
+        "deckVis": {
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "box": [
+            33,
+            654,
+            124,
+            37
+          ]
+        },
+        "portraitStyle": "background-image: url()",
+        "portraitBox": [
+          1123,
+          -4,
+          145,
+          148
+        ],
+        "connection": false
+      },
+      "opp": {
+        "id": "app-game-player1",
+        "classes": "player opponent-player current-player",
+        "transform": "translate(1.25rem, 0.05rem)",
+        "name": "Argeon Highmayne",
+        "hp": "25",
+        "mana": "2 / 2",
+        "icons": [
+          "full",
+          "full",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive"
+        ],
+        "hand": "1 / 6",
+        "deck": "13 / 40",
+        "deckStyle": "",
+        "handVis": {
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "box": [
+            257,
+            59,
+            108,
+            44
+          ]
+        },
+        "deckVis": {
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "box": [
+            371,
+            49,
+            125,
+            46
+          ]
+        },
+        "portraitStyle": "background-image: url()",
+        "portraitBox": [
+          13,
+          -4,
+          145,
+          148
+        ],
+        "connection": false
+      },
+      "sdk": {
+        "myTurn": false,
+        "turn": 0,
+        "me": {
+          "mana": 3,
+          "max": 3,
+          "hp": 25,
+          "deck": 22,
+          "hand": 5
+        },
+        "opp": {
+          "hp": 25,
+          "mana": 0,
+          "max": 2
+        },
+        "handCards": [
+          {
+            "i": 0,
+            "name": "Sunstone Bracers",
+            "cost": 0,
+            "unit": 6
+          },
+          {
+            "i": 1,
+            "name": "True Strike",
+            "cost": 1,
+            "unit": 4
+          },
+          {
+            "i": 2,
+            "name": "Primus Shieldmaster",
+            "cost": 4,
+            "unit": 3
+          },
+          {
+            "i": 3,
+            "name": "Lysian Brawler",
+            "cost": 4,
+            "unit": 3
+          },
+          {
+            "i": 4,
+            "name": "War Surge",
+            "cost": 2,
+            "unit": 4
+          },
+          null
+        ]
+      }
+    },
+    "b_hover_portrait": {
+      "ok": true,
+      "opp": {
+        "before": {
+          "cls": "player opponent-player current-player",
+          "hand": "1",
+          "deck": "0"
+        },
+        "during": {
+          "cls": "player opponent-player current-player show-player-details",
+          "hand": "1",
+          "deck": "1",
+          "deckText": "13 / 40"
+        },
+        "after": {
+          "cls": "player opponent-player current-player",
+          "deck": "0"
+        }
+      },
+      "mineDeckVis": {
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "box": [
+          33,
+          654,
+          124,
+          37
+        ]
+      },
+      "before": {
+        "cls": "player my-player",
+        "hand": {
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "box": [
+            915,
+            59,
+            108,
+            44
+          ]
+        }
+      },
+      "during": {
+        "cls": "player my-player show-player-details",
+        "hand": "5 / 6",
+        "deck": "22 / 40",
+        "handVis": {
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "box": [
+            915,
+            59,
+            108,
+            44
+          ]
+        }
+      },
+      "after": {
+        "cls": "player my-player",
+        "hand": {
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "0",
+          "box": [
+            915,
+            59,
+            108,
+            44
+          ]
+        }
+      },
+      "showPref": false
+    },
+    "c_mana_cost_and_play": {
+      "sdk": {
+        "myTurn": true,
+        "turn": 1,
+        "me": {
+          "mana": 3,
+          "max": 3,
+          "hp": 25,
+          "deck": 22,
+          "hand": 5
+        },
+        "opp": {
+          "hp": 25,
+          "mana": 0,
+          "max": 2
+        },
+        "handCards": [
+          {
+            "i": 0,
+            "name": "Sunstone Bracers",
+            "cost": 0,
+            "unit": 6
+          },
+          {
+            "i": 1,
+            "name": "True Strike",
+            "cost": 1,
+            "unit": 4
+          },
+          {
+            "i": 2,
+            "name": "Primus Shieldmaster",
+            "cost": 4,
+            "unit": 3
+          },
+          {
+            "i": 3,
+            "name": "Lysian Brawler",
+            "cost": 4,
+            "unit": 3
+          },
+          {
+            "i": 4,
+            "name": "War Surge",
+            "cost": 2,
+            "unit": 4
+          },
+          null
+        ]
+      },
+      "slots": [
+        {
+          "x": 265.4999999999998,
+          "y": 643.5000000000002,
+          "card": "Sunstone Bracers"
+        },
+        {
+          "x": 399.4130434782612,
+          "y": 643.5,
+          "card": "True Strike"
+        },
+        {
+          "x": 533.3260869565221,
+          "y": 643.5,
+          "card": "Primus Shieldmaster"
+        },
+        {
+          "x": 667.2391304347826,
+          "y": 643.4999999999999,
+          "card": "Lysian Brawler"
+        },
+        {
+          "x": 801.1521739130442,
+          "y": 643.5000000000002,
+          "card": "War Surge"
+        },
+        {
+          "x": 935.0652173913044,
+          "y": 643.5,
+          "card": null
+        }
+      ],
+      "hoverUnaffordable": {
+        "card": {
+          "i": 2,
+          "name": "Primus Shieldmaster",
+          "cost": 4,
+          "unit": 3
+        },
+        "shell": {
+          "inspecting": "Primus Shieldmaster",
+          "selected": null
+        },
+        "panel": [
+          "invalid",
+          "invalid",
+          "invalid",
+          "inactive invalid",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive"
+        ]
+      },
+      "afterLeave": [
+        "full",
+        "full",
+        "full",
+        "inactive",
+        "inactive",
+        "inactive",
+        "inactive",
+        "inactive",
+        "inactive"
+      ],
+      "hoverAffordable": {
+        "card": {
+          "i": 1,
+          "name": "True Strike",
+          "cost": 1,
+          "unit": 4
+        },
+        "shell": {
+          "inspecting": "True Strike",
+          "selected": null
+        },
+        "panel": [
+          "full",
+          "full",
+          "select",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive"
+        ]
+      },
+      "selected": {
+        "shell": {
+          "inspecting": null,
+          "selected": null
+        },
+        "panel": [
+          "full",
+          "full",
+          "full",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive"
+        ]
+      },
+      "play": {
+        "played": {
+          "name": "True Strike",
+          "pos": {
+            "x": 3,
+            "y": 3
+          }
+        },
+        "before": {
+          "mana": "3 / 3",
+          "hand": "5 / 6",
+          "deck": "22 / 40",
+          "icons": [
+            "full",
+            "full",
+            "full",
+            "inactive",
+            "inactive",
+            "inactive",
+            "inactive",
+            "inactive",
+            "inactive"
+          ]
+        },
+        "after": {
+          "mana": "2 / 3",
+          "hand": "4 / 6",
+          "deck": "22 / 40",
+          "icons": [
+            "full",
+            "full",
+            "empty",
+            "inactive",
+            "inactive",
+            "inactive",
+            "inactive",
+            "inactive",
+            "inactive"
+          ]
+        },
+        "sdkAfter": {
+          "myTurn": true,
+          "turn": 1,
+          "me": {
+            "mana": 2,
+            "max": 3,
+            "hp": 25,
+            "deck": 22,
+            "hand": 4
+          },
+          "opp": {
+            "hp": 25,
+            "mana": 0,
+            "max": 2
+          },
+          "handCards": [
+            {
+              "i": 0,
+              "name": "Sunstone Bracers",
+              "cost": 0,
+              "unit": 6
+            },
+            null,
+            {
+              "i": 2,
+              "name": "Primus Shieldmaster",
+              "cost": 4,
+              "unit": 3
+            },
+            {
+              "i": 3,
+              "name": "Lysian Brawler",
+              "cost": 4,
+              "unit": 3
+            },
+            {
+              "i": 4,
+              "name": "War Surge",
+              "cost": 2,
+              "unit": 4
+            },
+            null
+          ]
+        }
+      },
+      "ok": false
+    },
+    "d_end_turn": {
+      "ok": true,
+      "before": {
+        "mine": "2 / 3",
+        "mineDeck": "22 / 40",
+        "mineHand": "4 / 6",
+        "oppHand": "1 / 6",
+        "oppMana": "0 / 2"
+      },
+      "during": {
+        "mine": "player my-player",
+        "opp": "player opponent-player current-player"
+      },
+      "back": {
+        "mine": "4 / 4",
+        "icons": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive"
+        ],
+        "mineDeck": "21 / 40",
+        "mineHand": "5 / 6",
+        "oppMana": "3 / 3",
+        "oppIcons": [
+          "full",
+          "full",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive",
+          "inactive"
+        ],
+        "oppHand": "2 / 6",
+        "oppDeck": "11 / 40"
+      },
+      "sdk": {
+        "myTurn": true,
+        "turn": 3,
+        "me": {
+          "mana": 4,
+          "max": 4,
+          "hp": 25,
+          "deck": 21,
+          "hand": 5
+        },
+        "opp": {
+          "hp": 25,
+          "mana": 3,
+          "max": 3
+        },
+        "handCards": [
+          {
+            "i": 0,
+            "name": "Sunstone Bracers",
+            "cost": 0,
+            "unit": 6
+          },
+          {
+            "i": 1,
+            "name": "Stormmetal Golem",
+            "cost": 6,
+            "unit": 3
+          },
+          {
+            "i": 2,
+            "name": "Primus Shieldmaster",
+            "cost": 4,
+            "unit": 3
+          },
+          {
+            "i": 3,
+            "name": "Lysian Brawler",
+            "cost": 4,
+            "unit": 3
+          },
+          {
+            "i": 4,
+            "name": "War Surge",
+            "cost": 2,
+            "unit": 4
+          },
+          null
+        ]
+      }
+    },
+    "e_general_hp": {
+      "ok": true,
+      "sdkHp": {
+        "mine": 23,
+        "opp": 23
+      },
+      "shown": {
+        "mine": "23",
+        "opp": "23"
+      },
+      "log": [
+        {
+          "t": 0,
+          "sdkHp": [
+            25,
+            25
+          ],
+          "shown": {
+            "mine": "25",
+            "opp": "25"
+          }
+        },
+        "moved",
+        "no attack: me 8,2 them 4,2",
+        {
+          "t": 1,
+          "sdkHp": [
+            25,
+            25
+          ],
+          "shown": {
+            "mine": "25",
+            "opp": "25"
+          }
+        },
+        "moved",
+        "no attack: me 8,2 them 4,2",
+        {
+          "t": 2,
+          "sdkHp": [
+            25,
+            25
+          ],
+          "shown": {
+            "mine": "25",
+            "opp": "25"
+          }
+        },
+        "moved",
+        "no attack: me 8,2 them 5,2",
+        {
+          "t": 3,
+          "sdkHp": [
+            25,
+            25
+          ],
+          "shown": {
+            "mine": "25",
+            "opp": "25"
+          }
+        },
+        "moved",
+        "no attack: me 8,2 them 5,2",
+        {
+          "t": 4,
+          "sdkHp": [
+            25,
+            25
+          ],
+          "shown": {
+            "mine": "25",
+            "opp": "25"
+          }
+        },
+        "moved",
+        "no attack: me 8,2 them 5,1",
+        {
+          "t": 5,
+          "sdkHp": [
+            25,
+            25
+          ],
+          "shown": {
+            "mine": "25",
+            "opp": "25"
+          }
+        },
+        "moved",
+        "no attack: me 8,2 them 5,1",
+        {
+          "t": 6,
+          "sdkHp": [
+            23,
+            23
+          ],
+          "shown": {
+            "mine": "23",
+            "opp": "23"
+          }
+        }
+      ]
+    },
+    "f_portrait_clicks": {
+      "ok": true,
+      "myOpen": true,
+      "emotes": 10,
+      "oppOpen": true,
+      "oppText": "Mute"
+    },
+    "h_resize": {
+      "ok": false,
+      "rows": [
+        {
+          "vp": {
+            "width": 1600,
+            "height": 900
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "width": 1600,
+            "height": 900
+          },
+          "mine": {
+            "transform": "translate(-9.25rem, 4.55rem)",
+            "portrait": [
+              1363,
+              41,
+              145,
+              148
+            ],
+            "deck": [
+              153,
+              807,
+              124,
+              37
+            ],
+            "deckStyle": "transform: translate(24.55rem, 76.1rem);"
+          },
+          "opp": {
+            "transform": "translate(9.25rem, 4.55rem)",
+            "portrait": [
+              93,
+              41,
+              145,
+              148
+            ]
+          }
+        },
+        {
+          "vp": {
+            "width": 1024,
+            "height": 640
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720
+          },
+          "mine": {
+            "transform": "translate(-1.25rem, 0.05rem)",
+            "portrait": [
+              1123,
+              -4,
+              145,
+              148
+            ],
+            "deck": [
+              33,
+              654,
+              124,
+              37
+            ],
+            "deckStyle": "transform: translate(4.55rem, 65.3rem);"
+          },
+          "opp": {
+            "transform": "translate(1.25rem, 0.05rem)",
+            "portrait": [
+              13,
+              -4,
+              145,
+              148
+            ]
+          }
+        },
+        {
+          "vp": {
+            "width": 1280,
+            "height": 720
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720
+          },
+          "mine": {
+            "transform": "translate(-1.25rem, 0.05rem)",
+            "portrait": [
+              1123,
+              -4,
+              145,
+              148
+            ],
+            "deck": [
+              33,
+              654,
+              124,
+              37
+            ],
+            "deckStyle": "transform: translate(4.55rem, 65.3rem);"
+          },
+          "opp": {
+            "transform": "translate(1.25rem, 0.05rem)",
+            "portrait": [
+              13,
+              -4,
+              145,
+              148
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "errorsByStep": {},
+  "allConsoleErrors": []
+}
