@@ -540,6 +540,11 @@ $major-size: 100% - $minor-size * 2;
 
 	.player {
 		@include fillParent();
+		// shells/game_player_shell.ts: the component's own box sits between
+		// .player and the markup it renders (#99)
+		duelyst-game-player {
+			display: contents;
+		}
 		.hand {
 			position: absolute;
 			top: 6.2rem;

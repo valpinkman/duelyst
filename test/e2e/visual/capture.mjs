@@ -382,7 +382,7 @@ const playerPanel = (page, which) =>
 
 /**
  * A general's popover opened by a click on its portrait, which both sides of
- * the popover port (#94) handle in game_player.ts.
+ * the popover port (#94) handle in game_player_shell.ts.
  */
 const playerPopover = (which) => async (page) => {
   await practiceGame(page);
@@ -413,6 +413,30 @@ const emoteBubble = (emote) => async (page) => {
   );
   await page.waitForSelector('.player-popover.my-player .emote-region > .emote.active');
 };
+
+/**
+ * The player panels themselves (#99): the board at the start of my first
+ * turn, with the mouse off both portraits, or hovering mine, which shows the
+ * hand and deck counts.
+ */
+const playerPanels =
+  ({ hover = false } = {}) =>
+  async (page) => {
+    await practiceGame(page);
+    await page.mouse.click(2, 2);
+    if (hover) await page.locator('.player.my-player .general-portrait').first().hover();
+    else await page.mouse.move(2, 2);
+  };
+
+const leavePlayerPanels = (page) => page.mouse.move(2, 2);
+
+// what a panel shows, not its `.deck`, which game_player_shell.ts moves under
+// the hand for my player, nor the (display: contents) component box
+const panelParts = (which, parts = '.user-details, .hand, .mana, .general-portrait') =>
+  parts
+    .split(', ')
+    .map((part) => `.player.${which} ${part}`)
+    .join(', ');
 
 const leaveEmoteBubble = (page) =>
   inApp(page, () => {
@@ -554,6 +578,31 @@ export const SCREENS = [
     go: emoteBubble('Faction1Taunt'),
     leave: leaveEmoteBubble,
     clip: '.player-popover.my-player .emote-region > .emote',
+  },
+  {
+    name: 'GamePlayerShell-mine',
+    game: true,
+    go: playerPanels(),
+    clip: panelParts('my-player'),
+  },
+  {
+    name: 'GamePlayerShell-mine-deck',
+    game: true,
+    go: playerPanels(),
+    clip: '.player.my-player .deck',
+  },
+  {
+    name: 'GamePlayerShell-mine-hover',
+    game: true,
+    go: playerPanels({ hover: true }),
+    leave: leavePlayerPanels,
+    clip: panelParts('my-player'),
+  },
+  {
+    name: 'GamePlayerShell-opponent',
+    game: true,
+    go: playerPanels(),
+    clip: panelParts('opponent-player', '.user-details, .hand, .deck, .mana, .general-portrait'),
   },
 ];
 

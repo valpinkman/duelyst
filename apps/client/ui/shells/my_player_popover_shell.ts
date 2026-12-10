@@ -4,7 +4,7 @@
  * Marionette shell for my general's <duelyst-player-popover>, the emote
  * picker (docs/BACKBONE_REMOVAL_PLAN.md §3.3, issue #94).
  *
- * game_player.ts shows this in its `.popover-region` for my own player (both
+ * game_player_shell.ts shows this in its `.popover-region` for my own player (both
  * players in sandbox), calls show() when the general's portrait is clicked,
  * and game.ts calls showEmote() for an AI's emote. The shell keeps the old
  * layout's class names, which game.scss positions; the element inside is
@@ -133,7 +133,7 @@ var MyPlayerPopoverShell = Backbone.Marionette.ItemView.extend({
 
   /* endregion LIFECYCLE */
 
-  /* region API (game_player.ts, game.ts) */
+  /* region API (game_player_shell.ts, game.ts) */
 
   show: function () {
     this.stopShowingEmote();
