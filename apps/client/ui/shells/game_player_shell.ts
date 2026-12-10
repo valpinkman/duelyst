@@ -30,6 +30,7 @@ var CONFIG = require('@duelyst/common/config');
 var EventBus = require('@duelyst/common/eventbus');
 var EVENTS = require('@duelyst/common/event_types');
 var SDK = require('@duelyst/sdk');
+var RSX = require('@duelyst/data/resources');
 var UtilsPosition = require('@duelyst/common/utils/utils_position');
 var UtilsEngine = require('@duelyst/common/utils/utils_engine');
 var i18next = require('i18next');
@@ -347,14 +348,24 @@ var GamePlayerShell = Backbone.Marionette.ItemView.extend({
   /* region BINDING */
 
   /**
-   * What the template's generalPortraitHexImageForGeneralId helper resolved:
-   * nothing. The layout's `generalId` template helper reached Handlebars as a
-   * function, not its value, so the card lookup missed and the portrait
-   * rendered `url()` - the general shows on the game canvas. Kept, so the
-   * panel looks as it did.
+   * The general's portrait, as the old template resolved it: the layout's
+   * `generalId` helper (the general in play when it has a portrait, else the
+   * player's setup general), then generalPortraitHexImageForGeneralId and
+   * imageForResourceScale.
    */
   _portrait: function () {
-    return '';
+    var gameSession = SDK.GameSession.getInstance();
+    var general = this.getGeneral();
+    var generalId =
+      general != null && general.getPortraitHexResource() != null
+        ? general.getId()
+        : gameSession.getPlayerSetupDataForPlayerId(this.model.get('playerId')).generalId;
+    var generalCard = SDK.GameSession.getCardCaches().getCardById(generalId);
+    var portraitHexResource = generalCard != null && generalCard.getPortraitHexResource();
+    var path = portraitHexResource && portraitHexResource.img;
+    return typeof path === 'string'
+      ? RSX.getResourcePathForScale(path, CONFIG.resourceScaleCSS)
+      : '';
   },
 
   /**

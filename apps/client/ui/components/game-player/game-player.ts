@@ -61,7 +61,7 @@ export class GamePlayer extends LitElement {
   declare manaCount: Count;
   declare manaMax: Count;
   declare manaIcons: ManaIcon[];
-  /** the portrait image URL, already scaled; '' renders `url()` */
+  /** the general's portrait-hex image URL, already scaled for the resource scale */
   declare portrait: string;
   declare hp: Count;
   /** null when it does not apply (single player, spectating, my own panel) */

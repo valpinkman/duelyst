@@ -43,9 +43,9 @@ function shape(node: Node): any {
 }
 
 /** The old template, then what the layout's binds did to it with jQuery. */
-function oldShape(bind: (host: HTMLElement) => void = () => {}) {
+function oldShape(bind: (host: HTMLElement) => void = () => {}, portraitId?: string) {
   const host = document.createElement('div');
-  host.innerHTML = Handlebars.compile(OLD)({ generalId: () => 'unused' });
+  host.innerHTML = Handlebars.compile(OLD)({ generalId: portraitId });
   bind(host);
   return [...host.childNodes].map(shape).filter((c) => c != null);
 }
@@ -71,9 +71,10 @@ describe('<duelyst-game-player> (#99)', () => {
       resources: { en: { translation: { battle: require(`${LOCALES}/battle.json`) } } },
     });
     Handlebars.registerHelper('localize', (key: string) => i18next.t(key));
-    // the helpers the old template called: the portrait lookup got the
-    // `generalId` template helper itself, a function, and found nothing
-    Handlebars.registerHelper('generalPortraitHexImageForGeneralId', () => undefined);
+    // the helpers the old template called, standing in for the card lookup
+    Handlebars.registerHelper('generalPortraitHexImageForGeneralId', (id: unknown) =>
+      id === 'f1' ? 'resources/generals/general_portrait_image_hex_f1.png' : undefined,
+    );
     Handlebars.registerHelper('imageForResourceScale', (path: unknown) =>
       typeof path === 'string' ? path : '',
     );
@@ -128,6 +129,21 @@ describe('<duelyst-game-player> (#99)', () => {
       status.setAttribute('data-status-msg', 'connected');
     });
     expect(newShape(el)).toEqual(old);
+  });
+
+  it("renders the general's portrait as the old template did", async () => {
+    const el = await mount({
+      portrait: 'resources/generals/general_portrait_image_hex_f1.png',
+      connection: { connected: false, message: '' },
+    });
+    const old = oldShape((host) => {
+      host.querySelector('.deck')!.setAttribute('style', '');
+      host.querySelector('.connection-status')!.setAttribute('data-status-msg', '');
+    }, 'f1');
+    expect(newShape(el)).toEqual(old);
+    expect(el.querySelector('.general-portrait-image')!.getAttribute('style')).toBe(
+      'background-image: url(resources/generals/general_portrait_image_hex_f1.png)',
+    );
   });
 
   it('leaves no whitespace between the mana icons, as jQuery appended them', async () => {
