@@ -7,12 +7,21 @@
  *   node test/e2e/visual/capture.mjs --base-url http://localhost:3000 \
  *        --user vis1a2b3c --out /tmp/vis/before [--screens WatchShell,CodexLayout]
  *   node test/e2e/visual/capture.mjs --base-url ... --user vis1a2b3c --setup [--no-rift-run]
+ *   node test/e2e/visual/capture.mjs --base-url ... --user vis1a2b3c --record-game /tmp/vis/game.json
+ *   node test/e2e/visual/capture.mjs --base-url ... --user vis1a2b3c --out /tmp/vis/before \
+ *        --game /tmp/vis/game.json --screens GamePlayerShell-mine,MyPlayerPopoverShell
  *
  * `--setup` registers the account, skips the tutorial, claims its free rift
  * run and gives it a buddy (a second account, `<user>bd`, left offline), so
  * that every later capture logs in to the same state. Captures
  * then only log in: the before and after builds see the same account, the
  * same collection and the same rift run, on the same stack.
+ *
+ * `--record-game <file>` plays one practice game to the start of the
+ * account's first turn and writes its serialized session there. The in-game
+ * rows (`game: true`) replay that file with --game instead of playing: a
+ * live game differs on every run (#101), the recording is the same board on
+ * both builds.
  *
  * The script lives in the checkout that runs it, not in the build under test:
  * only the client bundle served at --base-url changes between captures. So
@@ -344,15 +353,12 @@ const closeDialog = (page) =>
 
 /**
  * A practice game against the first AI with the Lyonar starter deck, as the
- * screen tour starts one, then past the mulligan. Started once per capture:
- * the popover shots below only open popovers inside it. The board is random,
- * so those shots are clipped to the popover and hide the cocos canvas.
+ * screen tour starts one, then past the mulligan. Only --record-game plays
+ * one: a live game is random from its first draw (seat, who goes first, the
+ * hands, draw timing), so two captures of it never show the same board
+ * (#101). The captures replay the recording instead (pinnedGame).
  */
 async function practiceGame(page) {
-  const inGame = await page.evaluate(
-    () => window.SDK.GameSession.getInstance().getStatus() === 'active',
-  );
-  if (inGame) return;
   await mainMenu(page);
   await inApp(page, (seam) => seam.App.showPlay(window.SDK.PlayModes.Practice));
   await page.locator('li.deck-preview.f1.starter').click();
@@ -374,6 +380,113 @@ async function practiceGame(page) {
   );
 }
 
+/** What --record-game writes and the game rows replay. */
+export const GAME_FILE_VERSION = 1;
+
+/**
+ * Play a practice game to the start of my first turn and write the client's
+ * game session, serialized the way the SDK snapshots it, to `file`. The AI
+ * may move first; the state is taken once my turn has begun and the session
+ * has stopped changing for STABLE_MS, so no step is still arriving.
+ */
+async function recordGame(page, file) {
+  await practiceGame(page);
+  await page.waitForFunction(
+    () => {
+      const gs = window.SDK.GameSession.getInstance();
+      return gs.isActive() && gs.isMyTurn();
+    },
+    null,
+    { timeout: 180_000 },
+  );
+  const STABLE_MS = 3_000;
+  let last = null;
+  let since = Date.now();
+  const deadline = Date.now() + 60_000;
+  for (;;) {
+    const now = await page.evaluate(() => {
+      const gs = window.SDK.GameSession.getInstance();
+      return gs.isMyTurn() ? gs.serializeToJSON(gs) : null;
+    });
+    if (now == null) throw new Error('my turn ended before the game could be recorded');
+    if (now !== last) {
+      last = now;
+      since = Date.now();
+    } else if (Date.now() - since >= STABLE_MS) break;
+    if (Date.now() > deadline) throw new Error('the game session never stopped changing');
+    await page.waitForTimeout(250);
+  }
+  const userId = await page.evaluate(() => window.ProfileManager.getInstance().get('id'));
+  fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
+  fs.writeFileSync(
+    file,
+    JSON.stringify({
+      version: GAME_FILE_VERSION,
+      userId,
+      recordedAt: new Date().toISOString(),
+      session: last,
+    }),
+  );
+  return { userId, bytes: last.length };
+}
+
+/** Read a game file written by recordGame, refusing one of another format. */
+export function readGameFile(file) {
+  const game = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (game.version !== GAME_FILE_VERSION || typeof game.session !== 'string') {
+    throw new Error(
+      `${file} is not a version ${GAME_FILE_VERSION} game recording: record it again`,
+    );
+  }
+  return game;
+}
+
+/**
+ * The recorded game, started in the client from its serialized session the
+ * way App._startGameWithData() starts a joined one (and the AI-vs-AI tool a
+ * simulated one): reset, deserialize, set me as the user, load both
+ * factions, App._startGame(). Nothing connects to a game server, so no step
+ * arrives afterwards and the board is the recording's on every build and
+ * every run: same seat, same hands, same deck counts. Started once per
+ * capture; the game rows only open popovers or move the mouse inside it.
+ */
+async function pinnedGame(page, ctx) {
+  if (ctx?.game == null) {
+    throw new Error('the game rows need a recorded game: pass --game <file> (see --record-game)');
+  }
+  const shown = await page.evaluate(
+    () => window.__visPinnedGame === true && window.SDK.GameSession.getInstance().isActive(),
+  );
+  if (shown) return;
+  await mainMenu(page);
+  await inApp(
+    page,
+    async (seam, [session, recordedFor]) => {
+      const { SDK, ProfileManager, PackageManager } = window;
+      const me = ProfileManager.getInstance().get('id');
+      if (me !== recordedFor) {
+        throw new Error(
+          `the game was recorded for user ${recordedFor}, not ${me}: record it again`,
+        );
+      }
+      SDK.GameSession.reset();
+      const gs = SDK.GameSession.getInstance();
+      gs.deserializeSessionFromFirebase(JSON.parse(session));
+      gs.setUserId(me);
+      const factions = gs.getPlayers().map((p) => gs.getGeneralForPlayer(p).factionId);
+      await PackageManager.getInstance().loadGamePackageWithoutActivation(factions);
+      window.__visPinnedGame = true;
+      await seam.App._startGame();
+    },
+    [ctx.game.session, ctx.game.userId],
+  );
+  await page.waitForFunction(
+    () => window.__duelystE2E.Scene.getInstance().getGameLayer()?.getIsGameActive() === true,
+    null,
+    { timeout: 60_000 },
+  );
+}
+
 /** The player panel whose popover is `my-player` or `opponent-player`. */
 const playerPanel = (page, which) =>
   page
@@ -384,8 +497,8 @@ const playerPanel = (page, which) =>
  * A general's popover opened by a click on its portrait, which both sides of
  * the popover port (#94) handle in game_player_shell.ts.
  */
-const playerPopover = (which) => async (page) => {
-  await practiceGame(page);
+const playerPopover = (which) => async (page, ctx) => {
+  await pinnedGame(page, ctx);
   await page.mouse.click(2, 2);
   await playerPanel(page, which).locator('.general-portrait').first().dispatchEvent('click');
   await page.waitForSelector(`.player-popover.${which} .player-popover-container.active`);
@@ -396,8 +509,8 @@ const playerPopover = (which) => async (page) => {
  * which both sides share (game.ts calls it for the AI), with the zeroed
  * EMOTE_DURATION lifted so it stays.
  */
-const emoteBubble = (emote) => async (page) => {
-  await practiceGame(page);
+const emoteBubble = (emote) => async (page, ctx) => {
+  await pinnedGame(page, ctx);
   await page.mouse.click(2, 2);
   await inApp(
     page,
@@ -421,8 +534,8 @@ const emoteBubble = (emote) => async (page) => {
  */
 const playerPanels =
   ({ hover = false } = {}) =>
-  async (page) => {
-    await practiceGame(page);
+  async (page, ctx) => {
+    await pinnedGame(page, ctx);
     await page.mouse.click(2, 2);
     if (hover) await page.locator('.player.my-player .general-portrait').first().hover();
     else await page.mouse.move(2, 2);
@@ -455,10 +568,9 @@ const leaveEmoteBubble = (page) =>
  * longer after settling, for a cocos animation the zeroed timings do not reach;
  * `frameGate: false` lists the whole-frame image in <out>/capture.json as
  * informational, so compare.mjs reports it without failing on it.
- * The game screens are not here: a practice game is random from its first
- * draw, so two runs never show the same board. The popovers are (#94), but
- * only when named in --screens (`game: true`), and `clip` shoots only the
- * union of what that selector matches, so the board stays out of the shot.
+ * The rows marked `game: true` are taken inside a recorded practice game
+ * (pinnedGame, #101), so they need --game and are captured only when named
+ * in --screens; `clip` shoots only the union of what that selector matches.
  */
 export const SCREENS = [
   { name: 'TutorialLessonsShell', go: show('_showTutorialLessons') },
@@ -558,7 +670,7 @@ export const SCREENS = [
     },
     leave: closeModal,
   },
-  // --- in a practice game, only when named (see practiceGame) -------------
+  // --- in the recorded game, only when named (see pinnedGame) -------------
   {
     name: 'MyPlayerPopoverShell',
     game: true,
@@ -726,6 +838,8 @@ export async function capture({
   setup = false,
   riftRunAtSetup = true,
   headed = false,
+  gameFile = null,
+  recordGameTo = null,
 }) {
   const browser = await chromium.launch({
     headless: !headed,
@@ -774,16 +888,23 @@ export async function capture({
       return [];
     }
     await login(page, user);
+    if (recordGameTo) {
+      const { bytes } = await recordGame(page, recordGameTo);
+      console.log(`recorded a practice game for ${user} (${bytes} bytes) -> ${recordGameTo}`);
+      return [];
+    }
 
     fs.mkdirSync(out, { recursive: true });
     const wanted = screens?.length ? screens : SCREENS.filter((s) => !s.game).map((s) => s.name);
     const unknown = wanted.filter((n) => !SCREENS.some((s) => s.name === n));
     if (unknown.length) throw new Error(`unknown screen(s): ${unknown.join(', ')}`);
+    const needsGame = SCREENS.some((s) => s.game && wanted.includes(s.name));
+    const ctx = { game: needsGame && gameFile ? readGameFile(gameFile) : null };
     const written = [];
     for (const entry of SCREENS.filter((s) => wanted.includes(s.name))) {
       const index = String(SCREENS.indexOf(entry) + 1).padStart(2, '0');
       const base = path.join(out, `${index}-${entry.name}`);
-      await entry.go(page);
+      await entry.go(page, ctx);
       await settle(page, inflight);
       if (entry.holdMs) await page.waitForTimeout(entry.holdMs);
       const shot = {
@@ -827,9 +948,10 @@ function parseArgs(argv) {
 
 if (import.meta.url === new URL(`file://${path.resolve(process.argv[1] ?? '')}`).href) {
   const flags = parseArgs(process.argv.slice(2));
-  if (!flags.user || (!flags.setup && !flags.out)) {
+  if (!flags.user || (!flags.setup && !flags.out && !flags['record-game'])) {
     console.error(
-      'usage: capture.mjs --user <name> (--setup | --out <dir>) [--base-url URL] [--screens A,B]',
+      'usage: capture.mjs --user <name> (--setup | --record-game <file> | --out <dir>) ' +
+        '[--base-url URL] [--screens A,B] [--game <file>]',
     );
     process.exit(2);
   }
@@ -841,6 +963,8 @@ if (import.meta.url === new URL(`file://${path.resolve(process.argv[1] ?? '')}`)
     setup: !!flags.setup,
     riftRunAtSetup: !flags['no-rift-run'],
     headed: !!flags.headed,
+    gameFile: flags.game ?? null,
+    recordGameTo: flags['record-game'] ?? null,
   }).catch((e) => {
     console.error(e);
     process.exit(1);
