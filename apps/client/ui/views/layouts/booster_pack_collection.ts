@@ -18,10 +18,10 @@ var TransitionRegion = require('../regions/transition');
 var BoosterPackCollectionLayoutTemplate = require('../../templates/layouts/booster_pack_collection.hbs');
 var InventoryManager = require('../../managers/inventory_manager');
 var BoosterPacksCompositeView = require('../composite/booster_packs');
-var ActivityDialogItemView = require('../item/activity_dialog');
+var ActivityDialogShell = require('../../shells/activity_dialog_shell');
 var NavigationManager = require('../../managers/navigation_manager');
 var SoundEffectSequence = require('../../../audio/SoundEffectSequence');
-var ErrorDialogItemView = require('../item/error_dialog');
+var ErrorDialogShell = require('../../shells/error_dialog_shell');
 var ShopSpiritOrbsModalView = require('../../views2/shop/shop_spirit_orbs_modal');
 
 // cubic-bezier equivalents of the easings velocity-animate took by name;

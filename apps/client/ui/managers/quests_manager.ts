@@ -23,7 +23,7 @@ var { dbRef } = require('../../firebase');
 var DuelystBackbone: DuelystBackboneStatic = require('../extensions/duelyst_backbone');
 var Analytics = require('@duelyst/common/analytics');
 var AnalyticsTracker = require('../../analyticsTracker');
-var ErrorDialogItemView = require('../views/item/error_dialog');
+var ErrorDialogShell = require('../shells/error_dialog_shell');
 var moment = require('moment');
 var NewPlayerProgressionHelper = require('@duelyst/sdk/progression/newPlayerProgressionHelper');
 var Session = require('../../session2');
@@ -444,7 +444,7 @@ var QuestsManager = Manager.extend({
           );
         } else if (result.status == 304) {
           NavigationManager.getInstance().showDialogView(
-            new ErrorDialogItemView({
+            new ErrorDialogShell({
               title: 'Daily quest has already been mulliganed once today.',
             }),
           );

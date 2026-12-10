@@ -20,8 +20,8 @@ var ProfileManager = require('../../managers/profile_manager');
 var moment = require('moment');
 var DuelystBackbone = require('../../extensions/duelyst_backbone');
 var openUrl = require('@duelyst/common/openUrl');
-var ConfirmDialogItemView = require('./confirm_dialog');
-var ActivityDialogItemView = require('./activity_dialog');
+var ConfirmDialogShell = require('../../shells/confirm_dialog_shell');
+var ActivityDialogShell = require('../../shells/activity_dialog_shell');
 var ChangeUsernameItemView = require('./change_username');
 var AccountInventoryResetModalView = require('./account_inventory_reset_modal');
 var RedeemGiftCodeModalView = require('./redeem_gift_code_modal');
@@ -258,7 +258,7 @@ var SettingsMenuView = Backbone.Marionette.ItemView.extend({
   },
 
   onLogoutClicked: function () {
-    var confirmDialogItemView = new ConfirmDialogItemView({
+    var confirmDialogItemView = new ConfirmDialogShell({
       title: 'Are you sure you want to logout?',
     });
     this.listenToOnce(
@@ -280,7 +280,7 @@ var SettingsMenuView = Backbone.Marionette.ItemView.extend({
 
   onDesktopQuitClicked: function () {
     if (window.isDesktop) {
-      var confirmDialogItemView = new ConfirmDialogItemView({
+      var confirmDialogItemView = new ConfirmDialogShell({
         title: 'Are you sure you want to quit?',
       });
       this.listenToOnce(

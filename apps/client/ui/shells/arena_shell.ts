@@ -38,8 +38,8 @@ var NavigationManager = require('../managers/navigation_manager');
 var GamesManager = require('../managers/games_manager');
 var InventoryManager = require('../managers/inventory_manager');
 var ProfileManager = require('../managers/profile_manager');
-var ErrorDialogItemView = require('../views/item/error_dialog');
-var ActivityDialogItemView = require('../views/item/activity_dialog');
+var ErrorDialogShell = require('./error_dialog_shell');
+var ActivityDialogShell = require('./activity_dialog_shell');
 
 var ArenaShell = Backbone.Marionette.ItemView.extend({
   id: 'app-arena',
@@ -71,7 +71,7 @@ var ArenaShell = Backbone.Marionette.ItemView.extend({
     // load gauntlet resources and wait for the run to sync, showing the
     // activity dialog meanwhile
     Promise.all([
-      NavigationManager.getInstance().showDialogView(new ActivityDialogItemView()),
+      NavigationManager.getInstance().showDialogView(new ActivityDialogShell()),
       PackageManager.getInstance().loadMinorPackage('gauntlet'),
       this.model.onSyncOrReady(),
     ]).then(
@@ -132,7 +132,7 @@ var ArenaShell = Backbone.Marionette.ItemView.extend({
         return response;
       },
       function (errorMessage) {
-        NavigationManager.getInstance().showDialogViewByClass(ErrorDialogItemView, {
+        NavigationManager.getInstance().showDialogViewByClass(ErrorDialogShell, {
           title: errorMessage,
         });
         done({ error: errorMessage });

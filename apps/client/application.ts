@@ -149,10 +149,10 @@ const VictoryItemView = require('./ui/views/item/victory');
 
 const MessagesCompositeView = require('./ui/views/composite/messages');
 
-const ConfirmDialogItemView = require('./ui/views/item/confirm_dialog');
+const ConfirmDialogShell = require('./ui/shells/confirm_dialog_shell');
 const PromptDialogItemView = require('./ui/views/item/prompt_dialog');
-const ActivityDialogItemView = require('./ui/views/item/activity_dialog');
-const ErrorDialogItemView = require('./ui/views/item/error_dialog');
+const ActivityDialogShell = require('./ui/shells/activity_dialog_shell');
+const ErrorDialogShell = require('./ui/shells/error_dialog_shell');
 const AnnouncementModalView = require('./ui/views/item/announcement_modal');
 const ShopSpecialProductAvailableDialogItemView = require('./ui/views2/shop/shop_special_product_available_dialog');
 
@@ -200,6 +200,9 @@ if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'staging')
       BoosterPackUnlockLayout,
       GameLayout,
       QuestLogShell,
+      ErrorDialogShell,
+      ActivityDialogShell,
+      ConfirmDialogShell,
     },
   };
 }
@@ -1384,7 +1387,7 @@ App.onLogin = function (data) {
       // opaque #app-preloading screen is still up and would paint over the dialog.
       PackageManager.getInstance()._removePreloadingUI();
       NavigationManager.getInstance().showDialogView(
-        new ErrorDialogItemView({ message: err.message }),
+        new ErrorDialogShell({ message: err.message }),
       );
       throw err;
     })
@@ -1821,13 +1824,13 @@ App._error = function (errorMessage) {
     // to avoid infinite loop of loading main menu
     if (App._mainPromise || process.env.NODE_ENV === 'local') {
       return NavigationManager.getInstance().showDialogView(
-        new ErrorDialogItemView({ message: errorMessage }),
+        new ErrorDialogShell({ message: errorMessage }),
       );
     }
     // otherwise load the main menu and show the error dialog
     return App.main().then(() =>
       NavigationManager.getInstance().showDialogView(
-        new ErrorDialogItemView({ message: errorMessage }),
+        new ErrorDialogShell({ message: errorMessage }),
       ),
     );
   }
@@ -3440,7 +3443,7 @@ App._startLoadingGameOverData = function () {
  */
 App.showVictoryWhenGameDataReady = function () {
   // show activity dialog
-  NavigationManager.getInstance().showDialogView(new ActivityDialogItemView());
+  NavigationManager.getInstance().showDialogView(new ActivityDialogShell());
 
   // resolve when post game assets are done loading
   return PackageManager.getInstance()
@@ -4726,7 +4729,7 @@ App._confirmResolutionChange = function () {
       confirmData.message += ' You will be able to continue your game, but you may miss your turn!';
     }
   }
-  const confirmDialogItemView = new ConfirmDialogItemView(confirmData);
+  const confirmDialogItemView = new ConfirmDialogShell(confirmData);
   confirmDialogItemView.listenToOnce(confirmDialogItemView, 'confirm', () => {
     // update resolution after confirm
     App._lastResolution = CONFIG.resolution;

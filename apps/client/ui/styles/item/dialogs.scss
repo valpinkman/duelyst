@@ -168,3 +168,14 @@
 		margin-top: 25.0rem;
 	}
 }
+
+/* ---------- DIALOG KIT (#90) ----------- */
+
+// The Lit dialogs sit between their shell's root (the flex container that
+// centres the dialog) and the dialog's own markup. Take them out of the box
+// tree so the old children are still the root's flex items.
+duelyst-error-dialog,
+duelyst-activity-dialog,
+duelyst-confirm-dialog {
+	display: contents;
+}

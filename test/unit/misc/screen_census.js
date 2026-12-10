@@ -114,16 +114,16 @@ describe('screen tour census', () => {
     }
   });
 
-  it('tours 26 screens: 9 LayoutViews, 4 concrete subclasses, 11 shells, crafting and the main menu', () => {
+  it('tours 29 screens: 9 LayoutViews, 4 concrete subclasses, 14 shells, crafting and the main menu', () => {
     const toured = SCREENS.filter((s) => s.status === 'toured');
     expect(toured.filter((s) => !s.kind)).to.have.length(9);
     expect(toured.filter((s) => s.kind === 'subclass')).to.have.length(4);
-    expect(toured.filter((s) => s.kind === 'Shell')).to.have.length(11);
+    expect(toured.filter((s) => s.kind === 'Shell')).to.have.length(14);
     expect(toured.map((s) => s.name)).to.include.members([
       'CraftingCompositeView',
       'MainMenuItemView',
     ]);
-    expect(toured).to.have.length(26);
+    expect(toured).to.have.length(29);
   });
 
   it('has exactly one toured census entry per shell, each checking its component rendered', () => {

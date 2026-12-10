@@ -31,8 +31,8 @@ var PackageManager = require('../managers/package_manager');
 var NavigationManager = require('../managers/navigation_manager');
 var GamesManager = require('../managers/games_manager');
 var NewPlayerManager = require('../managers/new_player_manager');
-var ErrorDialogItemView = require('../views/item/error_dialog');
-var ActivityDialogItemView = require('../views/item/activity_dialog');
+var ErrorDialogShell = require('./error_dialog_shell');
+var ActivityDialogShell = require('./activity_dialog_shell');
 
 var CARD_ERROR = 'Oops... there was a problem selecting your card. Please try again.';
 
@@ -60,7 +60,7 @@ var RiftRunShell = Backbone.Marionette.ItemView.extend({
   onShow: function () {
     // load rift resources, showing the activity dialog meanwhile
     Promise.all([
-      NavigationManager.getInstance().showDialogView(new ActivityDialogItemView()),
+      NavigationManager.getInstance().showDialogView(new ActivityDialogShell()),
       PackageManager.getInstance().loadMinorPackage('rift'),
     ]).then(
       function () {
@@ -109,7 +109,7 @@ var RiftRunShell = Backbone.Marionette.ItemView.extend({
       function () {
         // Temporary error, should parse server response.
         EventBus.getInstance().trigger(EVENTS.ajax_error, errorMessage);
-        NavigationManager.getInstance().showDialogViewByClass(ErrorDialogItemView, {
+        NavigationManager.getInstance().showDialogViewByClass(ErrorDialogShell, {
           title: errorMessage,
         });
         done({ error: errorMessage });
@@ -150,7 +150,7 @@ var RiftRunShell = Backbone.Marionette.ItemView.extend({
 
     if (this.model.get('card_id_to_upgrade')) {
       nav.showDialogView(
-        new ErrorDialogItemView({ title: 'You already have a card replace in progress' }),
+        new ErrorDialogShell({ title: 'You already have a card replace in progress' }),
       );
       detail.done({ cancelled: true });
       return;
@@ -161,7 +161,7 @@ var RiftRunShell = Backbone.Marionette.ItemView.extend({
     var storedUpgradesAvailableCount = storedUpgrades != null ? storedUpgrades.length : 0;
     if (upgradesAvailableCount == 0 && storedUpgradesAvailableCount == 0) {
       nav.showDialogView(
-        new ErrorDialogItemView({ title: "You don't have any card upgrades available" }),
+        new ErrorDialogShell({ title: "You don't have any card upgrades available" }),
       );
       detail.done({ cancelled: true });
       return;

@@ -5,7 +5,7 @@ var Animations = require('../../views/animations');
 var NavigationManager = require('../../managers/navigation_manager');
 var Logger = require('@duelyst/common/logger');
 var ProfileManager = require('../../managers/profile_manager');
-var ErrorDialogItemView = require('../../views/item/error_dialog');
+var ErrorDialogShell = require('../../shells/error_dialog_shell');
 var DuelystBackbone = require('../../extensions/duelyst_backbone');
 var openUrl = require('@duelyst/common/openUrl');
 
@@ -89,7 +89,7 @@ var ReferralDialogView = Backbone.Marionette.ItemView.extend({
     )
       .then(function (response) {})
       .catch(function (error) {
-        NavigationManager.getInstance().showDialogViewByClass(ErrorDialogItemView, {
+        NavigationManager.getInstance().showDialogViewByClass(ErrorDialogShell, {
           title: 'Oops... there was a problem claiming your rewards.',
           message: error.message,
         });

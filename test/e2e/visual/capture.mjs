@@ -280,6 +280,69 @@ const leaveNotifications = (page) =>
   });
 
 /**
+ * The shared dialogs (#90): error, activity, confirm. The port renamed their
+ * classes (views/item/*_dialog became shells/*_dialog_shell), and the seam
+ * never exposed the old ones, so both sides are reached the same way: the
+ * first call records each dialog's constructor, by the id its root keeps,
+ * while the app shows it - the confirm dialog through
+ * NavigationManager.showDialogForConfirmation(), the error dialog through
+ * App._error(), the activity dialog while the Gauntlet screen loads - and
+ * then each capture shows a fresh one over the main menu with fixed options.
+ */
+async function recordDialogClasses(page) {
+  const have = await page.evaluate(() => window.__visDialogs != null);
+  if (have) return;
+  await mainMenu(page);
+  await inApp(page, () => {
+    const nav = window.NavigationManager.getInstance();
+    const classes = {};
+    const original = nav.showDialogView;
+    nav.showDialogView = function (view) {
+      if (view?.id && !classes[view.id]) classes[view.id] = view.constructor;
+      return original.apply(this, arguments);
+    };
+    window.__visDialogs = classes;
+    window.__visDialogsRestore = () => {
+      nav.showDialogView = original;
+    };
+    nav.showDialogForConfirmation('record').catch(() => {});
+  });
+  await inApp(page, () => window.NavigationManager.getInstance().destroyDialogView());
+  await inApp(page, (seam) => seam.App._error('record'));
+  await inApp(page, () => window.NavigationManager.getInstance().destroyDialogView());
+  await show('showPlay', { playMode: 'Gauntlet' })(page);
+  await page.waitForFunction(() => window.__visDialogs['app-activity-dialog'] != null);
+  await inApp(page, () => {
+    window.__visDialogsRestore();
+    return window.NavigationManager.getInstance().destroyDialogView();
+  });
+  const missing = await page.evaluate(() =>
+    ['app-error-dialog', 'app-activity-dialog', 'app-confirm-dialog'].filter(
+      (id) => window.__visDialogs[id] == null,
+    ),
+  );
+  if (missing.length) throw new Error(`dialog class(es) not seen: ${missing.join(', ')}`);
+}
+
+/** One of the shared dialogs over the main menu, built with `options`. */
+const dialog = (id, options) => async (page) => {
+  await recordDialogClasses(page);
+  await mainMenu(page);
+  await inApp(
+    page,
+    (_seam, [which, opts]) => {
+      const Dialog = window.__visDialogs[which];
+      const nav = window.NavigationManager.getInstance();
+      return nav.destroyDialogView().then(() => nav.showDialogView(new Dialog(opts)));
+    },
+    [id, options],
+  );
+};
+
+const closeDialog = (page) =>
+  inApp(page, () => window.NavigationManager.getInstance().destroyDialogView());
+
+/**
  * The screens, in the screen tour's order, with names from its census
  * (test/e2e/screens.mjs). `go` brings the screen up from anywhere, so any
  * subset can be captured; `leave` undoes state the next screen must not see;
@@ -306,6 +369,39 @@ export const SCREENS = [
   { name: 'ProfileShell-match-history', go: profileTab('match_history'), leave: closeModal },
   { name: 'BuddiesShell', go: utilityModal('toggleBuddyList'), leave: closeModal },
   { name: 'BuddySelectionShell', go: buddySelection, leave: closeModal },
+  {
+    name: 'ErrorDialogShell',
+    go: dialog('app-error-dialog', { message: 'Something went <b>wrong</b>.' }),
+    leave: closeDialog,
+  },
+  {
+    name: 'ErrorDialogShell-title-background',
+    go: dialog('app-error-dialog', {
+      title: 'A custom title',
+      message: 'With a background.',
+      background: 'rgba(80, 0, 0, 0.9)',
+    }),
+    leave: closeDialog,
+  },
+  { name: 'ActivityDialogShell', go: dialog('app-activity-dialog', {}), leave: closeDialog },
+  {
+    name: 'ActivityDialogShell-cancel',
+    go: dialog('app-activity-dialog', { title: 'Loading things', allowCancel: true }),
+    leave: closeDialog,
+  },
+  {
+    name: 'ConfirmDialogShell',
+    go: dialog('app-confirm-dialog', {
+      title: 'Remove this buddy?',
+      message: 'They will be gone.',
+    }),
+    leave: closeDialog,
+  },
+  {
+    name: 'ConfirmDialogShell-label',
+    go: dialog('app-confirm-dialog', { title: 'No message here', buttonLabel: 'Do it' }),
+    leave: closeDialog,
+  },
   { name: 'PlayLayout', go: show('showPlay', '') },
   { name: 'ArenaShell', go: show('showPlay', { playMode: 'Gauntlet' }) },
   { name: 'RiftShell', go: riftLayout },

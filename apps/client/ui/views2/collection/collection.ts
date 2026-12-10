@@ -22,9 +22,9 @@ var NavigationManager = require('../../managers/navigation_manager');
 var NewPlayerManager = require('../../managers/new_player_manager');
 var ProfileManager = require('../../managers/profile_manager');
 var GamesManager = require('../../managers/games_manager');
-var ConfirmDialogItemView = require('../../views/item/confirm_dialog');
-var ErrorDialogItemView = require('../../views/item/error_dialog');
-var ActivityDialogItemView = require('../../views/item/activity_dialog');
+var ConfirmDialogShell = require('../../shells/confirm_dialog_shell');
+var ErrorDialogShell = require('../../shells/error_dialog_shell');
+var ActivityDialogShell = require('../../shells/activity_dialog_shell');
 var moment = require('moment');
 var i18next = require('i18next');
 var CollectionTmpl = require('./templates/collection.hbs');
@@ -559,7 +559,7 @@ var CollectionLayout = Backbone.Marionette.LayoutView.extend({
           NavigationManager.getInstance().showLastRoute();
         } else {
           var deckName = deckModel.get('name');
-          var confirmDialogItemView = new ConfirmDialogItemView({
+          var confirmDialogItemView = new ConfirmDialogShell({
             title: i18next.t('collection.deck_change_cancel_msg', { deckName: deckName }),
           });
           this.listenToOnce(
@@ -633,7 +633,7 @@ var CollectionLayout = Backbone.Marionette.LayoutView.extend({
     var deckName =
       (deckView && deckView.model && deckView.model.get('name')) ||
       i18next.t('collection.default_deck_desc');
-    var confirmDialogItemView = new ConfirmDialogItemView({
+    var confirmDialogItemView = new ConfirmDialogShell({
       title: i18next.t('collection.deck_delete_confirm_msg', { deckName: deckName }),
     });
     this.listenToOnce(
@@ -708,7 +708,7 @@ var CollectionLayout = Backbone.Marionette.LayoutView.extend({
       var request = deckModel.save();
       request.fail(function (jqXHR, textStatus, errorThrown) {
         NavigationManager.getInstance().showDialogView(
-          new ErrorDialogItemView({ title: i18next.t('collection.deck_save_error_msg') }),
+          new ErrorDialogShell({ title: i18next.t('collection.deck_save_error_msg') }),
         );
         deckModel.fetch();
       });
@@ -721,7 +721,7 @@ var CollectionLayout = Backbone.Marionette.LayoutView.extend({
       CONFIG.resetLastSelectedDeckData();
     } else if (deckModel != null && !deckModel.hasGeneral()) {
       NavigationManager.getInstance().showDialogView(
-        new ErrorDialogItemView({ title: i18next.t('collection.deck_save_no_general_error_msg') }),
+        new ErrorDialogShell({ title: i18next.t('collection.deck_save_no_general_error_msg') }),
       );
       return;
     }

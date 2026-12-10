@@ -72,10 +72,10 @@ const SelectUsernameItemView = require('./ui/views/item/select_username');
 const Scene = require('./view/Scene');
 const GameLayer = require('./view/layers/game/GameLayer');
 
-const ConfirmDialogItemView = require('./ui/views/item/confirm_dialog');
+const ConfirmDialogShell = require('./ui/shells/confirm_dialog_shell');
 const PromptDialogItemView = require('./ui/views/item/prompt_dialog');
-const ActivityDialogItemView = require('./ui/views/item/activity_dialog');
-const ErrorDialogItemView = require('./ui/views/item/error_dialog');
+const ActivityDialogShell = require('./ui/shells/activity_dialog_shell');
+const ErrorDialogShell = require('./ui/shells/error_dialog_shell');
 const AnnouncementModalView = require('./ui/views/item/announcement_modal');
 
 const AnalyticsTracker = require('./analyticsTracker');
@@ -660,7 +660,7 @@ App._confirmResolutionChange = function () {
       confirmData.message += ' You will be able to continue your game, but you may miss your turn!';
     }
   }
-  const confirmDialogItemView = new ConfirmDialogItemView(confirmData);
+  const confirmDialogItemView = new ConfirmDialogShell(confirmData);
   confirmDialogItemView.listenToOnce(confirmDialogItemView, 'confirm', () => {
     // update resolution after confirm
     App._lastResolution = CONFIG.resolution;

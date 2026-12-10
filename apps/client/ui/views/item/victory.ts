@@ -17,7 +17,7 @@ var NewPlayerManager = require('../../managers/new_player_manager');
 var moment = require('moment');
 var AnalyticsTracker = require('../../../analyticsTracker');
 var i18next = require('i18next');
-var ConfirmDialogItemView = require('./confirm_dialog');
+var ConfirmDialogShell = require('../../shells/confirm_dialog_shell');
 var { requestJson } = require('@duelyst/common/request');
 
 // cubic-bezier equivalents of the easings velocity-animate took by name;
@@ -472,7 +472,7 @@ var VictoryItemView = Backbone.Marionette.ItemView.extend({
 
   onTipPress: function (e) {
     if (!NewPlayerManager.getInstance().getHasSeenGameGoldTipConfirmation()) {
-      var dialog = new ConfirmDialogItemView({
+      var dialog = new ConfirmDialogShell({
         title: i18next.t('battle.gold_tip_confirm_message'),
       });
       this.listenToOnce(

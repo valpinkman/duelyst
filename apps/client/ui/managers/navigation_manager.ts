@@ -26,7 +26,7 @@ var Scene = require('../../view/Scene');
 var Animations = require('../views/animations');
 var TransitionRegion = require('../views/regions/transition');
 var NotificationsShell = require('../shells/notifications_shell');
-var ConfirmDialogItemView = require('../views/item/confirm_dialog');
+var ConfirmDialogShell = require('../shells/confirm_dialog_shell');
 var ConfirmPurchaseDialogView = require('../views2/shop/confirm_purchase_dialog');
 var LoadingDialogItemView = require('../views/item/loading_dialog');
 var MaintenanceAnnouncementItemView = require('../views/item/maintenance_announcement');
@@ -549,7 +549,7 @@ var NavigationManager = Manager.extend({
     return new Promise(
       function (resolve, reject) {
         // ask for user confirmation
-        var confirmDialogItemView = new ConfirmDialogItemView({
+        var confirmDialogItemView = new ConfirmDialogShell({
           title: confirmTitle,
           message: confirmMessage,
           buttonLabel: buttonLabel,
@@ -581,7 +581,7 @@ var NavigationManager = Manager.extend({
    * @returns {Promise}
    */
   destroyDialogForConfirmation: function () {
-    if (this.getIsShowingDialogViewClass(ConfirmDialogItemView)) {
+    if (this.getIsShowingDialogViewClass(ConfirmDialogShell)) {
       return this.destroyDialogView();
     } else {
       return Promise.resolve();
