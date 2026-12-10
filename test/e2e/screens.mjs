@@ -309,30 +309,31 @@ export const SCREENS = [
     landmark: '#app-game-player2',
   },
   {
-    name: 'PlayerPopoverLayout',
-    file: `${UI}/views/layouts/game_player_popover.ts`,
-    status: 'abstract',
-    concrete: ['MyPlayerPopoverLayout', 'OpponentPlayerPopoverLayout'],
-  },
-  {
-    name: 'MyPlayerPopoverLayout',
-    kind: 'subclass',
-    file: `${UI}/views/layouts/game_my_player_popover.ts`,
+    // game_player.ts shows it for my own player; the tour opens it the way a
+    // click on the general's portrait does (popoverView.show())
+    name: 'MyPlayerPopoverShell',
+    kind: 'Shell',
+    file: `${UI}/shells/my_player_popover_shell.ts`,
     status: 'toured',
     // .my-player is also toggled on the player panel itself (game_player.ts),
-    // so scope to the popover region; popovers stay hidden until clicked
+    // so scope to the popover region
     landmark: '.popover-region > .player-popover.my-player',
     landmarkDeclares: '.player-popover.my-player',
-    attached: true,
+    // only <duelyst-player-popover> renders the categories, and the closed
+    // popover is visibility: hidden, so this also proves show() opened it
+    visible: '.emotes-categories',
+    visibleDeclaredIn: `${UI}/components/player-popover/player-popover.ts`,
   },
   {
-    name: 'OpponentPlayerPopoverLayout',
-    kind: 'subclass',
-    file: `${UI}/views/layouts/game_opponent_player_popover.ts`,
+    name: 'OpponentPlayerPopoverShell',
+    kind: 'Shell',
+    file: `${UI}/shells/opponent_player_popover_shell.ts`,
     status: 'toured',
     landmark: '.popover-region > .player-popover.opponent-player',
     landmarkDeclares: '.player-popover.opponent-player',
-    attached: true,
+    // the Mute row: rendered only by the component, visible only once opened
+    visible: '.emotes-list-region',
+    visibleDeclaredIn: `${UI}/components/player-popover/player-popover.ts`,
   },
 ];
 

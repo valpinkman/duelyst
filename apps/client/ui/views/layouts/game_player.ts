@@ -14,8 +14,8 @@ var GamePlayerTmpl = require('../../templates/layouts/game_player.hbs');
 var { dbRef, onValue } = require('../../../firebase');
 var ProfileManager = require('../../managers/profile_manager');
 var i18next = require('i18next');
-var OpponentPlayerPopoverLayout = require('./game_opponent_player_popover');
-var MyPlayerPopoverLayout = require('./game_my_player_popover');
+var OpponentPlayerPopoverShell = require('../../shells/opponent_player_popover_shell');
+var MyPlayerPopoverShell = require('../../shells/my_player_popover_shell');
 
 /**
  * Abstract player view, override and assign a playerId to the model.
@@ -165,11 +165,11 @@ var GamePlayerLayout = Backbone.Marionette.LayoutView.extend({
           this.model.get('playerId') === SDK.GameSession.getInstance().getMyPlayerId()) ||
         SDK.GameSession.getInstance().isSandbox()
       ) {
-        this.popoverView = new MyPlayerPopoverLayout({
+        this.popoverView = new MyPlayerPopoverShell({
           model: new Backbone.Model({ playerId: this.model.get('playerId') }),
         });
       } else {
-        this.popoverView = new OpponentPlayerPopoverLayout({
+        this.popoverView = new OpponentPlayerPopoverShell({
           model: new Backbone.Model({ playerId: this.model.get('playerId') }),
         });
       }
