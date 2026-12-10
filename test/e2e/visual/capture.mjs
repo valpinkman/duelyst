@@ -452,7 +452,9 @@ const leaveEmoteBubble = (page) =>
  * (test/e2e/screens.mjs). `go` brings the screen up from anywhere, so any
  * subset can be captured; `leave` undoes state the next screen must not see;
  * `mask` adds selectors to MASK for that screen only; `holdMs` waits that much
- * longer after settling, for a cocos animation the zeroed timings do not reach.
+ * longer after settling, for a cocos animation the zeroed timings do not reach;
+ * `frameGate: false` lists the whole-frame image in <out>/capture.json as
+ * informational, so compare.mjs reports it without failing on it.
  * The game screens are not here: a practice game is random from its first
  * draw, so two runs never show the same board. The popovers are (#94), but
  * only when named in --screens (`game: true`), and `clip` shoots only the
@@ -461,13 +463,17 @@ const leaveEmoteBubble = (page) =>
 export const SCREENS = [
   { name: 'TutorialLessonsShell', go: show('_showTutorialLessons') },
   // the new-player hint bubbles are placed by script against buttons that are
-  // still revealing, and land a pixel or two apart from one capture to the next
-  { name: 'MainMenuItemView', go: mainMenu, mask: ['.popover'] },
+  // still revealing, and land a pixel or two apart from one capture to the
+  // next; the main-menu backdrop (lanterns, the sun glow) animates on the
+  // cocos canvas at its own pace, so its whole frame differs between any two
+  // captures: reported, not gated (#97). The .dom row gates these screens.
+  { name: 'MainMenuItemView', go: mainMenu, mask: ['.popover'], frameGate: false },
   {
     name: 'NotificationsShell',
     go: notifications,
     leave: leaveNotifications,
     mask: ['.popover'],
+    frameGate: false,
   },
   { name: 'QuestLogShell', go: utilityModal('toggleQuestLog'), leave: closeModal },
   { name: 'ProfileShell', go: profileTab(null), leave: closeModal },
@@ -798,6 +804,10 @@ export async function capture({
       written.push({ name: entry.name, files: [`${base}.png`, `${base}.dom.png`] });
       console.log(`captured ${entry.name}`);
     }
+    const info = written
+      .filter((w) => SCREENS.find((e) => e.name === w.name).frameGate === false)
+      .map((w) => path.basename(w.files[0], '.png'));
+    fs.writeFileSync(path.join(out, 'capture.json'), JSON.stringify({ info }, null, 2));
     if (pageErrors.length) console.warn(`page errors during capture:\n${pageErrors.join('\n')}`);
     return written;
   } finally {

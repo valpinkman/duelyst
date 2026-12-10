@@ -354,6 +354,10 @@ node test/e2e/visual/run.mjs --before <commit before the port> --after HEAD \
   screen's internals teaches `capture.mjs` both shapes (the rift screen, #77). `--no-rift-run` sets
   the account up without its rift run, for the rift screen's empty state. The practice-game screens
   are out of scope: the board is random from the first draw.
+- The main menu's whole frame (and the notifications over it) is **reported, not gated**
+  ([#97](https://github.com/valpinkman/duelyst/issues/97)): its cocos backdrop is never on the
+  same frame twice. `capture.mjs` lists such images in `<out>/capture.json`; their `.dom` rows
+  still gate.
 
 ## 4. The step sequence
 
