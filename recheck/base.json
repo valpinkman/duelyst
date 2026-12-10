@@ -1,0 +1,36 @@
+{
+  "label": "base",
+  "attempts": [
+    1
+  ],
+  "seat": 1,
+  "panels": [
+    {
+      "sel": ".player.my-player",
+      "id": "app-game-player1",
+      "classes": "player my-player current-player",
+      "style": "background-image: url(resources/generals/general_portrait_image_hex_f1.png)",
+      "computed": "url(\"http://localhost:3100/resources/generals/general_portrait_image_hex_f1.png\")",
+      "box": {
+        "x": -12,
+        "y": -59,
+        "width": 190,
+        "height": 230
+      }
+    },
+    {
+      "sel": ".player.opponent-player",
+      "id": "app-game-player2",
+      "classes": "player opponent-player",
+      "style": "background-image: url(resources/generals/general_portrait_image_hex_f1.png)",
+      "computed": "url(\"http://localhost:3100/resources/generals/general_portrait_image_hex_f1.png\")",
+      "box": {
+        "x": 1098,
+        "y": -59,
+        "width": 190,
+        "height": 230
+      }
+    }
+  ],
+  "errors": []
+}
