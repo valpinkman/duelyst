@@ -9,8 +9,8 @@ var RSX = require('@duelyst/data/resources');
 var audio_engine = require('../../../audio/audio_engine');
 var NavigationManager = require('../../managers/navigation_manager');
 var InventoryManager = require('../../managers/inventory_manager');
-var ActivityDialogItemView = require('../../views/item/activity_dialog');
-var ErrorDialogItemView = require('../../views/item/error_dialog');
+var ActivityDialogShell = require('../../shells/activity_dialog_shell');
+var ErrorDialogShell = require('../../shells/error_dialog_shell');
 var Template = require('./templates/credit_card_form.hbs');
 
 var CreditCardFormView = Backbone.Marionette.ItemView.extend({
@@ -51,7 +51,7 @@ var CreditCardFormView = Backbone.Marionette.ItemView.extend({
     audio_engine
       .current()
       .play_effect_for_interaction(RSX.sfx_ui_confirm.audio, CONFIG.CONFIRM_SFX_PRIORITY);
-    NavigationManager.getInstance().showDialogView(new ActivityDialogItemView());
+    NavigationManager.getInstance().showDialogView(new ActivityDialogShell());
 
     this.submit()
       .then(function () {
@@ -60,7 +60,7 @@ var CreditCardFormView = Backbone.Marionette.ItemView.extend({
       })
       .catch(function (errorMessage) {
         NavigationManager.getInstance().showDialogView(
-          new ErrorDialogItemView({ title: errorMessage }),
+          new ErrorDialogShell({ title: errorMessage }),
         );
       });
   },

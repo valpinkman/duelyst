@@ -23,8 +23,6 @@ const userAgent = uaparser.getResult();
 //
 const App = new Backbone.Marionette.Application();
 
-// require Firebase via browserify but temporarily alias it global scope
-const Firebase = (window.Firebase = require('./firebase'));
 const moment = require('moment');
 const semver = require('semver');
 const querystring = require('query-string');
@@ -69,19 +67,20 @@ const LoginMenuItemView = require('./ui/views/item/login_menu');
 const MainMenuItemView = require('./ui/views/item/main_menu');
 const ResumeGameItemView = require('./ui/views/item/resume_game');
 
-const SelectUsernameItemView = require('./ui/views/item/select_username');
+const SelectUsernameShell = require('./ui/shells/select_username_shell');
 
 const Scene = require('./view/Scene');
 const GameLayer = require('./view/layers/game/GameLayer');
 
-const ConfirmDialogItemView = require('./ui/views/item/confirm_dialog');
+const ConfirmDialogShell = require('./ui/shells/confirm_dialog_shell');
 const PromptDialogItemView = require('./ui/views/item/prompt_dialog');
-const ActivityDialogItemView = require('./ui/views/item/activity_dialog');
-const ErrorDialogItemView = require('./ui/views/item/error_dialog');
+const ActivityDialogShell = require('./ui/shells/activity_dialog_shell');
+const ErrorDialogShell = require('./ui/shells/error_dialog_shell');
 const AnnouncementModalView = require('./ui/views/item/announcement_modal');
 
 const AnalyticsTracker = require('./analyticsTracker');
 const PromiseUtils = require('@duelyst/common/utils/utils_promise');
+const { setDefaultHeaders } = require('@duelyst/common/request');
 
 // require the Handlebars Template Helpers extension here since it modifies core Marionette code
 require('./ui/extensions/handlebars_template_helpers');
@@ -247,9 +246,9 @@ App._showSelectUsername = function (data) {
 
     // show selection dialog
     const selectUsernameModel = new Backbone.Model({});
-    const selectUsernameItemView = new SelectUsernameItemView({ model: selectUsernameModel });
+    const selectUsernameItemView = new SelectUsernameShell({ model: selectUsernameModel });
     selectUsernameItemView.listenToOnce(selectUsernameItemView, 'success', () =>
-      // TODO: move this into SelectUsernameItemView
+      // TODO: move this into SelectUsernameShell
       // We refresh token so the username property is now included
       Session.refreshToken().then((refreshed) => {}),
     );
@@ -271,13 +270,15 @@ App.onLogin = function (data) {
   // save token to localStorage
   Storage.set('token', data.token);
 
-  // setup ajax headers for jquery/backbone requests
-  $.ajaxSetup({
-    headers: {
-      Authorization: `Bearer ${data.token}`,
-      'Client-Version': window.BUILD_VERSION,
-    },
-  });
+  // setup ajax headers for jquery/backbone requests. jQuery still owns
+  // Backbone.sync, so both header registries have to be told (see
+  // packages/common/request).
+  const sessionHeaders = {
+    Authorization: `Bearer ${data.token}`,
+    'Client-Version': window.BUILD_VERSION,
+  };
+  $.ajaxSetup({ headers: sessionHeaders });
+  setDefaultHeaders(sessionHeaders);
 
   // this is neccesary to include here to track their first login
   // application.coffee will be the second login in a redirect flow
@@ -659,7 +660,7 @@ App._confirmResolutionChange = function () {
       confirmData.message += ' You will be able to continue your game, but you may miss your turn!';
     }
   }
-  const confirmDialogItemView = new ConfirmDialogItemView(confirmData);
+  const confirmDialogItemView = new ConfirmDialogShell(confirmData);
   confirmDialogItemView.listenToOnce(confirmDialogItemView, 'confirm', () => {
     // update resolution after confirm
     App._lastResolution = CONFIG.resolution;
@@ -912,11 +913,8 @@ App.on('start', (options) => {
 // grabs configuration from server we're running on and call App.start()
 App.setup = function () {
   // mark all requests with buld version
-  $.ajaxSetup({
-    headers: {
-      'Client-Version': process.env.VERSION,
-    },
-  });
+  $.ajaxSetup({ headers: { 'Client-Version': process.env.VERSION } });
+  setDefaultHeaders({ 'Client-Version': process.env.VERSION });
 
   return App.start();
 };

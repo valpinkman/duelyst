@@ -20,11 +20,11 @@ var ProfileManager = require('../../managers/profile_manager');
 var moment = require('moment');
 var DuelystBackbone = require('../../extensions/duelyst_backbone');
 var openUrl = require('@duelyst/common/openUrl');
-var ConfirmDialogItemView = require('./confirm_dialog');
-var ActivityDialogItemView = require('./activity_dialog');
-var ChangeUsernameItemView = require('./change_username');
-var AccountInventoryResetModalView = require('./account_inventory_reset_modal');
-var RedeemGiftCodeModalView = require('./redeem_gift_code_modal');
+var ConfirmDialogShell = require('../../shells/confirm_dialog_shell');
+var ActivityDialogShell = require('../../shells/activity_dialog_shell');
+var ChangeUsernameShell = require('../../shells/change_username_shell');
+var AccountInventoryResetShell = require('../../shells/account_inventory_reset_shell');
+var RedeemGiftCodeShell = require('../../shells/redeem_gift_code_shell');
 
 var SettingsMenuView = Backbone.Marionette.ItemView.extend({
   className: 'modal duelyst-modal settings-menu',
@@ -245,20 +245,20 @@ var SettingsMenuView = Backbone.Marionette.ItemView.extend({
 
   onChangeUsernameClicked: function (e) {
     NavigationManager.getInstance().showDialogView(
-      new ChangeUsernameItemView({ model: ProfileManager.getInstance().profile }),
+      new ChangeUsernameShell({ model: ProfileManager.getInstance().profile }),
     );
   },
 
   onResetAccountInventoryPressed: function () {
-    NavigationManager.getInstance().showModalView(new AccountInventoryResetModalView());
+    NavigationManager.getInstance().showModalView(new AccountInventoryResetShell());
   },
 
   onRedeemGiftCodePressed: function () {
-    NavigationManager.getInstance().showModalView(new RedeemGiftCodeModalView());
+    NavigationManager.getInstance().showModalView(new RedeemGiftCodeShell());
   },
 
   onLogoutClicked: function () {
-    var confirmDialogItemView = new ConfirmDialogItemView({
+    var confirmDialogItemView = new ConfirmDialogShell({
       title: 'Are you sure you want to logout?',
     });
     this.listenToOnce(
@@ -280,7 +280,7 @@ var SettingsMenuView = Backbone.Marionette.ItemView.extend({
 
   onDesktopQuitClicked: function () {
     if (window.isDesktop) {
-      var confirmDialogItemView = new ConfirmDialogItemView({
+      var confirmDialogItemView = new ConfirmDialogShell({
         title: 'Are you sure you want to quit?',
       });
       this.listenToOnce(

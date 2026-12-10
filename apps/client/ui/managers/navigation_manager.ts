@@ -25,8 +25,8 @@ var RSX = require('@duelyst/data/resources');
 var Scene = require('../../view/Scene');
 var Animations = require('../views/animations');
 var TransitionRegion = require('../views/regions/transition');
-var NotificationsLayout = require('../views/layouts/notifications');
-var ConfirmDialogItemView = require('../views/item/confirm_dialog');
+var NotificationsShell = require('../shells/notifications_shell');
+var ConfirmDialogShell = require('../shells/confirm_dialog_shell');
 var ConfirmPurchaseDialogView = require('../views2/shop/confirm_purchase_dialog');
 var LoadingDialogItemView = require('../views/item/loading_dialog');
 var MaintenanceAnnouncementItemView = require('../views/item/maintenance_announcement');
@@ -81,7 +81,7 @@ var NavigationManager = Manager.extend({
     });
 
     // show ui
-    this._notificationsRegion.show(new NotificationsLayout());
+    this._notificationsRegion.show(new NotificationsShell());
 
     // when server status manager connects, show the system status announcement item view that will auto-update based on system status
     ServerStatusManager.getInstance()
@@ -549,7 +549,7 @@ var NavigationManager = Manager.extend({
     return new Promise(
       function (resolve, reject) {
         // ask for user confirmation
-        var confirmDialogItemView = new ConfirmDialogItemView({
+        var confirmDialogItemView = new ConfirmDialogShell({
           title: confirmTitle,
           message: confirmMessage,
           buttonLabel: buttonLabel,
@@ -581,7 +581,7 @@ var NavigationManager = Manager.extend({
    * @returns {Promise}
    */
   destroyDialogForConfirmation: function () {
-    if (this.getIsShowingDialogViewClass(ConfirmDialogItemView)) {
+    if (this.getIsShowingDialogViewClass(ConfirmDialogShell)) {
       return this.destroyDialogView();
     } else {
       return Promise.resolve();

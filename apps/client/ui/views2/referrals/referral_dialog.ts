@@ -5,12 +5,13 @@ var Animations = require('../../views/animations');
 var NavigationManager = require('../../managers/navigation_manager');
 var Logger = require('@duelyst/common/logger');
 var ProfileManager = require('../../managers/profile_manager');
-var ErrorDialogItemView = require('../../views/item/error_dialog');
+var ErrorDialogShell = require('../../shells/error_dialog_shell');
 var DuelystBackbone = require('../../extensions/duelyst_backbone');
 var openUrl = require('@duelyst/common/openUrl');
 
 var ReferralEventHistoryView = require('./referral_event_history');
 var Template = require('./templates/referral_dialog.hbs');
+var { requestJson } = require('@duelyst/common/request');
 
 var ReferralDialogView = Backbone.Marionette.ItemView.extend({
   className: 'modal prompt-modal',
@@ -79,7 +80,7 @@ var ReferralDialogView = Backbone.Marionette.ItemView.extend({
     this.ui.$claimRewardsRegion.addClass('hide');
 
     Promise.resolve(
-      $.ajax({
+      requestJson({
         url: process.env.API_URL + '/api/me/referrals/rewards/claim',
         type: 'POST',
         contentType: 'application/json',
@@ -88,7 +89,7 @@ var ReferralDialogView = Backbone.Marionette.ItemView.extend({
     )
       .then(function (response) {})
       .catch(function (error) {
-        NavigationManager.getInstance().showDialogViewByClass(ErrorDialogItemView, {
+        NavigationManager.getInstance().showDialogViewByClass(ErrorDialogShell, {
           title: 'Oops... there was a problem claiming your rewards.',
           message: error.message,
         });

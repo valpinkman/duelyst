@@ -12,8 +12,8 @@ var NavigationManager = require('../../managers/navigation_manager');
 var LoginMenuTmpl = require('../../templates/item/login_menu.hbs');
 var openUrl = require('@duelyst/common/openUrl');
 var i18next = require('i18next');
-var RegistrationItemView = require('./registration');
-var ErrorDialogItemView = require('./error_dialog');
+var RegistrationShell = require('../../shells/registration_shell');
+var ErrorDialogShell = require('../../shells/error_dialog_shell');
 
 var LoginMenuItemView = Backbone.Marionette.ItemView.extend({
   template: LoginMenuTmpl,
@@ -292,7 +292,7 @@ var LoginMenuItemView = Backbone.Marionette.ItemView.extend({
   onError: function (errorMessage) {
     this.enableForm();
     if (errorMessage.indexOf('suspended') > 0) {
-      NavigationManager.getInstance().showDialogViewByClass(ErrorDialogItemView, {
+      NavigationManager.getInstance().showDialogViewByClass(ErrorDialogShell, {
         title: i18next.t('login.account_suspended_message'),
         message: errorMessage,
       });
@@ -311,7 +311,7 @@ var LoginMenuItemView = Backbone.Marionette.ItemView.extend({
 
   onShowRegistration: function () {
     // registration will auto log in on success
-    NavigationManager.getInstance().showModalView(new RegistrationItemView());
+    NavigationManager.getInstance().showModalView(new RegistrationShell());
   },
 
   /* endregion REGISTRATION */

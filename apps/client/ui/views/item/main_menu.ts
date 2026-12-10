@@ -25,7 +25,7 @@ var CrateManager = require('../../managers/crate_manager');
 var StreamManager = require('../../managers/stream_manager');
 var ServerStatusManager = require('../../managers/server_status_manager');
 var i18next = require('i18next');
-var ShopSpiritOrbsModalView = require('../../views2/shop/shop_spirit_orbs_modal');
+var ShopSpiritOrbsModalShell = require('../../shells/shop_spirit_orbs_modal_shell');
 var PlayLayout = require('../layouts/play');
 var CosmeticsFactory = require('@duelyst/sdk/cosmetics/cosmeticsFactory');
 var ShopManager = require('../../managers/shop_manager');
@@ -722,7 +722,7 @@ var MainMenuItemView = Backbone.Marionette.ItemView.extend({
   },
 
   onClickShopCardsetPromo: function (e) {
-    NavigationManager.getInstance().toggleModalViewByClass(ShopSpiritOrbsModalView, {
+    NavigationManager.getInstance().toggleModalViewByClass(ShopSpiritOrbsModalShell, {
       model: new Backbone.Model(),
       selectedCardSetTab: 'wartech',
     });

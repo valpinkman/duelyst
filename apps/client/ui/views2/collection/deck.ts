@@ -11,7 +11,7 @@ var audio_engine = require('../../../audio/audio_engine');
 var Cards = require('@duelyst/sdk/cards/cardsLookupComplete');
 var GameDataManager = require('../../managers/game_data_manager');
 var NavigationManager = require('../../managers/navigation_manager');
-var ErrorDialogItemView = require('../../views/item/error_dialog');
+var ErrorDialogShell = require('../../shells/error_dialog_shell');
 var DeckTmpl = require('./templates/deck.hbs');
 var DeckCardsCompositeView = require('./deck_cards');
 var DeckMetadataItemView = require('./deck_metadata');
@@ -261,7 +261,7 @@ var DeckLayout = Backbone.Marionette.LayoutView.extend({
           }
         }
         NavigationManager.getInstance().showDialogView(
-          new ErrorDialogItemView({
+          new ErrorDialogShell({
             title: 'Deck imported but missing cards:',
             message: '' + phantomCardsString,
           }),

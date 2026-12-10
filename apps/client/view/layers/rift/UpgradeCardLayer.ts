@@ -21,10 +21,10 @@ const ToneCurve = require('../../actions/ToneCurve');
 const Shake = require('../../actions/Shake');
 const CoreGemNode = require('../../nodes/gem/CoreGemNode');
 const MotionStreakRingNode = require('../../nodes/misc/MotionStreakRingNode');
-const ConfirmDialogItemView = require('../../../ui/views/item/confirm_dialog');
+const ConfirmDialogShell = require('../../../ui/shells/confirm_dialog_shell');
 const i18next = require('i18next');
 const RiftHelper = require('@duelyst/sdk/rift/riftHelper');
-const ErrorDialogItemView = require('../../../ui/views/item/error_dialog');
+const ErrorDialogShell = require('../../../ui/shells/error_dialog_shell');
 const InventoryManager = require('../../../ui/managers/inventory_manager');
 const PromiseUtils = require('@duelyst/common/utils/utils_promise');
 const EVENTS = require('@duelyst/common/event_types');
@@ -472,7 +472,7 @@ const UpgradeCardLayer = BaseLayer.extend({
       const spiritDifference =
         this._spiritCostForNextReroll - InventoryManager.getInstance().getWalletModelSpiritAmount();
       NavigationManager.getInstance().showDialogView(
-        new ErrorDialogItemView({
+        new ErrorDialogShell({
           title: 'Insufficient Spirit',
           message: `You need ${spiritDifference} more spirit to reroll this upgrade.`,
         }),

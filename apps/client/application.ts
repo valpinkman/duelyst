@@ -18,8 +18,7 @@ const userAgent = uaparser.getResult();
 //
 const App = new Backbone.Marionette.Application();
 
-// require Firebase via browserify but temporarily alias it global scope
-const Firebase = (window.Firebase = require('./firebase'));
+const { dbRef, onValue } = require('./firebase');
 const moment = require('moment');
 const semver = require('semver');
 const querystring = require('query-string');
@@ -57,7 +56,6 @@ const i18next = require('i18next');
 
 // models and collections
 const CardModel = require('./ui/models/card');
-const DuelystFirebase = require('./ui/extensions/duelyst_firebase');
 const DuelystBackbone = require('./ui/extensions/duelyst_backbone');
 
 // Managers / Controllers
@@ -101,7 +99,7 @@ const LoginMenuItemView = require('./ui/views/item/login_menu');
 
 const Discord = window.isDesktop ? require('@duelyst/common/discord') : null;
 
-const SelectUsernameItemView = require('./ui/views/item/select_username');
+const SelectUsernameShell = require('./ui/shells/select_username_shell');
 
 const Scene = require('./view/Scene');
 const GameLayer = require('./view/layers/game/GameLayer');
@@ -110,16 +108,17 @@ const MainMenuItemView = require('./ui/views/item/main_menu');
 const CollectionLayout = require('./ui/views2/collection/collection');
 
 const PlayLayout = require('./ui/views/layouts/play');
+const RiftShell = require('./ui/shells/rift_shell');
 const PlayLayer = require('./view/layers/pregame/PlayLayer');
 
-const WatchLayout = require('./ui/views2/watch/watch_layout');
-const ShopLayout = require('./ui/views2/shop/shop_layout');
+const WatchShell = require('./ui/shells/watch_shell');
+const ShopShell = require('./ui/shells/shop_shell');
 
-const CodexLayout = require('./ui/views2/codex/codex_layout');
+const CodexShell = require('./ui/shells/codex_shell');
 const CodexLayer = require('./view/layers/codex/CodexLayer');
 
-const TutorialLessonsLayout = require('./ui/views2/tutorial/tutorial_lessons_layout');
-const QuestLogLayout = require('./ui/views2/quests/quest_log_layout');
+const TutorialLessonsShell = require('./ui/shells/tutorial_lessons_shell');
+const QuestLogShell = require('./ui/shells/quest_log_shell');
 
 const BoosterPackUnlockLayout = require('./ui/views/layouts/booster_pack_collection');
 const BoosterPackOpeningLayer = require('./view/layers/booster/BoosterPackOpeningLayer');
@@ -143,17 +142,23 @@ const ResumeGameItemView = require('./ui/views/item/resume_game');
 const FindingGameItemView = require('./ui/views/item/finding_game');
 const ReconnectToGameItemView = require('./ui/views/item/reconnect_to_game');
 
-const GameLayout = require('./ui/views/layouts/game');
+const GameShell = require('./ui/shells/game_shell');
 const TutorialLayout = require('./ui/views/layouts/tutorial');
 
 const VictoryItemView = require('./ui/views/item/victory');
 
 const MessagesCompositeView = require('./ui/views/composite/messages');
 
-const ConfirmDialogItemView = require('./ui/views/item/confirm_dialog');
+const ConfirmDialogShell = require('./ui/shells/confirm_dialog_shell');
 const PromptDialogItemView = require('./ui/views/item/prompt_dialog');
-const ActivityDialogItemView = require('./ui/views/item/activity_dialog');
-const ErrorDialogItemView = require('./ui/views/item/error_dialog');
+const ActivityDialogShell = require('./ui/shells/activity_dialog_shell');
+const ErrorDialogShell = require('./ui/shells/error_dialog_shell');
+const ChangeUsernameShell = require('./ui/shells/change_username_shell');
+const ChangePortraitShell = require('./ui/shells/change_portrait_shell');
+const ChangeBattleMapShell = require('./ui/shells/change_battle_map_shell');
+const RedeemGiftCodeShell = require('./ui/shells/redeem_gift_code_shell');
+const AccountInventoryResetShell = require('./ui/shells/account_inventory_reset_shell');
+const RegistrationShell = require('./ui/shells/registration_shell');
 const AnnouncementModalView = require('./ui/views/item/announcement_modal');
 const ShopSpecialProductAvailableDialogItemView = require('./ui/views2/shop/shop_special_product_available_dialog');
 
@@ -162,6 +167,7 @@ const ReplayEngine = require('./replay/replayEngine');
 const AnalyticsTracker = require('./analyticsTracker');
 const PromiseUtils = require('@duelyst/common/utils/utils_promise');
 const { onType } = require('@duelyst/common/utils/utils_promise');
+const { requestJson, setDefaultHeaders } = require('@duelyst/common/request');
 
 // require the Handlebars Template Helpers extension here since it modifies core Marionette code
 require('./ui/extensions/handlebars_template_helpers');
@@ -170,6 +176,51 @@ require('./ui/extensions/handlebars_template_helpers');
 require('./ui/extensions/bootstrap_tooltip');
 
 localStorage.debug = 'session:*';
+
+// region E2E TEST SEAM #
+
+/*
+  Dev-only seam for test/e2e/screen-tour.spec.mjs (issue #2, decision D1). Every manager is already
+  on `window`; App, Scene and the layout classes are not, and the tour needs them to navigate the
+  way the app itself does (App.showCollection etc.) and to check which view a region holds.
+
+  The guard is a literal comparison on purpose, not UtilsEnv.getIsInProduction(): a function call is
+  opaque to the bundler, so that form ships in production and staging bundles and merely never runs.
+  `process.env.NODE_ENV` is a Vite `define`, so this condition folds and the block is eliminated from
+  both. It mirrors getIsInProduction() (production || staging, packages/common/utils/utils_env.ts);
+  keep the two in step.
+*/
+if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'staging') {
+  window.__duelystE2E = {
+    App,
+    Scene,
+    layouts: {
+      MainMenuItemView,
+      PlayLayout,
+      RiftShell,
+      CollectionLayout,
+      CodexShell,
+      ShopShell,
+      WatchShell,
+      TutorialLessonsShell,
+      BoosterPackUnlockLayout,
+      GameShell,
+      QuestLogShell,
+      ErrorDialogShell,
+      ActivityDialogShell,
+      ConfirmDialogShell,
+      ChangeUsernameShell,
+      SelectUsernameShell,
+      ChangePortraitShell,
+      ChangeBattleMapShell,
+      RedeemGiftCodeShell,
+      AccountInventoryResetShell,
+      RegistrationShell,
+    },
+  };
+}
+
+// endregion E2E TEST SEAM
 
 //
 // --- Utility ---- #
@@ -190,7 +241,7 @@ if (process.env.AI_TOOLS_ENABLED) {
 
   window.ai_v1_findNextActions = (playerId, difficulty) =>
     new Promise((resolve, reject) => {
-      const request = $.ajax({
+      const request = requestJson({
         url: 'http://localhost:5001/v1_find_next_actions',
         data: JSON.stringify({
           game_session_data: SDK.GameSession.getInstance().generateGameSessionSnapshot(),
@@ -202,31 +253,32 @@ if (process.env.AI_TOOLS_ENABLED) {
         dataType: 'json',
       });
 
-      request.done((res) => {
-        const actionsData = JSON.parse(res.actions);
-        const actions = [];
-        for (const actionData of Array.from<any>(actionsData)) {
-          const action = SDK.GameSession.getInstance().deserializeActionFromFirebase(actionData);
-          actions.push(action);
-        }
-        console.log('v1_find_next_actions -> ', actions);
-        return resolve(actions);
-      });
-
-      request.fail((jqXHR) => {
-        let errorMessage;
-        if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
-          errorMessage = jqXHR.responseJSON.message;
-        } else {
-          errorMessage = 'Something went wrong.';
-        }
-        return reject(errorMessage);
-      });
+      request.then(
+        (res) => {
+          const actionsData = JSON.parse(res.actions);
+          const actions = [];
+          for (const actionData of Array.from<any>(actionsData)) {
+            const action = SDK.GameSession.getInstance().deserializeActionFromFirebase(actionData);
+            actions.push(action);
+          }
+          console.log('v1_find_next_actions -> ', actions);
+          return resolve(actions);
+        },
+        (error) => {
+          let errorMessage;
+          if (error.responseJSON && error.responseJSON.message) {
+            errorMessage = error.responseJSON.message;
+          } else {
+            errorMessage = 'Something went wrong.';
+          }
+          return reject(errorMessage);
+        },
+      );
     }).catch(App._error);
 
   window.ai_v2_findActionSequence = (playerId, depthLimit, msTimeLimit) =>
     new Promise((resolve, reject) => {
-      const request = $.ajax({
+      const request = requestJson({
         url: 'http://localhost:5001/v2_find_action_sequence',
         data: JSON.stringify({
           game_session_data: SDK.GameSession.getInstance().generateGameSessionSnapshot(),
@@ -239,21 +291,22 @@ if (process.env.AI_TOOLS_ENABLED) {
         dataType: 'json',
       });
 
-      request.done((res) => {
-        const sequenceActionsData = JSON.parse(res.sequence_actions);
-        console.log('ai_v2_findActionSequence -> ', sequenceActionsData);
-        return resolve(sequenceActionsData);
-      });
-
-      request.fail((jqXHR) => {
-        let errorMessage;
-        if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
-          errorMessage = jqXHR.responseJSON.message;
-        } else {
-          errorMessage = 'Something went wrong.';
-        }
-        return reject(errorMessage);
-      });
+      request.then(
+        (res) => {
+          const sequenceActionsData = JSON.parse(res.sequence_actions);
+          console.log('ai_v2_findActionSequence -> ', sequenceActionsData);
+          return resolve(sequenceActionsData);
+        },
+        (error) => {
+          let errorMessage;
+          if (error.responseJSON && error.responseJSON.message) {
+            errorMessage = error.responseJSON.message;
+          } else {
+            errorMessage = 'Something went wrong.';
+          }
+          return reject(errorMessage);
+        },
+      );
     }).catch(App._error);
 
   window.ai_gameStarted = false;
@@ -282,7 +335,7 @@ if (process.env.AI_TOOLS_ENABLED) {
     }
 
     return new Promise<void>((resolve, reject) => {
-      const request = $.ajax({
+      const request = requestJson({
         url: 'http://localhost:5001/stop_game',
         data: JSON.stringify({}),
         type: 'POST',
@@ -290,17 +343,18 @@ if (process.env.AI_TOOLS_ENABLED) {
         dataType: 'json',
       });
 
-      request.done((res) => resolve());
-
-      request.fail((jqXHR) => {
-        let errorMessage;
-        if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
-          errorMessage = jqXHR.responseJSON.message;
-        } else {
-          errorMessage = 'Something went wrong.';
-        }
-        return reject(errorMessage);
-      });
+      request.then(
+        (res) => resolve(),
+        (error) => {
+          let errorMessage;
+          if (error.responseJSON && error.responseJSON.message) {
+            errorMessage = error.responseJSON.message;
+          } else {
+            errorMessage = 'Something went wrong.';
+          }
+          return reject(errorMessage);
+        },
+      );
     }).catch(App._error);
   };
 
@@ -349,7 +403,7 @@ if (process.env.AI_TOOLS_ENABLED) {
 
           // request run simulation
           const startSimulationPromise = new Promise((resolve, reject) => {
-            const request = $.ajax({
+            const request = requestJson({
               url: 'http://localhost:5001/start_game',
               data: JSON.stringify({
                 ai_1_version: ai1Version,
@@ -366,17 +420,18 @@ if (process.env.AI_TOOLS_ENABLED) {
               dataType: 'json',
             });
 
-            request.done((res) => resolve(JSON.parse(res.game_session_data)));
-
-            request.fail((jqXHR) => {
-              let errorMessage;
-              if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
-                errorMessage = jqXHR.responseJSON.message;
-              } else {
-                errorMessage = 'Something went wrong.';
-              }
-              return reject(errorMessage);
-            });
+            request.then(
+              (res) => resolve(JSON.parse(res.game_session_data)),
+              (error) => {
+                let errorMessage;
+                if (error.responseJSON && error.responseJSON.message) {
+                  errorMessage = error.responseJSON.message;
+                } else {
+                  errorMessage = 'Something went wrong.';
+                }
+                return reject(errorMessage);
+              },
+            );
           });
 
           // start loading
@@ -464,7 +519,7 @@ if (process.env.AI_TOOLS_ENABLED) {
 
         // request run simulation
         return new Promise<void>((resolve, reject) => {
-          const request = $.ajax({
+          const request = requestJson({
             url: 'http://localhost:5001/start_game_from_data',
             data: JSON.stringify({
               ai_1_version: ai1Version,
@@ -478,17 +533,18 @@ if (process.env.AI_TOOLS_ENABLED) {
             dataType: 'json',
           });
 
-          request.done((res) => resolve());
-
-          request.fail((jqXHR) => {
-            let errorMessage;
-            if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
-              errorMessage = jqXHR.responseJSON.message;
-            } else {
-              errorMessage = 'Something went wrong.';
-            }
-            return reject(errorMessage);
-          });
+          request.then(
+            (res) => resolve(),
+            (error) => {
+              let errorMessage;
+              if (error.responseJSON && error.responseJSON.message) {
+                errorMessage = error.responseJSON.message;
+              } else {
+                errorMessage = 'Something went wrong.';
+              }
+              return reject(errorMessage);
+            },
+          );
         });
       })
       .then(() => {
@@ -550,7 +606,7 @@ if (process.env.AI_TOOLS_ENABLED) {
       // request step game
       window.ai_gameStepsDataPromise = PromiseUtils.cancellable(
         new Promise((resolve, reject) => {
-          const request = $.ajax({
+          const request = requestJson({
             url: 'http://localhost:5001/step_game',
             data: JSON.stringify({
               game_id: SDK.GameSession.getInstance().getGameId(),
@@ -560,22 +616,23 @@ if (process.env.AI_TOOLS_ENABLED) {
             dataType: 'json',
           });
 
-          request.done((res) => {
-            if (res.steps != null) {
-              return resolve(JSON.parse(res.steps));
-            }
-            return resolve([]);
-          });
-
-          request.fail((jqXHR) => {
-            let errorMessage;
-            if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
-              errorMessage = jqXHR.responseJSON.message;
-            } else {
-              errorMessage = 'Something went wrong.';
-            }
-            return reject(errorMessage);
-          });
+          request.then(
+            (res) => {
+              if (res.steps != null) {
+                return resolve(JSON.parse(res.steps));
+              }
+              return resolve([]);
+            },
+            (error) => {
+              let errorMessage;
+              if (error.responseJSON && error.responseJSON.message) {
+                errorMessage = error.responseJSON.message;
+              } else {
+                errorMessage = 'Something went wrong.';
+              }
+              return reject(errorMessage);
+            },
+          );
         }).then((stepsData) => {
           Logger.module('APPLICATION').log(
             'ai_stepAIvAIGame -> steps:',
@@ -642,7 +699,7 @@ if (process.env.AI_TOOLS_ENABLED) {
 
     // request run games
     return new Promise<void>((resolve, reject) => {
-      const request = $.ajax({
+      const request = requestJson({
         url: 'http://localhost:5001/run_headless_games',
         data: JSON.stringify({
           ai_1_version: ai1Version,
@@ -660,17 +717,18 @@ if (process.env.AI_TOOLS_ENABLED) {
         dataType: 'json',
       });
 
-      request.done((res) => resolve());
-
-      request.fail((jqXHR) => {
-        let errorMessage;
-        if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
-          errorMessage = jqXHR.responseJSON.message;
-        } else {
-          errorMessage = 'Something went wrong.';
-        }
-        return reject(errorMessage);
-      });
+      request.then(
+        (res) => resolve(),
+        (error) => {
+          let errorMessage;
+          if (error.responseJSON && error.responseJSON.message) {
+            errorMessage = error.responseJSON.message;
+          } else {
+            errorMessage = 'Something went wrong.';
+          }
+          return reject(errorMessage);
+        },
+      );
     });
   };
 }
@@ -880,9 +938,9 @@ App._showSelectUsername = function (data) {
 
     // show selection dialog
     const selectUsernameModel = new Backbone.Model({});
-    const selectUsernameItemView = new SelectUsernameItemView({ model: selectUsernameModel });
+    const selectUsernameItemView = new SelectUsernameShell({ model: selectUsernameModel });
     selectUsernameItemView.listenToOnce(selectUsernameItemView, 'success', () =>
-      // TODO: move this into SelectUsernameItemView
+      // TODO: move this into SelectUsernameShell
       // We refresh token so the username property is now included
       Session.refreshToken().then((refreshed) => {}),
     );
@@ -946,11 +1004,10 @@ App._showTutorialLessons = function (lastCompletedChallenge) {
       });
 
     // show main menu
-    const tutorialLessonsLayoutView = new TutorialLessonsLayout({
+    const tutorialLessonsShell = new TutorialLessonsShell({
       lastCompletedChallenge,
     });
-    const contentPromise =
-      NavigationManager.getInstance().showContentView(tutorialLessonsLayoutView);
+    const contentPromise = NavigationManager.getInstance().showContentView(tutorialLessonsShell);
 
     return Promise.all([viewPromise, contentPromise]);
   });
@@ -1027,14 +1084,11 @@ App._showMainMenu = function () {
               QuestsManager.getInstance().hasUnreadQuests() ||
               QuestsManager.getInstance().hasUnreadDailyChallenges()
             ) {
-              modalPromise = NavigationManager.getInstance().toggleModalViewByClass(
-                QuestLogLayout,
-                {
-                  collection: QuestsManager.getInstance().getQuestCollection(),
-                  model: ProgressionManager.getInstance().gameCounterModel,
-                  showConfirm: true,
-                },
-              );
+              modalPromise = NavigationManager.getInstance().toggleModalViewByClass(QuestLogShell, {
+                collection: QuestsManager.getInstance().getQuestCollection(),
+                model: ProgressionManager.getInstance().gameCounterModel,
+                showConfirm: true,
+              });
             }
           }
 
@@ -1110,7 +1164,7 @@ App.showPlay = function (playModeIdentifier, showingDirectlyFromGame) {
 App.showWatch = function () {
   if (
     !App.getIsLoggedIn() ||
-    NavigationManager.getInstance().getContentView() instanceof WatchLayout
+    NavigationManager.getInstance().getContentView() instanceof WatchShell
   ) {
     return Promise.reject();
   }
@@ -1124,7 +1178,7 @@ App.showWatch = function () {
     NavigationManager.getInstance().addMajorRoute('watch', App.showWatch, App);
 
     // show layout
-    return NavigationManager.getInstance().showContentView(new WatchLayout());
+    return NavigationManager.getInstance().showContentView(new WatchShell());
   });
 };
 
@@ -1137,7 +1191,7 @@ App.showShop = function () {
     // add mode to route
     NavigationManager.getInstance().addMajorRoute('shop', App.showShop, App);
     // show layout
-    return NavigationManager.getInstance().showContentView(new ShopLayout());
+    return NavigationManager.getInstance().showContentView(new ShopShell());
   });
 };
 
@@ -1178,7 +1232,7 @@ App.showCollection = function () {
 App.showCodex = function () {
   if (
     !App.getIsLoggedIn() ||
-    NavigationManager.getInstance().getContentView() instanceof CodexLayout
+    NavigationManager.getInstance().getContentView() instanceof CodexShell
   ) {
     return Promise.reject();
   }
@@ -1193,7 +1247,7 @@ App.showCodex = function () {
     return Promise.all([
       Scene.getInstance().showContent(new CodexLayer(), true),
       NavigationManager.getInstance().showContentView(
-        new CodexLayout({ model: new Backbone.Model() }),
+        new CodexShell({ model: new Backbone.Model() }),
       ),
     ]);
   });
@@ -1254,13 +1308,16 @@ App.onLogin = function (data) {
   // save token to localStorage
   Storage.set('token', data.token);
 
-  // setup ajax headers for jquery/backbone requests
-  $.ajaxSetup({
-    headers: {
-      Authorization: `Bearer ${data.token}`,
-      'Client-Version': window.BUILD_VERSION,
-    },
-  });
+  // setup ajax headers for jquery/backbone requests. jQuery still owns
+  // Backbone.sync, so both header registries have to be told (see
+  // packages/common/request); ajaxSetup deep-extends, and setDefaultHeaders merges
+  // to match.
+  const sessionHeaders = {
+    Authorization: `Bearer ${data.token}`,
+    'Client-Version': window.BUILD_VERSION,
+  };
+  $.ajaxSetup({ headers: sessionHeaders });
+  setDefaultHeaders(sessionHeaders);
 
   // check is new signup flag is passed
   // can't use analytics data since the first login may have
@@ -1332,10 +1389,19 @@ App.onLogin = function (data) {
     .catch((err) => {
       App.managersReadyDeferred.reject();
       Logger.module('APPLICATION').log('ERROR initializing managers');
-      if (err === null) {
+      if (err == null) {
         err = new Error('ERROR initializing managers');
       }
-      App._error(err.message);
+      // Not App._error: with no main screen in flight it shows the dialog only
+      // after App.main(), which waits on the managers that just failed, so the
+      // dialog never appeared and the client sat on the loading screen.
+      NavigationManager.getInstance().requestUserTriggeredNavigationUnlocked(App._userNavLockId);
+      // On a reload with a stored session no package has loaded yet, so the
+      // opaque #app-preloading screen is still up and would paint over the dialog.
+      PackageManager.getInstance()._removePreloadingUI();
+      NavigationManager.getInstance().showDialogView(
+        new ErrorDialogShell({ message: err.message }),
+      );
       throw err;
     })
     .finally(() => {});
@@ -1474,11 +1540,8 @@ App.onLogout = function () {
   Storage.remove('token');
 
   // remove ajax headers with new call to ajaxSetup
-  $.ajaxSetup({
-    headers: {
-      Authorization: '',
-    },
-  });
+  $.ajaxSetup({ headers: { Authorization: '' } });
+  setDefaultHeaders({ Authorization: '' });
 
   // Trigger the eventbus logout event for the ui/managers
   EventBus.getInstance().trigger(EVENTS.session_logged_out);
@@ -1705,29 +1768,30 @@ App._spectateGame = function (e) {
 // See games_manager spectateBuddyGame method, works same way
 App.spectateBuddyGame = (buddyId) =>
   new Promise((resolve, reject) => {
-    const request = $.ajax({
+    const request = requestJson({
       url: `${process.env.API_URL}/api/me/spectate/${buddyId}`,
       type: 'GET',
       contentType: 'application/json',
       dataType: 'json',
     });
 
-    request.done((response) => {
-      App._spectateGame({
-        gameData: response.gameData,
-        token: response.token,
-        playerId: buddyId,
-      });
-      return resolve(response);
-    });
-
-    request.fail((response) => {
-      const error =
-        (response && response.responseJSON && response.responseJSON.error) ||
-        'SPECTATE request failed';
-      EventBus.getInstance().trigger(EVENTS.ajax_error, error);
-      return reject(new Error(error));
-    });
+    request.then(
+      (response) => {
+        App._spectateGame({
+          gameData: response.gameData,
+          token: response.token,
+          playerId: buddyId,
+        });
+        return resolve(response);
+      },
+      (response) => {
+        const error =
+          (response && response.responseJSON && response.responseJSON.error) ||
+          'SPECTATE request failed';
+        EventBus.getInstance().trigger(EVENTS.ajax_error, error);
+        return reject(new Error(error));
+      },
+    );
   });
 
 // Event handler fired when spectate is pressed in Discord with spectateSecret passed in
@@ -1773,13 +1837,13 @@ App._error = function (errorMessage) {
     // to avoid infinite loop of loading main menu
     if (App._mainPromise || process.env.NODE_ENV === 'local') {
       return NavigationManager.getInstance().showDialogView(
-        new ErrorDialogItemView({ message: errorMessage }),
+        new ErrorDialogShell({ message: errorMessage }),
       );
     }
     // otherwise load the main menu and show the error dialog
     return App.main().then(() =>
       NavigationManager.getInstance().showDialogView(
-        new ErrorDialogItemView({ message: errorMessage }),
+        new ErrorDialogShell({ message: errorMessage }),
       ),
     );
   }
@@ -2143,7 +2207,7 @@ App._startSinglePlayerGame = function (
   // request single player game
   App._singlePlayerGamePromise = PromiseUtils.cancellable(
     new Promise((resolve, reject) => {
-      const request = $.ajax({
+      const request = requestJson({
         url: `${process.env.API_URL}/api/me/games/single_player`,
         data: JSON.stringify({
           deck: myPlayerDeck,
@@ -2160,15 +2224,15 @@ App._startSinglePlayerGame = function (
         dataType: 'json',
       });
 
-      request.done((res) => resolve(res));
-
-      request.fail((jqXHR) =>
-        reject(
-          (jqXHR &&
-            jqXHR.responseJSON &&
-            (jqXHR.responseJSON.error || jqXHR.responseJSON.message)) ||
-            'Connection error. Please retry.',
-        ),
+      request.then(
+        (res) => resolve(res),
+        (error) =>
+          reject(
+            (error &&
+              error.responseJSON &&
+              (error.responseJSON.error || error.responseJSON.message)) ||
+              'Connection error. Please retry.',
+          ),
       );
     }),
   );
@@ -2279,7 +2343,7 @@ App._startBossBattleGame = function (
 
   // request boss battle game
   const bossBattleGamePromise = new Promise((resolve, reject) => {
-    const request = $.ajax({
+    const request = requestJson({
       url: `${process.env.API_URL}/api/me/games/boss_battle`,
       data: JSON.stringify({
         deck: myPlayerDeck,
@@ -2293,13 +2357,15 @@ App._startBossBattleGame = function (
       dataType: 'json',
     });
 
-    request.done((res) => resolve(res));
-
-    request.fail((jqXHR) =>
-      reject(
-        (jqXHR && jqXHR.responseJSON && (jqXHR.responseJSON.error || jqXHR.responseJSON.message)) ||
-          'Connection error. Please retry.',
-      ),
+    request.then(
+      (res) => resolve(res),
+      (error) =>
+        reject(
+          (error &&
+            error.responseJSON &&
+            (error.responseJSON.error || error.responseJSON.message)) ||
+            'Connection error. Please retry.',
+        ),
     );
   });
 
@@ -2363,21 +2429,21 @@ App._startGameForReplay = function (replayData) {
       }
 
       return new Promise((resolve, reject) => {
-        const request = $.ajax({
+        const request = requestJson({
           url,
           type: 'GET',
           contentType: 'application/json',
           dataType: 'json',
         });
-        request
-          .done((response) => resolve(response))
-          .fail((response) =>
+        request.then(
+          (response) => resolve(response),
+          (response) =>
             reject(
               new Error(
                 `Error downloading replay data: ${__guard__(response != null ? response.responseJSON : undefined, (x) => x.message)}`,
               ),
             ),
-          );
+        );
       });
     })
     .then(function (replayResponseData) {
@@ -2905,7 +2971,7 @@ App._startGame = function () {
   if (challenge != null && !(challenge instanceof SDK.Sandbox)) {
     gameUIViewClass = TutorialLayout;
   } else {
-    gameUIViewClass = GameLayout;
+    gameUIViewClass = GameShell;
   }
 
   // load resources for game session
@@ -3390,7 +3456,7 @@ App._startLoadingGameOverData = function () {
  */
 App.showVictoryWhenGameDataReady = function () {
   // show activity dialog
-  NavigationManager.getInstance().showDialogView(new ActivityDialogItemView());
+  NavigationManager.getInstance().showDialogView(new ActivityDialogShell());
 
   // resolve when post game assets are done loading
   return PackageManager.getInstance()
@@ -4262,12 +4328,6 @@ App.showFactionXpReward = function (userGameModel, rewardModels) {
   return App.showProgressReward(nextUnreadReward);
 };
 
-App.showNewBeginnerQuests = (beginnerQuestsCollection) =>
-  NavigationManager.getInstance().toggleModalViewByClass(QuestLogLayout, {
-    collection: beginnerQuestsCollection,
-    showConfirm: true,
-  });
-
 App.showFreeCardOfTheDayReward = (opts) =>
   Promise.all([
     NavigationManager.getInstance().destroyModalView(),
@@ -4280,7 +4340,7 @@ App.showFreeCardOfTheDayReward = (opts) =>
     return App.setCallbackWhenCancel(() => {
       Scene.getInstance().destroyOverlay();
       return App._showMainMenu().then(() => {
-        NavigationManager.getInstance().toggleModalViewByClass(QuestLogLayout, {
+        NavigationManager.getInstance().toggleModalViewByClass(QuestLogShell, {
           collection: QuestsManager.getInstance().getQuestCollection(),
           model: ProgressionManager.getInstance().gameCounterModel,
         });
@@ -4343,7 +4403,7 @@ App.onUserTriggeredCancel = function () {
     if (
       gameLayer != null &&
       !gameLayer.getIsDisabled() &&
-      NavigationManager.getInstance().getIsShowingContentViewClass(GameLayout)
+      NavigationManager.getInstance().getIsShowingContentViewClass(GameShell)
     ) {
       // when in game that is not over
       if (gameSession.getIsMyFollowupActiveAndCancellable()) {
@@ -4378,7 +4438,7 @@ App.onUserTriggeredCancel = function () {
         (NavigationManager.getInstance().getIsShowingContentViewClass(LoaderItemView) ||
           NavigationManager.getInstance().getIsShowingContentViewClass(LoginMenuItemView) ||
           NavigationManager.getInstance().getIsShowingContentViewClass(MainMenuItemView) ||
-          NavigationManager.getInstance().getIsShowingContentViewClass(TutorialLessonsLayout))
+          NavigationManager.getInstance().getIsShowingContentViewClass(TutorialLessonsShell))
       ) {
         // show esc main menu when on loading or login or main
         cancelPromises.push(
@@ -4682,7 +4742,7 @@ App._confirmResolutionChange = function () {
       confirmData.message += ' You will be able to continue your game, but you may miss your turn!';
     }
   }
-  const confirmDialogItemView = new ConfirmDialogItemView(confirmData);
+  const confirmDialogItemView = new ConfirmDialogShell(confirmData);
   confirmDialogItemView.listenToOnce(confirmDialogItemView, 'confirm', () => {
     // update resolution after confirm
     App._lastResolution = CONFIG.resolution;
@@ -4940,9 +5000,7 @@ App.getMinBrowserVersions = function () {
     return Promise.resolve();
   }
   return new Promise((resolve, reject) => {
-    const minBrowserVersionRef = new Firebase(process.env.FIREBASE_URL)
-      .child('system-status')
-      .child('browsers');
+    const minBrowserVersionRef = dbRef('system-status/browsers');
 
     const defaults = {
       Chrome: 50,
@@ -4954,17 +5012,21 @@ App.getMinBrowserVersions = function () {
 
     // create a timeout to skip check in case Firebase lags (so atleast user does not get stuck on black screen)
     const minBrowserVersionTimeout = setTimeout(() => {
-      minBrowserVersionRef.off();
+      stopListening();
       return resolve(defaults);
     }, 5000);
 
-    minBrowserVersionRef.once('value', (snapshot) => {
-      clearTimeout(minBrowserVersionTimeout);
-      if (!snapshot.val()) {
-        return resolve(defaults);
-      }
-      return resolve(snapshot.val());
-    });
+    const stopListening = onValue(
+      minBrowserVersionRef,
+      (snapshot) => {
+        clearTimeout(minBrowserVersionTimeout);
+        if (!snapshot.val()) {
+          return resolve(defaults);
+        }
+        return resolve(snapshot.val());
+      },
+      { onlyOnce: true },
+    );
   });
 };
 
@@ -5123,11 +5185,8 @@ App.isVersionValid = function (minimumVersion) {
 // grabs configuration from server we're running on and call App.start()
 App.setup = function () {
   // mark all requests with buld version
-  $.ajaxSetup({
-    headers: {
-      'Client-Version': process.env.VERSION,
-    },
-  });
+  $.ajaxSetup({ headers: { 'Client-Version': process.env.VERSION } });
+  setDefaultHeaders({ 'Client-Version': process.env.VERSION });
 
   // check if it is a new user and we should redirect otherwise start as normal
   if (Landing.isNewUser() && Landing.shouldRedirect()) {
@@ -5152,28 +5211,30 @@ App.getMinBrowserVersions().then((supportedBrowsers) => {
     return App.glTestFailed();
   }
 
-  App.minVersionRef = new Firebase(process.env.FIREBASE_URL)
-    .child('system-status')
-    .child('minimum_version');
+  App.minVersionRef = dbRef('system-status/minimum_version');
 
   // wrap App.setup() in _.once() just to be safe from double calling
   App.setupOnce = _.once(App.setup);
 
   // create a timeout to skip version check in case Firebase lags (so atleast user does not get stuck on black screen)
   App.versionCheckTimeout = setTimeout(() => {
-    App.minVersionRef.off();
+    App.stopMinVersionCheck();
     return App.setupOnce();
   }, 5000);
 
   // read minimum version from Firebase and perform check, if fails, show error html
   // otherwise start application as normal
-  return App.minVersionRef.once('value', (snapshot) => {
-    clearTimeout(App.versionCheckTimeout);
-    if (!App.isVersionValid(snapshot.val())) {
-      return App.versionTestFailed();
-    }
-    return App.setupOnce();
-  });
+  App.stopMinVersionCheck = onValue(
+    App.minVersionRef,
+    (snapshot) => {
+      clearTimeout(App.versionCheckTimeout);
+      if (!App.isVersionValid(snapshot.val())) {
+        return App.versionTestFailed();
+      }
+      return App.setupOnce();
+    },
+    { onlyOnce: true },
+  );
 });
 
 function __guard__(value, transform) {

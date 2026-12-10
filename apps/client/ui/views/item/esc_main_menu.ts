@@ -8,7 +8,7 @@ var audio_engine = require('../../../audio/audio_engine');
 var NavigationManager = require('../../managers/navigation_manager');
 var EscMainMenuTmpl = require('../../templates/item/esc_main_menu.hbs');
 var UtilityMenuItemView = require('./utility_menu');
-var ConfirmDialogItemView = require('./confirm_dialog');
+var ConfirmDialogShell = require('../../shells/confirm_dialog_shell');
 
 var EscMainMenuItemView = UtilityMenuItemView.extend({
   template: EscMainMenuTmpl,
@@ -57,7 +57,7 @@ var EscMainMenuItemView = UtilityMenuItemView.extend({
   },
 
   onLogoutClicked: function () {
-    var confirmDialogItemView = new ConfirmDialogItemView({
+    var confirmDialogItemView = new ConfirmDialogShell({
       title: 'Are you sure you want to logout?',
     });
     this.listenToOnce(
@@ -79,7 +79,7 @@ var EscMainMenuItemView = UtilityMenuItemView.extend({
 
   onDesktopQuitClicked: function () {
     if (window.isDesktop) {
-      var confirmDialogItemView = new ConfirmDialogItemView({
+      var confirmDialogItemView = new ConfirmDialogShell({
         title: 'Are you sure you want to quit?',
       });
       this.listenToOnce(
