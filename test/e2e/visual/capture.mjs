@@ -489,13 +489,11 @@ async function pinnedGame(page, ctx) {
 }
 
 /**
- * A live practice game held at the mulligan (#103): the choose-hand dialog
- * and my profile preview are the game screen's own DOM, and the canvas under
- * them is hidden in the .dom image, so the dialog row gates even though the
- * hand is random. Both live rows share one game: a second practice game
- * cannot start while the first is still in battle, so a row that finds the
- * mulligan already up captures it as is. The pinned rows after them reset the
- * session themselves.
+ * A live practice game held at the mulligan (#103): the choose-hand dialog is
+ * the game screen's own DOM, and the canvas under it is hidden in the .dom
+ * image, so the row gates even though the hand is random. A second practice game cannot start while the
+ * first is still in battle, so a live row that finds the mulligan already up
+ * captures it as is. The pinned rows after it reset the session themselves.
  */
 const liveMulligan = async (page) => {
   const up = await page.evaluate(
@@ -732,14 +730,9 @@ export const SCREENS = [
     go: liveMulligan,
     clip: '#app-game-choose-hand .modal-dialog',
   },
-  {
-    // my seat is random in a live game, so this row's noise decides
-    name: 'GameShell-profile-preview',
-    game: true,
-    frameGate: false,
-    go: liveMulligan,
-    clip: '.app-game-player-profile-preview .profile-summary',
-  },
+  // no profile-preview row: a live game seats me at random, and the preview
+  // mirrors with the seat, so its before/after pair failed on seat alone
+  // (PR #104); the unit tests and the hand check cover it
   {
     name: 'MyPlayerPopoverShell',
     game: true,
