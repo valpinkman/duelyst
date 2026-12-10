@@ -5,7 +5,7 @@
  *
  *   node test/e2e/visual/run.mjs --before <ref> --after <ref> --dist <dir> \
  *        [--base-url http://localhost:3000] [--screens A,B] [--user <name>] \
- *        [--work <dir>] [--noise] [--keep] [--no-rift-run]
+ *        [--work <dir>] [--noise] [--keep] [--no-rift-run] [--game <file>]
  *
  * `--dist` is the directory the running stack serves the client from: the
  * api container bind-mounts `./dist/src` (docker-compose.yaml), so it is
@@ -21,6 +21,9 @@
  *   2. swaps the after build in and, without --user, sets up a fresh account
  *      (registered, tutorial skipped, rift run claimed unless --no-rift-run,
  *      which leaves the rift screen on its empty state),
+ *   2b. when --screens names an in-game row and no --game is given, records
+ *      one practice game on the after build into <work>/game.json (#101):
+ *      every capture replays that file, so the board is the same on both,
  *   3. swaps the before build in and captures (twice with --noise),
  *   4. swaps the after build in and captures,
  *   5. restores --dist, compares, and exits non-zero if any screen is over
@@ -36,7 +39,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { capture } from './capture.mjs';
+import { capture, SCREENS } from './capture.mjs';
 import { compareDirs } from './compare.mjs';
 
 function parseArgs(argv) {
@@ -102,16 +105,26 @@ async function main() {
       swapInto(flags.dist, afterBuild);
       await capture({ baseUrl, user, setup: true, riftRunAtSetup: !flags['no-rift-run'] });
     }
+    // the in-game rows replay one recorded practice game on every capture (#101)
+    let gameFile = flags.game ? path.resolve(flags.game) : null;
+    const wantsGame = SCREENS.some((s) => s.game && screens?.includes(s.name));
+    if (wantsGame && gameFile == null) {
+      gameFile = path.join(work, 'game.json');
+      swapInto(flags.dist, afterBuild);
+      await capture({ baseUrl, user, recordGameTo: gameFile });
+    }
     const dir = (name) => path.join(work, name);
     for (const d of ['before', 'before-repeat', 'after', 'diff']) {
       fs.rmSync(dir(d), { recursive: true, force: true });
     }
 
     swapInto(flags.dist, beforeBuild);
-    await capture({ baseUrl, user, out: dir('before'), screens });
-    if (flags.noise) await capture({ baseUrl, user, out: dir('before-repeat'), screens });
+    await capture({ baseUrl, user, out: dir('before'), screens, gameFile });
+    if (flags.noise) {
+      await capture({ baseUrl, user, out: dir('before-repeat'), screens, gameFile });
+    }
     swapInto(flags.dist, afterBuild);
-    await capture({ baseUrl, user, out: dir('after'), screens });
+    await capture({ baseUrl, user, out: dir('after'), screens, gameFile });
 
     ({ failures } = compareDirs(dir('before'), dir('after'), dir('diff'), {
       noiseDir: flags.noise ? dir('before-repeat') : null,

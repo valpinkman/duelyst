@@ -21,7 +21,9 @@
  * turning red and moving down (the negative test on the real stack) is only
  * 0.15 % of a 1280x720 frame - under 0.5 %. With --noise, the before build
  * captured a second time sets each screen's noise floor, and a screen fails
- * only when it exceeds max(floor, 2 x its noise). The exit code is the number of failures,
+ * only when it exceeds max(floor, 2 x its noise). An image capture.mjs lists
+ * under `info` in either side's capture.json (a whole frame whose cocos
+ * backdrop never holds still, #97) is reported but never fails. The exit code is the number of failures,
  * capped at 1, so a script or CI step can gate on it.
  */
 
@@ -92,6 +94,18 @@ export function strip(images) {
   return out;
 }
 
+/** The image names either side's capture.json marks informational. */
+function infoNames(...dirs) {
+  const names = new Set();
+  for (const dir of dirs) {
+    const file = dir && path.join(dir, 'capture.json');
+    if (file && fs.existsSync(file)) {
+      for (const n of JSON.parse(fs.readFileSync(file, 'utf8')).info ?? []) names.add(n);
+    }
+  }
+  return names;
+}
+
 function pngNames(dir) {
   if (!dir || !fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter((f) => f.endsWith('.png'));
@@ -106,6 +120,7 @@ export function compareDirs(beforeDir, afterDir, outDir, opts = {}) {
   const { threshold = 0.1, maxDiff = 0.5, maxDiffDom = 0.05, noiseDir = null } = opts;
   fs.mkdirSync(outDir, { recursive: true });
   const names = [...new Set([...pngNames(beforeDir), ...pngNames(afterDir)])].sort();
+  const info = infoNames(beforeDir, afterDir);
   const rows = [];
   for (const file of names) {
     const name = file.replace(/\.png$/, '');
@@ -146,7 +161,9 @@ export function compareDirs(beforeDir, afterDir, outDir, opts = {}) {
       sizeChanged: result.sizeChanged,
       noise,
       limit,
-      fail: result.sizeChanged || result.percent > limit,
+      over: result.sizeChanged || result.percent > limit,
+      info: info.has(name),
+      fail: !info.has(name) && (result.sizeChanged || result.percent > limit),
     });
   }
   const failures = rows.filter((r) => r.fail).length;
@@ -175,11 +192,15 @@ export function toMarkdown(rows, { threshold, maxDiff, maxDiffDom }) {
   for (const r of rows) {
     const result = r.missing
       ? `FAIL (missing ${r.missing})`
-      : r.sizeChanged
-        ? 'FAIL (size changed)'
-        : r.fail
-          ? 'FAIL'
-          : 'ok';
+      : r.info
+        ? r.over
+          ? 'over, not gated'
+          : 'ok, not gated'
+        : r.sizeChanged
+          ? 'FAIL (size changed)'
+          : r.fail
+            ? 'FAIL'
+            : 'ok';
     lines.push(`| ${r.name} | ${pct(r.percent)} | ${pct(r.noise)} | ${pct(r.limit)} | ${result} |`);
   }
   return lines.join('\n') + '\n';

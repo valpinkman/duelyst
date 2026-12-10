@@ -352,8 +352,19 @@ node test/e2e/visual/run.mjs --before <commit before the port> --after HEAD \
 - The script runs from the port's checkout against both builds, so it navigates only through what
   both sides share (`__duelystE2E.App`, `Scene`, the NavigationManager); a port that renames a
   screen's internals teaches `capture.mjs` both shapes (the rift screen, #77). `--no-rift-run` sets
-  the account up without its rift run, for the rift screen's empty state. The practice-game screens
-  are out of scope: the board is random from the first draw.
+  the account up without its rift run, for the rift screen's empty state.
+- **In-game rows** (`game: true` in `capture.mjs`, captured only when named in `--screens`) replay
+  one recorded practice game ([#101](https://github.com/valpinkman/duelyst/issues/101)). A live
+  game is random from its first draw (seat, who goes first, hands, draw timing), which made those
+  rows 40–90 % noise. So `run.mjs` plays one practice game on the after build to the start of the
+  account's first turn, writes its serialized session to `<work>/game.json` (or takes `--game
+<file>`), and every capture starts that session in the client the way a joined game starts
+  (`App._startGame()`), with no game server: same board on both builds and on every run. Their `.dom` rows gate (0.000 % noise on the
+  real stack); their whole frames carry the animated battle-map backdrop and are reported, not gated.
+- The main menu's whole frame (and the notifications over it) is **reported, not gated**
+  ([#97](https://github.com/valpinkman/duelyst/issues/97)): its cocos backdrop is never on the
+  same frame twice. `capture.mjs` lists such images in `<out>/capture.json`; their `.dom` rows
+  still gate.
 
 ## 4. The step sequence
 
