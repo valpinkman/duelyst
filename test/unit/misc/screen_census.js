@@ -75,10 +75,10 @@ describe('screen tour census', () => {
     // (#83); 12 since the buddy list did (#86); 11 since the notifications
     // overlay did (#88); 10 since the player popovers' abstract base went
     // with its two subclasses (#94); 9 since the player panels did (#99); 8 since
-    // the game layout did (#103); 7 since the spirit orbs modal did (#105). If
-    // this moves, the census below says which screen to add or remove -
-    // update this number with it.
-    expect(layoutSites()).to.have.length(7);
+    // the game layout did (#103); 7 since the spirit orbs modal did (#105); 6
+    // since the shop did (#107). If this moves, the census below says which
+    // screen to add or remove - update this number with it.
+    expect(layoutSites()).to.have.length(6);
   });
 
   it('has exactly one census entry per LayoutView, in the file that declares it', () => {
@@ -117,9 +117,9 @@ describe('screen tour census', () => {
     }
   });
 
-  it('tours 36 screens: 7 LayoutViews, 27 shells, crafting and the main menu', () => {
+  it('tours 35 screens: 6 LayoutViews, 27 shells, crafting and the main menu', () => {
     const toured = SCREENS.filter((s) => s.status === 'toured');
-    expect(toured.filter((s) => !s.kind)).to.have.length(7);
+    expect(toured.filter((s) => !s.kind)).to.have.length(6);
     // the last concrete subclasses, the player panels, became one shell (#99)
     expect(toured.filter((s) => s.kind === 'subclass')).to.have.length(0);
     expect(toured.filter((s) => s.kind === 'Shell')).to.have.length(27);
@@ -127,7 +127,7 @@ describe('screen tour census', () => {
       'CraftingCompositeView',
       'MainMenuItemView',
     ]);
-    expect(toured).to.have.length(36);
+    expect(toured).to.have.length(35);
   });
 
   it('has exactly one census entry per shell, each toured one checking its component rendered', () => {

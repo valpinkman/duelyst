@@ -112,7 +112,7 @@ const RiftShell = require('./ui/shells/rift_shell');
 const PlayLayer = require('./view/layers/pregame/PlayLayer');
 
 const WatchShell = require('./ui/shells/watch_shell');
-const ShopLayout = require('./ui/views2/shop/shop_layout');
+const ShopShell = require('./ui/shells/shop_shell');
 
 const CodexShell = require('./ui/shells/codex_shell');
 const CodexLayer = require('./view/layers/codex/CodexLayer');
@@ -200,7 +200,7 @@ if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'staging')
       RiftShell,
       CollectionLayout,
       CodexShell,
-      ShopLayout,
+      ShopShell,
       WatchShell,
       TutorialLessonsShell,
       BoosterPackUnlockLayout,
@@ -1191,7 +1191,7 @@ App.showShop = function () {
     // add mode to route
     NavigationManager.getInstance().addMajorRoute('shop', App.showShop, App);
     // show layout
-    return NavigationManager.getInstance().showContentView(new ShopLayout());
+    return NavigationManager.getInstance().showContentView(new ShopShell());
   });
 };
 

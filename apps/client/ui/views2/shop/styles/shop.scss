@@ -520,8 +520,10 @@ div.shop-product-collection-region {
 	}
 }
 
-// the Lit elements of #105 add a box between the old roots and their markup:
-// neither is a box of its own, so the modal and the container lay out as before
+// the Lit elements of #105 and #107 add a box between the old roots and their
+// markup: none is a box of its own, so the modal, the container and the shop
+// lay out as before
+duelyst-shop,
 duelyst-spirit-orbs-modal,
 duelyst-spirit-orbs {
 	display: contents;

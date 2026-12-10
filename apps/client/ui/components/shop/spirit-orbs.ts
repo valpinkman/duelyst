@@ -4,8 +4,8 @@
  * <duelyst-spirit-orbs>: the spirit orb products of the shop, one tab per card
  * set, with the "view cards in set" link-out above them (issue #105, was
  * views2/shop/shop_spirit_orbs_collection_view). Two screens show it:
- * <duelyst-spirit-orbs-modal> (the orbs modal) and, through
- * shells/shop_spirit_orbs_collection_shell.ts, the shop's spirit orbs category.
+ * <duelyst-spirit-orbs-modal> (the orbs modal) and <duelyst-shop> (#107), in
+ * the shop's spirit orbs category.
  *
  * Properties in, events out (docs/BACKBONE_REMOVAL_PLAN.md §3.4): the host
  * computes the product sets from the shop data and the managers, and this
