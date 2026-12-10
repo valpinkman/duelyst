@@ -99,7 +99,7 @@ const LoginMenuItemView = require('./ui/views/item/login_menu');
 
 const Discord = window.isDesktop ? require('@duelyst/common/discord') : null;
 
-const SelectUsernameItemView = require('./ui/views/item/select_username');
+const SelectUsernameShell = require('./ui/shells/select_username_shell');
 
 const Scene = require('./view/Scene');
 const GameLayer = require('./view/layers/game/GameLayer');
@@ -153,6 +153,12 @@ const ConfirmDialogShell = require('./ui/shells/confirm_dialog_shell');
 const PromptDialogItemView = require('./ui/views/item/prompt_dialog');
 const ActivityDialogShell = require('./ui/shells/activity_dialog_shell');
 const ErrorDialogShell = require('./ui/shells/error_dialog_shell');
+const ChangeUsernameShell = require('./ui/shells/change_username_shell');
+const ChangePortraitShell = require('./ui/shells/change_portrait_shell');
+const ChangeBattleMapShell = require('./ui/shells/change_battle_map_shell');
+const RedeemGiftCodeShell = require('./ui/shells/redeem_gift_code_shell');
+const AccountInventoryResetShell = require('./ui/shells/account_inventory_reset_shell');
+const RegistrationShell = require('./ui/shells/registration_shell');
 const AnnouncementModalView = require('./ui/views/item/announcement_modal');
 const ShopSpecialProductAvailableDialogItemView = require('./ui/views2/shop/shop_special_product_available_dialog');
 
@@ -203,6 +209,13 @@ if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'staging')
       ErrorDialogShell,
       ActivityDialogShell,
       ConfirmDialogShell,
+      ChangeUsernameShell,
+      SelectUsernameShell,
+      ChangePortraitShell,
+      ChangeBattleMapShell,
+      RedeemGiftCodeShell,
+      AccountInventoryResetShell,
+      RegistrationShell,
     },
   };
 }
@@ -925,9 +938,9 @@ App._showSelectUsername = function (data) {
 
     // show selection dialog
     const selectUsernameModel = new Backbone.Model({});
-    const selectUsernameItemView = new SelectUsernameItemView({ model: selectUsernameModel });
+    const selectUsernameItemView = new SelectUsernameShell({ model: selectUsernameModel });
     selectUsernameItemView.listenToOnce(selectUsernameItemView, 'success', () =>
-      // TODO: move this into SelectUsernameItemView
+      // TODO: move this into SelectUsernameShell
       // We refresh token so the username property is now included
       Session.refreshToken().then((refreshed) => {}),
     );

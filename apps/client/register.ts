@@ -67,7 +67,7 @@ const LoginMenuItemView = require('./ui/views/item/login_menu');
 const MainMenuItemView = require('./ui/views/item/main_menu');
 const ResumeGameItemView = require('./ui/views/item/resume_game');
 
-const SelectUsernameItemView = require('./ui/views/item/select_username');
+const SelectUsernameShell = require('./ui/shells/select_username_shell');
 
 const Scene = require('./view/Scene');
 const GameLayer = require('./view/layers/game/GameLayer');
@@ -246,9 +246,9 @@ App._showSelectUsername = function (data) {
 
     // show selection dialog
     const selectUsernameModel = new Backbone.Model({});
-    const selectUsernameItemView = new SelectUsernameItemView({ model: selectUsernameModel });
+    const selectUsernameItemView = new SelectUsernameShell({ model: selectUsernameModel });
     selectUsernameItemView.listenToOnce(selectUsernameItemView, 'success', () =>
-      // TODO: move this into SelectUsernameItemView
+      // TODO: move this into SelectUsernameShell
       // We refresh token so the username property is now included
       Session.refreshToken().then((refreshed) => {}),
     );

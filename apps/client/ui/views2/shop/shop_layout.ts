@@ -22,7 +22,7 @@ var CosmeticsFactory = require('@duelyst/sdk/cosmetics/cosmeticsFactory');
 var CosmeticsType = require('@duelyst/sdk/cosmetics/cosmeticsTypeLookup');
 var ShopData = require('@duelyst/data/shop.json');
 
-var RedeemGiftCodeModalView = require('../../views/item/redeem_gift_code_modal');
+var RedeemGiftCodeShell = require('../../shells/redeem_gift_code_shell');
 
 var Session = require('../../../session2');
 
@@ -300,7 +300,7 @@ var ShopLayout = Backbone.Marionette.LayoutView.extend({
   onHelpPress: function (e) {},
 
   onRedeemGiftCodePressed: function () {
-    NavigationManager.getInstance().showModalView(new RedeemGiftCodeModalView());
+    NavigationManager.getInstance().showModalView(new RedeemGiftCodeShell());
   },
 
   onPremiumCurrencyPressed: _.throttle(function (e) {}, 1500, { trailing: false }),

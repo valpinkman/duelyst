@@ -39,8 +39,8 @@ var GamesManager = require('../managers/games_manager');
 var ChatManager = require('../managers/chat_manager');
 var ProfileManager = require('../managers/profile_manager');
 var DuelystBackbone = require('../extensions/duelyst_backbone');
-var ChangePortraitItemView = require('../views/item/change_portrait');
-var ChangeUsernameItemView = require('../views/item/change_username');
+var ChangePortraitShell = require('./change_portrait_shell');
+var ChangeUsernameShell = require('./change_username_shell');
 var ErrorDialogShell = require('./error_dialog_shell');
 var CopyReplayDialogView = require('../views/item/copy_replay_dialog');
 
@@ -377,14 +377,14 @@ var ProfileShell = Backbone.Marionette.ItemView.extend({
 
   onChangePortraitClick: function () {
     NavigationManager.getInstance().showDialogView(
-      new ChangePortraitItemView({ model: new Backbone.Model() }),
+      new ChangePortraitShell({ model: new Backbone.Model() }),
     );
   },
 
   // the component re-reads the model on change; render again on success too,
   // as the old layout re-read the username then
   onChangeUsernameClicked: function () {
-    var changeUsernameItemView = new ChangeUsernameItemView({
+    var changeUsernameItemView = new ChangeUsernameShell({
       model: ProfileManager.getInstance().profile,
     });
     changeUsernameItemView.listenTo(

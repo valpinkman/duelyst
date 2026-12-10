@@ -608,6 +608,140 @@ const leaveEmoteBubble = (page) =>
   });
 
 /**
+ * The forms (#91): the port renamed every class (views/item/* became
+ * shells/*_shell) and the seam exposes none of the old ones, so, as for the
+ * dialogs above, the first call records each form's constructor while the
+ * app opens it the way the player does - the profile's avatar and username
+ * buttons, the settings menu's gift-code and collection-reset buttons, deck
+ * select's battle-map button - and each capture then shows a fresh one over
+ * the main menu.
+ */
+const FORM_ROUTES = {
+  portrait: { modal: 'toggleProfile', call: 'onChangePortraitClick' },
+  username: { modal: 'toggleProfile', call: 'onChangeUsernameClicked' },
+  giftCode: { modal: 'toggleSettingsMenu', call: 'onRedeemGiftCodePressed' },
+  reset: { modal: 'toggleSettingsMenu', call: 'onResetAccountInventoryPressed' },
+};
+
+async function recordFormClasses(page) {
+  const have = await page.evaluate(() => window.__visForms != null);
+  if (have) return;
+  await inApp(page, () => {
+    const nav = window.NavigationManager.getInstance();
+    const forms = {};
+    window.__visForms = forms;
+    window.__visFormLabel = null;
+    for (const method of ['showDialogView', 'showModalView']) {
+      const original = nav[method];
+      nav[method] = function (view) {
+        const label = window.__visFormLabel;
+        if (label && !forms[label] && view?.id && view.id.startsWith('app-')) {
+          forms[label] = { Form: view.constructor, method };
+        }
+        return original.apply(this, arguments);
+      };
+    }
+  });
+  for (const [label, route] of Object.entries(FORM_ROUTES)) {
+    await mainMenu(page);
+    await inApp(
+      page,
+      (_seam, [toggle, call, which]) => {
+        const nav = window.NavigationManager.getInstance();
+        nav.getUtilityView()[toggle]();
+        window.__visFormLabel = which;
+        nav.getModalView()[call]();
+        window.__visFormLabel = null;
+      },
+      [route.modal, route.call, label],
+    );
+    await inApp(page, () => window.NavigationManager.getInstance().destroyDialogView());
+  }
+  // the battle map is deck select's
+  await mainMenu(page);
+  await show('showPlay', { playMode: 'Ranked' })(page);
+  await page.waitForFunction(
+    () =>
+      window.NavigationManager.getInstance().getContentView()?.modeRegion?.currentView
+        ?.onChangeBattleMapPressed != null,
+  );
+  await inApp(page, () => {
+    const play = window.NavigationManager.getInstance().getContentView();
+    window.__visFormLabel = 'battleMap';
+    play.modeRegion.currentView.onChangeBattleMapPressed();
+    window.__visFormLabel = null;
+    return window.NavigationManager.getInstance().destroyDialogView();
+  });
+  const missing = await page.evaluate(
+    (labels) => labels.filter((l) => window.__visForms[l] == null),
+    [...Object.keys(FORM_ROUTES), 'battleMap'],
+  );
+  if (missing.length) throw new Error(`form class(es) not seen: ${missing.join(', ')}`);
+}
+
+/**
+ * One of the forms over the main menu, as its caller builds it; `then`
+ * drives it further (fills a field to show a validation tooltip).
+ */
+const form =
+  (label, then = null) =>
+  async (page) => {
+    await recordFormClasses(page);
+    await mainMenu(page);
+    await inApp(
+      page,
+      (_seam, which) => {
+        const { Form, method } = window.__visForms[which];
+        const nav = window.NavigationManager.getInstance();
+        const options =
+          which === 'username'
+            ? { model: window.ProfileManager.getInstance().profile }
+            : which === 'portrait' || which === 'battleMap'
+              ? { model: new window.Backbone.Model() }
+              : undefined;
+        return nav.destroyDialogView().then(() => nav[method](new Form(options)));
+      },
+      label,
+    );
+    await page.waitForSelector('.prompt-modal .prompt-form.active');
+    if (then) await then(page);
+  };
+
+/** Type `text` into the form control `cls` and leave it: its validation shows. */
+const typeAndBlur = (cls, text) => async (page) => {
+  const input = page.locator(`.prompt-modal .form-control.${cls}`);
+  await input.fill(text);
+  await input.blur();
+};
+
+const closeForm = (page) =>
+  inApp(page, async () => {
+    const nav = window.NavigationManager.getInstance();
+    await nav.destroyDialogView();
+    await nav.destroyModalView();
+  });
+
+/**
+ * The registration form, which only the login screen opens: log out (once),
+ * then open it the way a player does. Keep these entries last - every
+ * capture after them would find the login screen.
+ */
+const registration =
+  (then = null) =>
+  async (page) => {
+    if (await page.evaluate(() => window.__duelystE2E.App.getIsLoggedIn())) {
+      await closeForm(page);
+      await closeModal(page);
+      await page.evaluate(() => window.Session.logout());
+    }
+    await page.locator('#app-login').waitFor();
+    await inApp(page, () => window.NavigationManager.getInstance().destroyModalView());
+    await page.getByRole('button', { name: /create account/i }).click();
+    await page.waitForSelector('#app-registration .prompt-form.active');
+    if (then) await then(page);
+  };
+
+/**
  * The screens, in the screen tour's order, with names from its census
  * (test/e2e/screens.mjs). `go` brings the screen up from anywhere, so any
  * subset can be captured; `leave` undoes state the next screen must not see;
@@ -674,6 +808,27 @@ export const SCREENS = [
     go: dialog('app-confirm-dialog', { title: 'No message here', buttonLabel: 'Do it' }),
     leave: closeDialog,
   },
+  { name: 'ChangePortraitShell', go: form('portrait'), leave: closeForm },
+  { name: 'ChangeUsernameShell', go: form('username'), leave: closeForm },
+  {
+    name: 'ChangeUsernameShell-invalid',
+    go: form('username', typeAndBlur('username', 'a!')),
+    leave: closeForm,
+  },
+  { name: 'RedeemGiftCodeShell', go: form('giftCode'), leave: closeForm },
+  {
+    name: 'RedeemGiftCodeShell-invalid',
+    go: form('giftCode', typeAndBlur('gift-code', 'ab')),
+    leave: closeForm,
+  },
+  { name: 'AccountInventoryResetShell', go: form('reset'), leave: closeForm },
+  {
+    name: 'AccountInventoryResetShell-invalid',
+    go: form('reset', typeAndBlur('password', 'abc')),
+    leave: closeForm,
+  },
+  // its "used when you are player one" popover shows a second in
+  { name: 'ChangeBattleMapShell', go: form('battleMap'), leave: closeForm },
   { name: 'PlayLayout', go: show('showPlay', '') },
   { name: 'ArenaShell', go: show('showPlay', { playMode: 'Gauntlet' }) },
   { name: 'RiftShell', go: riftLayout },
@@ -827,6 +982,13 @@ export const SCREENS = [
       window.NavigationManager.getInstance().getContentView().onGameFollowupCardStop({}),
     ),
     clip: '#app-followup .modal-dialog',
+  },
+  // last: these log out (#91)
+  { name: 'RegistrationShell', go: registration() },
+  {
+    name: 'RegistrationShell-invalid',
+    go: registration(typeAndBlur('password', 'short')),
+    leave: closeModal,
   },
 ];
 

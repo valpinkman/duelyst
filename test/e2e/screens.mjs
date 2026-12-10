@@ -152,6 +152,94 @@ export const SCREENS = [
     visibleDeclaredIn: `${UI}/components/dialogs/confirm-dialog.ts`,
   },
 
+  // --- the forms (#91, dialog kit part 2) -----------------------------------
+  // shown over the main menu, each the way its caller shows it
+  {
+    name: 'FormPromptShell',
+    kind: 'Shell',
+    file: `${UI}/shells/form_prompt_shell.ts`,
+    status: 'abstract',
+    concrete: [
+      'ChangeUsernameShell',
+      'SelectUsernameShell',
+      'ChangePortraitShell',
+      'ChangeBattleMapShell',
+      'RedeemGiftCodeShell',
+      'AccountInventoryResetShell',
+      'RegistrationShell',
+    ],
+  },
+  {
+    name: 'ChangeUsernameShell',
+    kind: 'Shell',
+    file: `${UI}/shells/change_username_shell.ts`,
+    status: 'toured',
+    landmark: '#app-change-username',
+    // only <duelyst-change-username> renders the name field
+    visible: 'duelyst-change-username .form-control.username',
+    visibleDeclaredIn: `${UI}/components/forms/change-username.ts`,
+  },
+  {
+    name: 'SelectUsernameShell',
+    kind: 'Shell',
+    file: `${UI}/shells/select_username_shell.ts`,
+    status: 'toured',
+    landmark: '#app-change-username',
+    // only <duelyst-select-username> renders the name field
+    visible: 'duelyst-select-username .form-control.username',
+    visibleDeclaredIn: `${UI}/components/forms/select-username.ts`,
+  },
+  {
+    name: 'ChangePortraitShell',
+    kind: 'Shell',
+    file: `${UI}/shells/change_portrait_shell.ts`,
+    status: 'toured',
+    landmark: '#app-change-portrait',
+    // only <duelyst-change-portrait> renders the avatars
+    visible: 'duelyst-change-portrait .portrait-container',
+    visibleDeclaredIn: `${UI}/components/forms/change-portrait.ts`,
+  },
+  {
+    name: 'ChangeBattleMapShell',
+    kind: 'Shell',
+    file: `${UI}/shells/change_battle_map_shell.ts`,
+    status: 'toured',
+    landmark: '#app-change-battlemap',
+    // only <duelyst-change-battle-map> renders the "random" button
+    visible: 'duelyst-change-battle-map .fa-question',
+    visibleDeclaredIn: `${UI}/components/forms/change-battle-map.ts`,
+  },
+  {
+    name: 'RedeemGiftCodeShell',
+    kind: 'Shell',
+    file: `${UI}/shells/redeem_gift_code_shell.ts`,
+    status: 'toured',
+    landmark: '#app-redeem-gift-code',
+    // only <duelyst-redeem-gift-code> renders the code field
+    visible: 'duelyst-redeem-gift-code .form-control.gift-code',
+    visibleDeclaredIn: `${UI}/components/forms/redeem-gift-code.ts`,
+  },
+  {
+    name: 'AccountInventoryResetShell',
+    kind: 'Shell',
+    file: `${UI}/shells/account_inventory_reset_shell.ts`,
+    status: 'toured',
+    landmark: '#app-account-wipe',
+    // only <duelyst-account-inventory-reset> renders the password field
+    visible: 'duelyst-account-inventory-reset .form-control.password',
+    visibleDeclaredIn: `${UI}/components/forms/account-inventory-reset.ts`,
+  },
+  {
+    name: 'RegistrationShell',
+    kind: 'Shell',
+    file: `${UI}/shells/registration_shell.ts`,
+    status: 'toured',
+    landmark: '#app-registration',
+    // only <duelyst-registration> renders the referral button
+    visible: 'duelyst-registration #show_friend_referral_code_button',
+    visibleDeclaredIn: `${UI}/components/forms/registration.ts`,
+  },
+
   // --- play ----------------------------------------------------------------
   {
     name: 'PlayLayout',
