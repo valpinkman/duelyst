@@ -1,0 +1,260 @@
+{
+  "results": [
+    {
+      "item": "a: buy button opens modal; footer shows gold/orbs/diamonds",
+      "ok": true,
+      "details": {
+        "wallet": {
+          "gold": 2450,
+          "orbs": 1
+        },
+        "footer": {
+          "gold": "2450",
+          "orbs": "1",
+          "premium": "0",
+          "text": "2450 1 Spirit Orbs 0 DIAMONDS",
+          "font": "\"Open Sans\", Arial, Helvetica, sans-serif"
+        }
+      }
+    },
+    {
+      "item": "b: each tab activates, shows its own body and the link-out label",
+      "ok": true,
+      "details": [
+        {
+          "tab": "core",
+          "active": [
+            "core"
+          ],
+          "linkOutShown": true,
+          "linkOutLabel": "View all cards in Core Set",
+          "bodies": [
+            "core"
+          ]
+        },
+        {
+          "tab": "shimzar",
+          "active": [
+            "shimzar"
+          ],
+          "linkOutShown": true,
+          "linkOutLabel": "View all cards in ShimZar Set",
+          "bodies": [
+            "shimzar"
+          ]
+        },
+        {
+          "tab": "combined_unlockables",
+          "active": [
+            "combined_unlockables"
+          ],
+          "linkOutShown": true,
+          "linkOutLabel": "View all cards in Ancients Set",
+          "bodies": [
+            "combined_unlockables"
+          ]
+        },
+        {
+          "tab": "firstwatch",
+          "active": [
+            "firstwatch"
+          ],
+          "linkOutShown": true,
+          "linkOutLabel": "View all cards in Unearthed Set",
+          "bodies": [
+            "firstwatch"
+          ]
+        },
+        {
+          "tab": "wartech",
+          "active": [
+            "wartech"
+          ],
+          "linkOutShown": true,
+          "linkOutLabel": "View all cards in Immortal Set",
+          "bodies": [
+            "wartech"
+          ]
+        },
+        {
+          "tab": "coreshatter",
+          "active": [
+            "coreshatter"
+          ],
+          "linkOutShown": true,
+          "linkOutLabel": "View all cards in Mythron Set",
+          "bodies": [
+            "coreshatter"
+          ]
+        }
+      ]
+    },
+    {
+      "item": "c: buy 1 Core orb: gold -50, footer orbs +1 without reopening",
+      "ok": true,
+      "details": {
+        "product": "1 Spirit Orb",
+        "before": {
+          "gold": 2450,
+          "orbs": 1
+        },
+        "after": {
+          "gold": 2400,
+          "orbs": 2
+        },
+        "fBefore": {
+          "gold": "2450",
+          "orbs": "1",
+          "premium": "0",
+          "text": "2450 1 Spirit Orbs 0 DIAMONDS",
+          "font": "\"Open Sans\", Arial, Helvetica, sans-serif"
+        },
+        "fAfter": {
+          "gold": "2400",
+          "orbs": "2",
+          "premium": "0",
+          "text": "2400 2 Spirit Orbs 0 DIAMONDS",
+          "font": "\"Open Sans\", Arial, Helvetica, sans-serif"
+        },
+        "modalStillOpen": true
+      }
+    },
+    {
+      "item": "d: cancel changes nothing, no console error",
+      "ok": true,
+      "details": {
+        "afterCancel": {
+          "gold": 2400,
+          "orbs": 2
+        },
+        "fCancel": {
+          "gold": "2400",
+          "orbs": "2",
+          "premium": "0",
+          "text": "2400 2 Spirit Orbs 0 DIAMONDS",
+          "font": "\"Open Sans\", Arial, Helvetica, sans-serif"
+        },
+        "newErrors": []
+      }
+    },
+    {
+      "item": "e: link-out opens the cards site",
+      "ok": true,
+      "details": {
+        "opened": [
+          "https://cards.duelyst.com/core-set#lyonar"
+        ],
+        "popups": []
+      }
+    },
+    {
+      "item": "h: close button closes the modal",
+      "ok": true,
+      "details": null
+    },
+    {
+      "item": "f: set promo opens the modal on the wartech tab",
+      "ok": true,
+      "details": {
+        "promoClickedInUI": false,
+        "tabs": [
+          "core",
+          "shimzar",
+          "combined_unlockables",
+          "firstwatch",
+          "wartech",
+          "coreshatter"
+        ],
+        "active": [
+          "wartech"
+        ],
+        "linkOutShown": true,
+        "linkOutLabel": "View all cards in Immortal Set",
+        "bodies": [
+          "wartech"
+        ]
+      }
+    },
+    {
+      "item": "g: shop tabs switch; hint appears left of the first product",
+      "ok": true,
+      "details": [
+        {
+          "tab": "shimzar",
+          "active": [
+            "shimzar"
+          ],
+          "bodies": [
+            "shimzar"
+          ],
+          "hintAtClick": 0,
+          "tip": true,
+          "leftOfFirst": true,
+          "tipRect": [
+            241,
+            456
+          ],
+          "liRect": [
+            409,
+            633
+          ],
+          "vOverlap": true,
+          "text": "Each Orb contains 5 cards. At least 1 card will be RARE or better.",
+          "color": "rgb(70, 99, 127)",
+          "count": 1
+        },
+        {
+          "tab": "combined_unlockables",
+          "active": [
+            "combined_unlockables"
+          ],
+          "bodies": [
+            "combined_unlockables"
+          ],
+          "hintAtClick": 0,
+          "tip": true,
+          "leftOfFirst": true,
+          "tipRect": [
+            242,
+            457
+          ],
+          "liRect": [
+            409,
+            633
+          ],
+          "vOverlap": true,
+          "text": "Each Orb contains 5 cards. At least 1 card will be RARE or better.",
+          "color": "rgb(70, 99, 127)",
+          "count": 1
+        },
+        {
+          "tab": "core",
+          "active": [
+            "core"
+          ],
+          "bodies": [
+            "core"
+          ],
+          "hintAtClick": 0,
+          "tip": true,
+          "leftOfFirst": true,
+          "tipRect": [
+            242,
+            457
+          ],
+          "liRect": [
+            409,
+            633
+          ],
+          "vOverlap": true,
+          "text": "Each Orb contains 5 cards. At least 1 card will be RARE or better.",
+          "color": "rgb(70, 99, 127)",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    "CONSOLE [c] Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+  ]
+}

@@ -1,0 +1,43 @@
+commit 59eadf9d
+Author: tmp <tmp@local>
+Date:   Thu Dec 10 11:19:47 2026 +0100
+
+    tmp: footer fix probe (local only)
+
+diff --git a/apps/client/ui/components/shop/spirit-orbs-modal.ts b/apps/client/ui/components/shop/spirit-orbs-modal.ts
+index e3d7c1e0..ae7f77b8 100644
+--- a/apps/client/ui/components/shop/spirit-orbs-modal.ts
++++ b/apps/client/ui/components/shop/spirit-orbs-modal.ts
+@@ -65,9 +65,8 @@ export class SpiritOrbsModal extends LitElement {
+     const gold = wallet ? wallet.get('gold_amount') : undefined;
+     const premium = (wallet && wallet.get('premium_amount')) ?? 0;
+     const orbCount = this.orbs ? this.orbs.length : 0;
+-    // The template wrote `<i class="fa …" />`: HTML has no self-closing <i>,
+-    // so the browser left it open around the count and the label, and both
+-    // render in the icon's font. Kept as the browser built it.
++    // The template wrote `<i class="fa …" />`; jQuery 2's .html() expanded
++    // that to an empty `<i></i>`, so the count and label sit beside the icon.
+     return html`<div class="modal duelyst-modal">
+       <div class="modal-dialog">
+         <button type="button" class="btn btn-clean btn-user-cancel btn-cancel-primary"></button>
+@@ -91,16 +90,12 @@ export class SpiritOrbsModal extends LitElement {
+             <ul class="inventory-list">
+               <li><span class="icon-gold"></span> <span class="gold-amount">${gold}</span></li>
+               <li>
+-                <i class="fa fa-dot-circle-o">
+-                  <span class="spirit-orb-count">${orbCount}</span>
+-                  ${i18next.t('common.spirit_orb_plural')}
+-                </i>
++                <i class="fa fa-dot-circle-o"></i> <span class="spirit-orb-count">${orbCount}</span>
++                ${i18next.t('common.spirit_orb_plural')}
+               </li>
+               <li class="premium-currency-amount">
+-                <i class="fa icon-premium">
+-                  <span class="premium-amount">${premium}</span>
+-                  ${i18next.t('common.currency_premium_emphasized_plural')}
+-                </i>
++                <i class="fa icon-premium"></i> <span class="premium-amount">${premium}</span>
++                ${i18next.t('common.currency_premium_emphasized_plural')}
+               </li>
+             </ul>
+           </div>
