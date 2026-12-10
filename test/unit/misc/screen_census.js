@@ -73,9 +73,10 @@ describe('screen tour census', () => {
     // did (#67); 16 since the codex did (#68); 15 since the profile did (#80);
     // 14 since the rift runs list did (#77); 13 since the buddy selection did
     // (#83); 12 since the buddy list did (#86); 11 since the notifications
-    // overlay did (#88). If this moves, the census
+    // overlay did (#88); 10 since the player popovers' abstract base went
+    // with its two subclasses (#94). If this moves, the census
     // below says which screen to add or remove - update this number with it.
-    expect(layoutSites()).to.have.length(11);
+    expect(layoutSites()).to.have.length(10);
   });
 
   it('has exactly one census entry per LayoutView, in the file that declares it', () => {
@@ -114,11 +115,11 @@ describe('screen tour census', () => {
     }
   });
 
-  it('tours 29 screens: 9 LayoutViews, 4 concrete subclasses, 14 shells, crafting and the main menu', () => {
+  it('tours 29 screens: 9 LayoutViews, 2 concrete subclasses, 16 shells, crafting and the main menu', () => {
     const toured = SCREENS.filter((s) => s.status === 'toured');
     expect(toured.filter((s) => !s.kind)).to.have.length(9);
-    expect(toured.filter((s) => s.kind === 'subclass')).to.have.length(4);
-    expect(toured.filter((s) => s.kind === 'Shell')).to.have.length(14);
+    expect(toured.filter((s) => s.kind === 'subclass')).to.have.length(2);
+    expect(toured.filter((s) => s.kind === 'Shell')).to.have.length(16);
     expect(toured.map((s) => s.name)).to.include.members([
       'CraftingCompositeView',
       'MainMenuItemView',

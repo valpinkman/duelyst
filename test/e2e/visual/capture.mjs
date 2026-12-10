@@ -343,13 +343,96 @@ const closeDialog = (page) =>
   inApp(page, () => window.NavigationManager.getInstance().destroyDialogView());
 
 /**
+ * A practice game against the first AI with the Lyonar starter deck, as the
+ * screen tour starts one, then past the mulligan. Started once per capture:
+ * the popover shots below only open popovers inside it. The board is random,
+ * so those shots are clipped to the popover and hide the cocos canvas.
+ */
+async function practiceGame(page) {
+  const inGame = await page.evaluate(
+    () => window.SDK.GameSession.getInstance().getStatus() === 'active',
+  );
+  if (inGame) return;
+  await mainMenu(page);
+  await inApp(page, (seam) => seam.App.showPlay(window.SDK.PlayModes.Practice));
+  await page.locator('li.deck-preview.f1.starter').click();
+  await page.locator('li.ai-opponent').first().click();
+  await page.getByRole('button', { name: /play practice/i }).click();
+  await page.waitForFunction(() => window.SDK.GameSession.getInstance().gameId !== 'N/A', null, {
+    timeout: 120_000,
+  });
+  await page.getByText(/choose starting hand/i).waitFor({ timeout: 60_000 });
+  await page
+    .getByRole('button', { name: /confirm/i })
+    .locator('visible=true')
+    .first()
+    .click();
+  await page.waitForFunction(
+    () => window.SDK.GameSession.getInstance().getStatus() === 'active',
+    null,
+    { timeout: 60_000 },
+  );
+}
+
+/** The player panel whose popover is `my-player` or `opponent-player`. */
+const playerPanel = (page, which) =>
+  page
+    .locator('#app-game-player1, #app-game-player2')
+    .filter({ has: page.locator(`.popover-region > .player-popover.${which}`) });
+
+/**
+ * A general's popover opened by a click on its portrait, which both sides of
+ * the popover port (#94) handle in game_player.ts.
+ */
+const playerPopover = (which) => async (page) => {
+  await practiceGame(page);
+  await page.mouse.click(2, 2);
+  await playerPanel(page, which).locator('.general-portrait').first().dispatchEvent('click');
+  await page.waitForSelector(`.player-popover.${which} .player-popover-container.active`);
+};
+
+/**
+ * An emote bubble on my general: the player layout's popoverView.showEmote(),
+ * which both sides share (game.ts calls it for the AI), with the zeroed
+ * EMOTE_DURATION lifted so it stays.
+ */
+const emoteBubble = (emote) => async (page) => {
+  await practiceGame(page);
+  await page.mouse.click(2, 2);
+  await inApp(
+    page,
+    (_seam, key) => {
+      window.CONFIG.EMOTE_DURATION = 600;
+      const game = window.NavigationManager.getInstance().getContentView();
+      const mine = [game.player1Region, game.player2Region]
+        .map((r) => r.currentView)
+        .find((v) => v.popoverView?.el.classList.contains('my-player'));
+      mine.popoverView.showEmote(window.SDK.CosmeticsLookup.Emote[key]);
+    },
+    emote,
+  );
+  await page.waitForSelector('.player-popover.my-player .emote-region > .emote.active');
+};
+
+const leaveEmoteBubble = (page) =>
+  inApp(page, () => {
+    const game = window.NavigationManager.getInstance().getContentView();
+    for (const r of [game.player1Region, game.player2Region]) {
+      r.currentView?.popoverView?.stopShowingEmote();
+    }
+    window.CONFIG.EMOTE_DURATION = 0;
+  });
+
+/**
  * The screens, in the screen tour's order, with names from its census
  * (test/e2e/screens.mjs). `go` brings the screen up from anywhere, so any
  * subset can be captured; `leave` undoes state the next screen must not see;
  * `mask` adds selectors to MASK for that screen only; `holdMs` waits that much
  * longer after settling, for a cocos animation the zeroed timings do not reach.
  * The game screens are not here: a practice game is random from its first
- * draw, so two runs never show the same board.
+ * draw, so two runs never show the same board. The popovers are (#94), but
+ * only when named in --screens (`game: true`), and `clip` shoots only the
+ * union of what that selector matches, so the board stays out of the shot.
  */
 export const SCREENS = [
   { name: 'TutorialLessonsShell', go: show('_showTutorialLessons') },
@@ -445,6 +528,33 @@ export const SCREENS = [
     },
     leave: closeModal,
   },
+  // --- in a practice game, only when named (see practiceGame) -------------
+  {
+    name: 'MyPlayerPopoverShell',
+    game: true,
+    go: playerPopover('my-player'),
+    clip: '.player-popover.my-player .player-popover-container',
+  },
+  {
+    name: 'OpponentPlayerPopoverShell',
+    game: true,
+    go: playerPopover('opponent-player'),
+    clip: '.player-popover.opponent-player .player-popover-container',
+  },
+  {
+    name: 'MyPlayerPopoverShell-text-emote',
+    game: true,
+    go: emoteBubble('TextGG'),
+    leave: leaveEmoteBubble,
+    clip: '.player-popover.my-player .emote-region > .emote',
+  },
+  {
+    name: 'MyPlayerPopoverShell-art-emote',
+    game: true,
+    go: emoteBubble('Faction1Taunt'),
+    leave: leaveEmoteBubble,
+    clip: '.player-popover.my-player .emote-region > .emote',
+  },
 ];
 
 /**
@@ -535,6 +645,23 @@ async function boot(page, baseUrl) {
   if (!ok) throw new Error('window.__duelystE2E is missing: capture needs a development build');
 }
 
+/** The page-space box around everything `selector` matches, rounded out to whole pixels. */
+async function clipOf(page, selector) {
+  const box = await page.evaluate((sel) => {
+    const rects = [...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect());
+    if (!rects.length) return null;
+    const x = Math.floor(Math.min(...rects.map((r) => r.left)));
+    const y = Math.floor(Math.min(...rects.map((r) => r.top)));
+    const right = Math.ceil(Math.max(...rects.map((r) => r.right)));
+    const bottom = Math.ceil(Math.max(...rects.map((r) => r.bottom)));
+    return { x, y, width: right - x, height: bottom - y };
+  }, selector);
+  if (box == null || box.width <= 0 || box.height <= 0) {
+    throw new Error(`nothing to clip: ${selector} matched no box`);
+  }
+  return box;
+}
+
 /** Capture `screens` (names) into `out`. Returns [{ name, files }]. */
 export async function capture({
   baseUrl,
@@ -594,7 +721,7 @@ export async function capture({
     await login(page, user);
 
     fs.mkdirSync(out, { recursive: true });
-    const wanted = screens?.length ? screens : SCREENS.map((s) => s.name);
+    const wanted = screens?.length ? screens : SCREENS.filter((s) => !s.game).map((s) => s.name);
     const unknown = wanted.filter((n) => !SCREENS.some((s) => s.name === n));
     if (unknown.length) throw new Error(`unknown screen(s): ${unknown.join(', ')}`);
     const written = [];
@@ -611,6 +738,7 @@ export async function capture({
         mask: [...MASK, ...(entry.mask ?? [])].map((selector) => page.locator(selector)),
         maskColor: MASK_COLOR,
       };
+      if (entry.clip) shot.clip = await clipOf(page, entry.clip);
       await page.screenshot({ ...shot, path: `${base}.png` });
       await page.screenshot({
         ...shot,

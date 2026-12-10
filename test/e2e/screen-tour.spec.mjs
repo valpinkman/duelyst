@@ -341,8 +341,17 @@ test.describe('screen tour', () => {
     await visit('GameLayout');
     await visit('GamePlayer1Layout');
     await visit('GamePlayer2Layout');
-    await visit('MyPlayerPopoverLayout');
-    await visit('OpponentPlayerPopoverLayout');
+    // a click on a general's portrait opens its popover (game_player.ts);
+    // opening the opponent's closes mine, as any click in the game does
+    const openPopover = (which) => () =>
+      page
+        .locator('#app-game-player1, #app-game-player2')
+        .filter({ has: page.locator(`.popover-region > .player-popover.${which}`) })
+        .locator('.general-portrait')
+        .first()
+        .dispatchEvent('click');
+    await visit('MyPlayerPopoverShell', openPopover('my-player'));
+    await visit('OpponentPlayerPopoverShell', openPopover('opponent-player'));
 
     // --- coverage ---------------------------------------------------------
     const toured = SCREENS.filter((s) => s.status === 'toured').map((s) => s.name);
