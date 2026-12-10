@@ -119,6 +119,39 @@ export const SCREENS = [
     visibleDeclaredIn: `${UI}/components/buddies/buddy-selection.ts`,
   },
 
+  // --- the shared dialogs (#90, dialog kit part 1) --------------------------
+  // shown over the main menu in the navigation manager's overlay region
+  {
+    name: 'ErrorDialogShell',
+    kind: 'Shell',
+    file: `${UI}/shells/error_dialog_shell.ts`,
+    status: 'toured',
+    landmark: '#app-error-dialog',
+    // only <duelyst-error-dialog> renders the dialog box
+    visible: 'duelyst-error-dialog .modal-dialog',
+    visibleDeclaredIn: `${UI}/components/dialogs/error-dialog.ts`,
+  },
+  {
+    name: 'ActivityDialogShell',
+    kind: 'Shell',
+    file: `${UI}/shells/activity_dialog_shell.ts`,
+    status: 'toured',
+    landmark: '#app-activity-dialog',
+    // only <duelyst-activity-dialog> renders the spinner and its label
+    visible: 'duelyst-activity-dialog .dialog-content',
+    visibleDeclaredIn: `${UI}/components/dialogs/activity-dialog.ts`,
+  },
+  {
+    name: 'ConfirmDialogShell',
+    kind: 'Shell',
+    file: `${UI}/shells/confirm_dialog_shell.ts`,
+    status: 'toured',
+    landmark: '#app-confirm-dialog',
+    // only <duelyst-confirm-dialog> renders the dialog box
+    visible: 'duelyst-confirm-dialog .modal-dialog',
+    visibleDeclaredIn: `${UI}/components/dialogs/confirm-dialog.ts`,
+  },
+
   // --- play ----------------------------------------------------------------
   {
     name: 'PlayLayout',

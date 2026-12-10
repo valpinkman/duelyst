@@ -10,8 +10,8 @@ var InventoryManager = require('../../managers/inventory_manager');
 var ProgressionManager = require('../../managers/progression_manager');
 var NavigationManager = require('../../managers/navigation_manager');
 var GameDataManager = require('../../managers/game_data_manager');
-var ActivityDialogItemView = require('../../views/item/activity_dialog');
-var ErrorDialogItemView = require('../../views/item/error_dialog');
+var ActivityDialogShell = require('../../shells/activity_dialog_shell');
+var ErrorDialogShell = require('../../shells/error_dialog_shell');
 var moment = require('moment');
 var i18next = require('i18next');
 var CraftingRewardsDialogItemView = require('./crafting_rewards_dialog');
@@ -296,7 +296,7 @@ var CraftingCompositeView = Backbone.Marionette.CompositeView.extend({
       .showDialogForConfirmation(confirmationMessage)
       .then(
         function () {
-          NavigationManager.getInstance().showDialogView(new ActivityDialogItemView());
+          NavigationManager.getInstance().showDialogView(new ActivityDialogShell());
           InventoryManager.getInstance()
             .craftCard(cardId)
             .then(
@@ -323,7 +323,7 @@ var CraftingCompositeView = Backbone.Marionette.CompositeView.extend({
             )
             .catch(
               function (errorMessage) {
-                NavigationManager.getInstance().showDialogViewByClass(ErrorDialogItemView, {
+                NavigationManager.getInstance().showDialogViewByClass(ErrorDialogShell, {
                   title: 'Oops... there was a problem crafting your card.',
                   message: errorMessage,
                 });
@@ -352,7 +352,7 @@ var CraftingCompositeView = Backbone.Marionette.CompositeView.extend({
       .showDialogForConfirmation(confirmationMessage)
       .then(
         function () {
-          NavigationManager.getInstance().showDialogView(new ActivityDialogItemView());
+          NavigationManager.getInstance().showDialogView(new ActivityDialogShell());
           InventoryManager.getInstance()
             .disenchantCards([cardId])
             .then(
@@ -382,7 +382,7 @@ var CraftingCompositeView = Backbone.Marionette.CompositeView.extend({
             )
             .catch(
               function (errorMessage) {
-                NavigationManager.getInstance().showDialogViewByClass(ErrorDialogItemView, {
+                NavigationManager.getInstance().showDialogViewByClass(ErrorDialogShell, {
                   title: 'Oops... there was a problem disenchanting your cards.',
                   message: errorMessage,
                 });
@@ -400,7 +400,7 @@ var CraftingCompositeView = Backbone.Marionette.CompositeView.extend({
       .showDialogForConfirmation(i18next.t('collection.confirm_card_disenchant_all_message'))
       .then(
         function () {
-          NavigationManager.getInstance().showDialogView(new ActivityDialogItemView());
+          NavigationManager.getInstance().showDialogView(new ActivityDialogShell());
 
           // super poor-man's solution here:
           InventoryManager.getInstance().cardsCollection.once('change', function () {
@@ -428,7 +428,7 @@ var CraftingCompositeView = Backbone.Marionette.CompositeView.extend({
             .catch(
               function (errorMessage) {
                 NavigationManager.getInstance().showDialogView(
-                  new ErrorDialogItemView({
+                  new ErrorDialogShell({
                     title: 'Oops... there was a problem disenchanting your cards.',
                     message: errorMessage,
                   }),

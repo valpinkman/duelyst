@@ -41,7 +41,7 @@ var ProfileManager = require('../managers/profile_manager');
 var DuelystBackbone = require('../extensions/duelyst_backbone');
 var ChangePortraitItemView = require('../views/item/change_portrait');
 var ChangeUsernameItemView = require('../views/item/change_username');
-var ErrorDialogItemView = require('../views/item/error_dialog');
+var ErrorDialogShell = require('./error_dialog_shell');
 var CopyReplayDialogView = require('../views/item/copy_replay_dialog');
 
 var BASE_TAB = 'summary';
@@ -609,7 +609,7 @@ var ProfileShell = Backbone.Marionette.ItemView.extend({
           response.responseJSON &&
           (response.responseJSON.message || response.responseJSON.error);
         NavigationManager.getInstance().showDialogView(
-          new ErrorDialogItemView({ title: 'Error sharing replay: ' + message }),
+          new ErrorDialogShell({ title: 'Error sharing replay: ' + message }),
         );
       });
   },

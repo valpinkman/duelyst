@@ -40,7 +40,7 @@ var StreamManager = require('../managers/stream_manager');
 var GameDataManager = require('../managers/game_data_manager');
 var UtilsUI = require('../utils_ui');
 var DuelystBackbone = require('../extensions/duelyst_backbone');
-var ErrorDialogItemView = require('../views/item/error_dialog');
+var ErrorDialogShell = require('./error_dialog_shell');
 
 var WATCHED_GAME_IDS = 'watched_game_ids';
 var MAX_WATCHED_GAME_IDS = 100;
@@ -237,7 +237,7 @@ var WatchShell = Backbone.Marionette.ItemView.extend({
       )
       .catch(function (error) {
         NavigationManager.getInstance().showDialogView(
-          new ErrorDialogItemView({ title: error.message }),
+          new ErrorDialogShell({ title: error.message }),
         );
       });
   },

@@ -32,7 +32,7 @@ var audio_engine = require('../../audio/audio_engine');
 var NavigationManager = require('../managers/navigation_manager');
 var NewPlayerManager = require('../managers/new_player_manager');
 var ProgressionManager = require('../managers/progression_manager');
-var ActivityDialogItemView = require('../views/item/activity_dialog');
+var ActivityDialogShell = require('./activity_dialog_shell');
 
 function tutorialChallenges() {
   return SDK.ChallengeFactory.getChallengesForCategoryType(SDK.ChallengeCategory.tutorial.type);
@@ -130,7 +130,7 @@ var TutorialLessonsShell = Backbone.Marionette.ItemView.extend({
     NavigationManager.getInstance()
       .showDialogForConfirmation(i18next.t('tutorial.confirm_skip_message'))
       .then(function () {
-        NavigationManager.getInstance().showDialogView(new ActivityDialogItemView());
+        NavigationManager.getInstance().showDialogView(new ActivityDialogShell());
 
         var progression = ProgressionManager.getInstance();
         var challengeCompletionPromises = _.map(tutorialChallenges(), function (lesson) {

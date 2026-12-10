@@ -24,7 +24,7 @@ var DuelystBackbone: DuelystBackboneStatic = require('../extensions/duelyst_back
 var Analytics = require('@duelyst/common/analytics');
 var ReferralDialogView = require('../views2/referrals/referral_dialog');
 var moment = require('moment');
-var ErrorDialogItemView = require('../views/item/error_dialog');
+var ErrorDialogShell = require('../shells/error_dialog_shell');
 
 var i18next = require('i18next');
 

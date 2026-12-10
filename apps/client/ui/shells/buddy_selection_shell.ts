@@ -32,8 +32,8 @@ var ChatManager = require('../managers/chat_manager');
 var GamesManager = require('../managers/games_manager');
 var NavigationManager = require('../managers/navigation_manager');
 var ProfileManager = require('../managers/profile_manager');
-var ConfirmDialogItemView = require('../views/item/confirm_dialog');
-var ErrorDialogItemView = require('../views/item/error_dialog');
+var ConfirmDialogShell = require('./confirm_dialog_shell');
+var ErrorDialogShell = require('./error_dialog_shell');
 var ProfileShell = require('./profile_shell');
 
 var ART = {
@@ -138,7 +138,7 @@ var BuddySelectionShell = Backbone.Marionette.ItemView.extend({
   },
 
   onRemoveBuddy: function () {
-    var confirmDialogItemView = new ConfirmDialogItemView({
+    var confirmDialogItemView = new ConfirmDialogShell({
       title: 'Are you sure you want to remove ' + this.model.get('username') + '?',
     });
     this.listenToOnce(
@@ -176,7 +176,7 @@ var BuddySelectionShell = Backbone.Marionette.ItemView.extend({
         );
       } else {
         NavigationManager.getInstance().showDialogView(
-          new ErrorDialogItemView({ title: 'This game is too old to share :(' }),
+          new ErrorDialogShell({ title: 'This game is too old to share :(' }),
         );
       }
     }

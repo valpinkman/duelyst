@@ -35,7 +35,7 @@ var PackageManager = require('../managers/package_manager');
 var NavigationManager = require('../managers/navigation_manager');
 var InventoryManager = require('../managers/inventory_manager');
 var ProgressionManager = require('../managers/progression_manager');
-var ActivityDialogItemView = require('../views/item/activity_dialog');
+var ActivityDialogShell = require('./activity_dialog_shell');
 var Animations = require('../views/animations');
 
 var STATE_CHAPTERS = 'chapters';
@@ -236,7 +236,7 @@ var CodexShell = Backbone.Marionette.ItemView.extend({
     if (this._chapterId == null || this._chapterId !== chapterId) {
       this._chapterId = chapterId;
 
-      NavigationManager.getInstance().showDialogView(new ActivityDialogItemView());
+      NavigationManager.getInstance().showDialogView(new ActivityDialogShell());
 
       // store loaded chapter package id
       var chapterPkgId = PKGS.getChapterPkgIdentifier(chapterId);

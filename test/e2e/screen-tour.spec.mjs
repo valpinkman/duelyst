@@ -223,6 +223,27 @@ test.describe('screen tour', () => {
     await closeModal();
     await buddy.close();
 
+    // --- the shared dialogs, over the main menu ----------------------------
+    /** A dialog shell from the seam, shown the way every caller shows one. */
+    const dialog = (shell, options) => () =>
+      inApp(
+        page,
+        (seam, [name, opts]) =>
+          window.NavigationManager.getInstance().showDialogView(new seam.layouts[name](opts)),
+        [shell, options],
+      );
+    const closeDialog = () =>
+      inApp(page, () => window.NavigationManager.getInstance().destroyDialogView());
+    await visit('ErrorDialogShell', dialog('ErrorDialogShell', { message: 'Screen tour' }));
+    await closeDialog();
+    await visit('ActivityDialogShell', dialog('ActivityDialogShell', { allowCancel: true }));
+    await closeDialog();
+    await visit(
+      'ConfirmDialogShell',
+      dialog('ConfirmDialogShell', { title: 'Screen tour', message: 'Confirm?' }),
+    );
+    await closeDialog();
+
     // --- play modes -------------------------------------------------------
     await visit('PlayLayout', () => inApp(page, (seam) => seam.App.showPlay('')));
     await visit('ArenaShell', async () => {
