@@ -414,3 +414,19 @@
 	.btn-clean-cancel {
 	}
 }
+
+/* ---------- FORM PROMPTS (#91) ----------- */
+
+// The Lit forms sit between their shell's root (`.prompt-modal`, the flex
+// container that centres the dialog) and the dialog's own markup. Take them
+// out of the box tree so `.modal-dialog` is still the root's flex item, and
+// the battle map's popover is still positioned against the root.
+duelyst-change-username,
+duelyst-select-username,
+duelyst-change-portrait,
+duelyst-change-battle-map,
+duelyst-redeem-gift-code,
+duelyst-account-inventory-reset,
+duelyst-registration {
+	display: contents;
+}

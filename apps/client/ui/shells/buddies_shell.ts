@@ -38,7 +38,7 @@ var ProfileManager = require('../managers/profile_manager');
 var ProgressionManager = require('../managers/progression_manager');
 var DuelystBackbone = require('../extensions/duelyst_backbone');
 var ReferralDialogView = require('../views2/referrals/referral_dialog');
-var RedeemGiftCodeModalView = require('../views/item/redeem_gift_code_modal');
+var RedeemGiftCodeShell = require('./redeem_gift_code_shell');
 var BuddySelectionShell = require('./buddy_selection_shell');
 
 var ART = {
@@ -301,7 +301,7 @@ var BuddiesShell = Backbone.Marionette.ItemView.extend({
   },
 
   onClaimReferralCode: function () {
-    NavigationManager.getInstance().showModalView(new RedeemGiftCodeModalView());
+    NavigationManager.getInstance().showModalView(new RedeemGiftCodeShell());
   },
 
   /* endregion ACTIONS */

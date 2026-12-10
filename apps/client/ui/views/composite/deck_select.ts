@@ -30,7 +30,7 @@ var NavigationManager = require('../../managers/navigation_manager');
 var ActivityDialogShell = require('../../shells/activity_dialog_shell');
 var VirtualCollection = require('backbone-virtual-collection');
 var PlayLayer = require('../../../view/layers/pregame/PlayLayer');
-var ChangeBattleMapItemView = require('../item/change_battle_map_dialog');
+var ChangeBattleMapShell = require('../../shells/change_battle_map_shell');
 var DuelystBackbone = require('../../extensions/duelyst_backbone');
 var RiftRunDeckView = require('../../views2/rift/rift_run_deck');
 var i18next = require('i18next');
@@ -720,7 +720,7 @@ var DeckSelectCompositeView = SlidingPanelSelectCompositeView.extend({
   },
 
   onChangeBattleMapPressed: function (e) {
-    var dialog = new ChangeBattleMapItemView({ model: new Backbone.Model() });
+    var dialog = new ChangeBattleMapShell({ model: new Backbone.Model() });
     this.listenToOnce(dialog, 'success', this.updateSelectedBattlemapIcon);
     this.listenToOnce(
       dialog,

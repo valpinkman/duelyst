@@ -117,26 +117,32 @@ describe('screen tour census', () => {
     }
   });
 
-  it('tours 28 screens: 8 LayoutViews, 18 shells, crafting and the main menu', () => {
+  it('tours 35 screens: 8 LayoutViews, 25 shells, crafting and the main menu', () => {
     const toured = SCREENS.filter((s) => s.status === 'toured');
     expect(toured.filter((s) => !s.kind)).to.have.length(8);
     // the last concrete subclasses, the player panels, became one shell (#99)
     expect(toured.filter((s) => s.kind === 'subclass')).to.have.length(0);
-    expect(toured.filter((s) => s.kind === 'Shell')).to.have.length(18);
+    expect(toured.filter((s) => s.kind === 'Shell')).to.have.length(25);
     expect(toured.map((s) => s.name)).to.include.members([
       'CraftingCompositeView',
       'MainMenuItemView',
     ]);
-    expect(toured).to.have.length(28);
+    expect(toured).to.have.length(35);
   });
 
-  it('has exactly one toured census entry per shell, each checking its component rendered', () => {
+  it('has exactly one census entry per shell, each toured one checking its component rendered', () => {
     const shells = walk(SHELL_ROOT)
       .map((file) => path.relative(ROOT, file).split(path.sep).join('/'))
       .sort();
     const census = SCREENS.filter((s) => s.kind === 'Shell');
     expect(census.map((s) => s.file).sort(), 'shell files vs census').to.deep.equal(shells);
     for (const s of census) {
+      // an abstract shell base (the form prompts, #91) names the toured
+      // shells that extend it instead; 'gives every entry a status' checks them
+      if (s.status === 'abstract') {
+        expect(s.concrete, `${s.name} concrete`).to.be.an('array').that.is.not.empty;
+        continue;
+      }
       expect(s.status, `${s.name} status`).to.equal('toured');
       // the shell's own root renders even if the component never registered,
       // so each names something only the component provides: a visible child,

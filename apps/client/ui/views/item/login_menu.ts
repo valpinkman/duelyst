@@ -12,7 +12,7 @@ var NavigationManager = require('../../managers/navigation_manager');
 var LoginMenuTmpl = require('../../templates/item/login_menu.hbs');
 var openUrl = require('@duelyst/common/openUrl');
 var i18next = require('i18next');
-var RegistrationItemView = require('./registration');
+var RegistrationShell = require('../../shells/registration_shell');
 var ErrorDialogShell = require('../../shells/error_dialog_shell');
 
 var LoginMenuItemView = Backbone.Marionette.ItemView.extend({
@@ -311,7 +311,7 @@ var LoginMenuItemView = Backbone.Marionette.ItemView.extend({
 
   onShowRegistration: function () {
     // registration will auto log in on success
-    NavigationManager.getInstance().showModalView(new RegistrationItemView());
+    NavigationManager.getInstance().showModalView(new RegistrationShell());
   },
 
   /* endregion REGISTRATION */

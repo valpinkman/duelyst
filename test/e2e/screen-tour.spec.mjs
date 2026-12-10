@@ -244,6 +244,41 @@ test.describe('screen tour', () => {
     );
     await closeDialog();
 
+    // --- the forms (#91), over the main menu ------------------------------
+    /** A form shell from the seam, shown the way its caller shows it. */
+    const formShell = (shell, method, options) => () =>
+      inApp(
+        page,
+        (seam, [name, how, opts]) => {
+          const model =
+            opts === 'profile'
+              ? { model: window.ProfileManager.getInstance().profile }
+              : opts === 'model'
+                ? { model: new window.Backbone.Model() }
+                : undefined;
+          return window.NavigationManager.getInstance()[how](new seam.layouts[name](model));
+        },
+        [shell, method, options],
+      );
+    const closeForm = () =>
+      inApp(page, async () => {
+        const nav = window.NavigationManager.getInstance();
+        await nav.destroyDialogView();
+        await nav.destroyModalView();
+      });
+    for (const [shell, method, options] of [
+      ['ChangeUsernameShell', 'showDialogView', 'profile'],
+      ['SelectUsernameShell', 'showDialogView', 'model'],
+      ['ChangePortraitShell', 'showDialogView', 'model'],
+      ['ChangeBattleMapShell', 'showDialogView', 'model'],
+      ['RedeemGiftCodeShell', 'showModalView', null],
+      ['AccountInventoryResetShell', 'showModalView', null],
+      ['RegistrationShell', 'showModalView', null],
+    ]) {
+      await visit(shell, formShell(shell, method, options));
+      await closeForm();
+    }
+
     // --- play modes -------------------------------------------------------
     await visit('PlayLayout', () => inApp(page, (seam) => seam.App.showPlay('')));
     await visit('ArenaShell', async () => {
