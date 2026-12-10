@@ -143,7 +143,7 @@ function fakeZodiac(): Zodiac & { calls: string[] } {
 function oldCollection(selected: string, gold: number, linkOut = true) {
   const root = document.createElement('div');
   root.className = 'shop-spirit-orbs-container';
-  root.innerHTML = Handlebars.compile(OLD.COLLECTION)({ packProductSets: SETS });
+  root.innerHTML = jqueryHtml(Handlebars.compile(OLD.COLLECTION)({ packProductSets: SETS }));
   for (const btn of root.querySelectorAll<HTMLElement>('.product-for-gold .btn-buy')) {
     if (gold < parseInt(btn.dataset.gold!, 10)) btn.classList.add('disabled');
   }
@@ -163,7 +163,7 @@ function oldCollection(selected: string, gold: number, linkOut = true) {
 function oldModal(selected: string, wallet: { gold: number; premium?: number }, orbs: number) {
   const root = document.createElement('div');
   root.className = 'shop-spirit-orbs-modal';
-  root.innerHTML = Handlebars.compile(OLD.MODAL)({});
+  root.innerHTML = jqueryHtml(Handlebars.compile(OLD.MODAL)({}));
   root.querySelector('.gold-amount')!.textContent = String(wallet.gold);
   root.querySelector('.spirit-orb-count')!.textContent = String(orbs);
   root.querySelector('.premium-amount')!.textContent = String(wallet.premium ?? 0);
@@ -172,6 +172,14 @@ function oldModal(selected: string, wallet: { gold: number; premium?: number }, 
   region.append(oldCollection(selected, wallet.gold));
   return root;
 }
+
+/**
+ * What Marionette's render put in the DOM: the template through jQuery 2's
+ * .html(), whose htmlPrefilter expands `<i … />` into `<i …></i>` (the old
+ * footer relied on it). A bare innerHTML would leave the <i> open instead.
+ */
+const JQUERY_XHTML_TAG = /<(?!area|br|col|embed|hr|img|input|link|meta|param)(([\w:]+)[^>]*)\/>/gi;
+const jqueryHtml = (markup: string) => markup.replace(JQUERY_XHTML_TAG, '<$1></$2>');
 
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
@@ -269,10 +277,13 @@ describe('<duelyst-spirit-orbs> and <duelyst-spirit-orbs-modal> (#105)', () => {
     expect(shapeOf(host)).toEqual(shapeOf(oldModal('core', { gold: 100, premium: 7 }, 2)));
   });
 
-  it('keeps the browser-built <i> around the orb count and the premium label', async () => {
+  it('renders the footer icons as empty <i>, the count and label beside them (as jQuery did)', async () => {
     const { el } = await mountModal();
-    expect(el.querySelector('i.fa-dot-circle-o > .spirit-orb-count')).not.toBeNull();
-    expect(el.querySelector('i.icon-premium > .premium-amount')).not.toBeNull();
+    for (const icon of el.querySelectorAll('.inventory-list i.fa')) {
+      expect(icon.childNodes).toHaveLength(0);
+    }
+    expect(el.querySelector('i.fa-dot-circle-o + .spirit-orb-count')).not.toBeNull();
+    expect(el.querySelector('i.icon-premium + .premium-amount')).not.toBeNull();
   });
 
   it('follows the wallet and the orb collection live', async () => {
