@@ -520,6 +520,13 @@ div.shop-product-collection-region {
 	}
 }
 
+// the Lit elements of #105 add a box between the old roots and their markup:
+// neither is a box of its own, so the modal and the container lay out as before
+duelyst-spirit-orbs-modal,
+duelyst-spirit-orbs {
+	display: contents;
+}
+
 .shop-spirit-orbs-container {
 	width:100%;
 	height:100%;

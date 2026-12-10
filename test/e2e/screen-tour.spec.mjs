@@ -333,11 +333,13 @@ test.describe('screen tour', () => {
     // --- the other main-menu destinations ---------------------------------
     await visit('CodexShell', () => inApp(page, (seam) => seam.App.showCodex()));
     await visit('ShopLayout', () => inApp(page, (seam) => seam.App.showShop()));
+    // the shop opens on its spirit orbs category (#105)
+    await visit('ShopSpiritOrbsCollectionShell');
     await visit('WatchShell', () => inApp(page, (seam) => seam.App.showWatch()));
     await visit('BoosterPackCollectionLayout', () =>
       inApp(page, (seam) => seam.App.showBoosterPackUnlock()),
     );
-    await visit('ShopSpiritOrbsModalView', async () => {
+    await visit('ShopSpiritOrbsModalShell', async () => {
       // the layout ignores the buy button while its reveal animation runs
       await page.waitForFunction(() => {
         const view = window.NavigationManager.getInstance().getContentView();

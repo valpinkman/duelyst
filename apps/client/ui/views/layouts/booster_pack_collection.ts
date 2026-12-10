@@ -22,7 +22,7 @@ var ActivityDialogShell = require('../../shells/activity_dialog_shell');
 var NavigationManager = require('../../managers/navigation_manager');
 var SoundEffectSequence = require('../../../audio/SoundEffectSequence');
 var ErrorDialogShell = require('../../shells/error_dialog_shell');
-var ShopSpiritOrbsModalView = require('../../views2/shop/shop_spirit_orbs_modal');
+var ShopSpiritOrbsModalShell = require('../../shells/shop_spirit_orbs_modal_shell');
 
 // cubic-bezier equivalents of the easings velocity-animate took by name;
 // velocity's default was jQuery's "swing", i.e. ease-in-out-sine
@@ -518,7 +518,7 @@ var BoosterPackCollectionLayout = Backbone.Marionette.LayoutView.extend({
 
   onClickBoosterBuy: function () {
     if (!this._locked) {
-      NavigationManager.getInstance().toggleModalViewByClass(ShopSpiritOrbsModalView, {
+      NavigationManager.getInstance().toggleModalViewByClass(ShopSpiritOrbsModalShell, {
         model: new Backbone.Model(),
       });
     }

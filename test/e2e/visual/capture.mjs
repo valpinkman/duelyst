@@ -856,7 +856,7 @@ export const SCREENS = [
   { name: 'WatchShell', go: show('showWatch') },
   { name: 'BoosterPackCollectionLayout', go: show('showBoosterPackUnlock') },
   {
-    name: 'ShopSpiritOrbsModalView',
+    name: 'ShopSpiritOrbsModalShell',
     go: async (page) => {
       // like showCollection, this rejects while its layout is already up
       await mainMenu(page);
@@ -869,6 +869,28 @@ export const SCREENS = [
       await inApp(page, () =>
         window.NavigationManager.getInstance().getContentView().onClickBoosterBuy(),
       );
+    },
+    leave: closeModal,
+  },
+  // the same modal on its second tab, clicked the way a player does (#105)
+  {
+    name: 'ShopSpiritOrbsModalShell-tab',
+    go: async (page) => {
+      await SCREENS.find((s) => s.name === 'ShopSpiritOrbsModalShell').go(page);
+      await page.locator('.shop-spirit-orbs-modal .sub-category-menu li').nth(1).click();
+      await page.waitForSelector('.shop-spirit-orbs-modal .card-set-link-out-btn:not(.hide)');
+    },
+    leave: closeModal,
+  },
+  // the main menu's set promo opens it on a named tab
+  {
+    name: 'ShopSpiritOrbsModalShell-promo',
+    go: async (page) => {
+      await mainMenu(page);
+      await inApp(page, () =>
+        window.NavigationManager.getInstance().getContentView().onClickShopCardsetPromo(),
+      );
+      await page.waitForSelector('.shop-spirit-orbs-modal .modal-dialog');
     },
     leave: closeModal,
   },
