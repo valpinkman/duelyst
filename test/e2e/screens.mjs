@@ -283,10 +283,15 @@ export const SCREENS = [
 
   // --- in game -------------------------------------------------------------
   {
-    name: 'GameLayout',
-    file: `${UI}/views/layouts/game.ts`,
+    name: 'GameShell',
+    kind: 'Shell',
+    file: `${UI}/shells/game_shell.ts`,
     status: 'toured',
     landmark: '#app-game',
+    // only <duelyst-game> renders the bottom bar (#103), which holds the
+    // end-turn button once the game is active
+    visible: '#app-game-bottombar',
+    visibleDeclaredIn: `${UI}/components/game/game.ts`,
   },
   {
     // both panels: game.ts shows one per player (#99); the tour checks the

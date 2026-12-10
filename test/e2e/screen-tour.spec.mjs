@@ -338,7 +338,7 @@ test.describe('screen tour', () => {
         { timeout: 60_000 },
       );
     });
-    await visit('GameLayout');
+    await visit('GameShell');
     await visit('GamePlayerShell');
     // the census names player 1's panel; player 2's is the same shell
     await expect

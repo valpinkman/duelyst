@@ -24,9 +24,9 @@ var TutorialChallengeLostView = require('../item/tutorial/challenge_lost');
 var TutorialChallengeStartView = require('../item/tutorial/challenge_start');
 var AgentActions = require('@duelyst/sdk/agents/agentActions');
 var Analytics = require('@duelyst/common/analytics');
-var GameLayout = require('./game');
+var GameShell = require('../../shells/game_shell');
 
-var TutorialLayout = GameLayout.extend({
+var TutorialLayout = GameShell.extend({
   _playerIntroduced: false,
   _playerReady: false,
 
@@ -61,7 +61,7 @@ var TutorialLayout = GameLayout.extend({
     this._currentHighlightedTiles = [];
     this._instructionalArrows = [];
 
-    GameLayout.prototype.initialize.apply(this, arguments);
+    GameShell.prototype.initialize.apply(this, arguments);
   },
 
   _startTutorial: function () {
@@ -167,7 +167,7 @@ var TutorialLayout = GameLayout.extend({
         }.bind(this),
       );
     } else if (this._playerReady) {
-      nextStepPromise = GameLayout.prototype.showNextStepInGameSetup.apply(this, arguments);
+      nextStepPromise = GameShell.prototype.showNextStepInGameSetup.apply(this, arguments);
     } else {
       nextStepPromise = Promise.resolve();
     }
@@ -176,16 +176,14 @@ var TutorialLayout = GameLayout.extend({
   },
 
   showChooseHand: function () {
-    var showChooseHandPromise = GameLayout.prototype.showChooseHand.apply(this, arguments);
+    var showChooseHandPromise = GameShell.prototype.showChooseHand.apply(this, arguments);
 
     // hide confirm button for choosing hand immediately
     if (
       this._lesson.requiredMulliganHandIndices &&
       this._lesson.requiredMulliganHandIndices.length > 0
     ) {
-      if (this.chooseHandView) {
-        this.chooseHandView.setConfirmButtonVisibility(false);
-      }
+      this.setChooseHandConfirmVisibility(false);
     }
 
     return showChooseHandPromise;
@@ -199,7 +197,7 @@ var TutorialLayout = GameLayout.extend({
     this._lesson = SDK.GameSession.getInstance().getChallenge();
     if (this._lesson != null) {
       // proto show
-      GameLayout.prototype.onShow.apply(this, arguments);
+      GameShell.prototype.onShow.apply(this, arguments);
 
       var scene = Scene.getInstance();
       var gameLayer = scene && scene.getGameLayer();
@@ -305,7 +303,7 @@ var TutorialLayout = GameLayout.extend({
   },
 
   onDestroy: function () {
-    GameLayout.prototype.onDestroy.call(this);
+    GameShell.prototype.onDestroy.call(this);
 
     if (this._showInstructionTimeoutId != null) {
       clearTimeout(this._showInstructionTimeoutId);
@@ -318,14 +316,14 @@ var TutorialLayout = GameLayout.extend({
   },
 
   onResize: function () {
-    GameLayout.prototype.onResize.call(this);
+    GameShell.prototype.onResize.call(this);
 
     // restart current instruction
     this._showInstruction(this._currentInstructionShowing);
   },
 
   onAfterShowStep: function (e) {
-    GameLayout.prototype.onAfterShowStep.call(this, e);
+    GameShell.prototype.onAfterShowStep.call(this, e);
 
     var scene = Scene.getInstance();
     var gameLayer = scene && scene.getGameLayer();
@@ -370,9 +368,7 @@ var TutorialLayout = GameLayout.extend({
           _.difference(this._lesson.requiredMulliganHandIndices, gameLayer.getMulliganIndices())
             .length == 0
         ) {
-          if (this.chooseHandView) {
-            this.chooseHandView.setConfirmButtonVisibility(true);
-          }
+          this.setChooseHandConfirmVisibility(true);
         }
       }
     }
@@ -387,9 +383,7 @@ var TutorialLayout = GameLayout.extend({
         _.difference(this._lesson.requiredMulliganHandIndices, gameLayer.getMulliganIndices())
           .length != 0
       ) {
-        if (this.chooseHandView) {
-          this.chooseHandView.setConfirmButtonVisibility(false);
-        }
+        this.setChooseHandConfirmVisibility(false);
       }
     }
   },

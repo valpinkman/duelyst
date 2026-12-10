@@ -476,6 +476,7 @@ async function pinnedGame(page, ctx) {
       const factions = gs.getPlayers().map((p) => gs.getGeneralForPlayer(p).factionId);
       await PackageManager.getInstance().loadGamePackageWithoutActivation(factions);
       window.__visPinnedGame = true;
+      window.__visLiveMulligan = false;
       await seam.App._startGame();
     },
     [ctx.game.session, ctx.game.userId],
@@ -486,6 +487,52 @@ async function pinnedGame(page, ctx) {
     { timeout: 60_000 },
   );
 }
+
+/**
+ * A live practice game held at the mulligan (#103): the choose-hand dialog is
+ * the game screen's own DOM, and the canvas under it is hidden in the .dom
+ * image, so the row gates even though the hand is random. A second practice game cannot start while the
+ * first is still in battle, so a live row that finds the mulligan already up
+ * captures it as is. The pinned rows after it reset the session themselves.
+ */
+const liveMulligan = async (page) => {
+  const up = await page.evaluate(
+    () =>
+      window.__visLiveMulligan === true &&
+      window.SDK.GameSession.getInstance().isNew() &&
+      document.querySelector('#app-game-choose-hand') != null,
+  );
+  if (up) {
+    await page.mouse.move(2, 2);
+    return;
+  }
+  await mainMenu(page);
+  await inApp(page, (seam) => seam.App.showPlay(window.SDK.PlayModes.Practice));
+  await page.locator('li.deck-preview.f1.starter').click();
+  await page.locator('li.ai-opponent').first().click();
+  await page.getByRole('button', { name: /play practice/i }).click();
+  await page.waitForFunction(() => window.SDK.GameSession.getInstance().gameId !== 'N/A', null, {
+    timeout: 120_000,
+  });
+  await page.getByText(/choose starting hand/i).waitFor({ timeout: 60_000 });
+  await page.evaluate(() => {
+    window.__visPinnedGame = false;
+    window.__visLiveMulligan = true;
+  });
+  await page.mouse.move(2, 2);
+};
+
+/**
+ * The game layout's own methods, which both sides of the game port (#103)
+ * share by name: the turn timer, a followup prompt.
+ */
+const inGameView = (fn, arg) => async (page, ctx) => {
+  await pinnedGame(page, ctx);
+  await page.mouse.move(2, 2);
+  await inApp(page, fn, arg);
+};
+
+const leaveGameView = (fn) => (page) => inApp(page, fn);
 
 /** The player panel whose popover is `my-player` or `opponent-player`. */
 const playerPanel = (page, which) =>
@@ -675,6 +722,17 @@ export const SCREENS = [
   // moves at its own pace: on the real stack a same-build pair measured up to
   // 2.8 % (and 28.9 % once) on the whole frame, 0.000 % on every .dom image.
   // So the .dom rows gate and the whole frames are reported only (#101).
+  // the live mulligan first: the pinned rows below start their own game
+  {
+    name: 'GameShell-choose-hand',
+    game: true,
+    frameGate: false,
+    go: liveMulligan,
+    clip: '#app-game-choose-hand .modal-dialog',
+  },
+  // no profile-preview row: a live game seats me at random, and the preview
+  // mirrors with the seat, so its before/after pair failed on seat alone
+  // (PR #104); the unit tests and the hand check cover it
   {
     name: 'MyPlayerPopoverShell',
     game: true,
@@ -733,6 +791,42 @@ export const SCREENS = [
     frameGate: false,
     go: playerPanels(),
     clip: panelParts('opponent-player', '.user-details, .hand, .deck, .mana, .general-portrait'),
+  },
+  // the game layout itself (#103)
+  {
+    name: 'GameShell-end-turn',
+    game: true,
+    frameGate: false,
+    go: playerPanels(),
+    clip: '#app-game-bottombar .submit-turn',
+  },
+  {
+    name: 'GameShell-turn-timer',
+    game: true,
+    frameGate: false,
+    go: inGameView(() => {
+      const { CONFIG } = window;
+      window.NavigationManager.getInstance()
+        .getContentView()
+        .updateTurnTimerBar(CONFIG.TURN_TIME_SHOW / 2 + CONFIG.TURN_DURATION_LATENCY_BUFFER);
+    }),
+    leave: leaveGameView(() =>
+      window.NavigationManager.getInstance().getContentView().hideTurnTimerBar(),
+    ),
+    clip: '.timer-container',
+  },
+  {
+    name: 'GameShell-followup',
+    game: true,
+    frameGate: false,
+    go: inGameView(() => {
+      const card = window.SDK.GameSession.getInstance().getMyPlayer().getDeck().getCardsInHand()[0];
+      window.NavigationManager.getInstance().getContentView().onGameFollowupCardStart({ card });
+    }),
+    leave: leaveGameView(() =>
+      window.NavigationManager.getInstance().getContentView().onGameFollowupCardStop({}),
+    ),
+    clip: '#app-followup .modal-dialog',
   },
 ];
 

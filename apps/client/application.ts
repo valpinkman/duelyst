@@ -142,7 +142,7 @@ const ResumeGameItemView = require('./ui/views/item/resume_game');
 const FindingGameItemView = require('./ui/views/item/finding_game');
 const ReconnectToGameItemView = require('./ui/views/item/reconnect_to_game');
 
-const GameLayout = require('./ui/views/layouts/game');
+const GameShell = require('./ui/shells/game_shell');
 const TutorialLayout = require('./ui/views/layouts/tutorial');
 
 const VictoryItemView = require('./ui/views/item/victory');
@@ -198,7 +198,7 @@ if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'staging')
       WatchShell,
       TutorialLessonsShell,
       BoosterPackUnlockLayout,
-      GameLayout,
+      GameShell,
       QuestLogShell,
       ErrorDialogShell,
       ActivityDialogShell,
@@ -2958,7 +2958,7 @@ App._startGame = function () {
   if (challenge != null && !(challenge instanceof SDK.Sandbox)) {
     gameUIViewClass = TutorialLayout;
   } else {
-    gameUIViewClass = GameLayout;
+    gameUIViewClass = GameShell;
   }
 
   // load resources for game session
@@ -4390,7 +4390,7 @@ App.onUserTriggeredCancel = function () {
     if (
       gameLayer != null &&
       !gameLayer.getIsDisabled() &&
-      NavigationManager.getInstance().getIsShowingContentViewClass(GameLayout)
+      NavigationManager.getInstance().getIsShowingContentViewClass(GameShell)
     ) {
       // when in game that is not over
       if (gameSession.getIsMyFollowupActiveAndCancellable()) {
