@@ -359,7 +359,8 @@ node test/e2e/visual/run.mjs --before <commit before the port> --after HEAD \
   rows 40–90 % noise. So `run.mjs` plays one practice game on the after build to the start of the
   account's first turn, writes its serialized session to `<work>/game.json` (or takes `--game
 <file>`), and every capture starts that session in the client the way a joined game starts
-  (`App._startGame()`), with no game server: same board on both builds and on every run.
+  (`App._startGame()`), with no game server: same board on both builds and on every run. Their `.dom` rows gate (0.000 % noise on the
+  real stack); their whole frames carry the animated battle-map backdrop and are reported, not gated.
 - The main menu's whole frame (and the notifications over it) is **reported, not gated**
   ([#97](https://github.com/valpinkman/duelyst/issues/97)): its cocos backdrop is never on the
   same frame twice. `capture.mjs` lists such images in `<out>/capture.json`; their `.dom` rows

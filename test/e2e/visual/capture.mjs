@@ -671,21 +671,28 @@ export const SCREENS = [
     leave: closeModal,
   },
   // --- in the recorded game, only when named (see pinnedGame) -------------
+  // The board under these clips is the battle map's cocos backdrop, which
+  // moves at its own pace: on the real stack a same-build pair measured up to
+  // 2.8 % (and 28.9 % once) on the whole frame, 0.000 % on every .dom image.
+  // So the .dom rows gate and the whole frames are reported only (#101).
   {
     name: 'MyPlayerPopoverShell',
     game: true,
+    frameGate: false,
     go: playerPopover('my-player'),
     clip: '.player-popover.my-player .player-popover-container',
   },
   {
     name: 'OpponentPlayerPopoverShell',
     game: true,
+    frameGate: false,
     go: playerPopover('opponent-player'),
     clip: '.player-popover.opponent-player .player-popover-container',
   },
   {
     name: 'MyPlayerPopoverShell-text-emote',
     game: true,
+    frameGate: false,
     go: emoteBubble('TextGG'),
     leave: leaveEmoteBubble,
     clip: '.player-popover.my-player .emote-region > .emote',
@@ -693,6 +700,7 @@ export const SCREENS = [
   {
     name: 'MyPlayerPopoverShell-art-emote',
     game: true,
+    frameGate: false,
     go: emoteBubble('Faction1Taunt'),
     leave: leaveEmoteBubble,
     clip: '.player-popover.my-player .emote-region > .emote',
@@ -700,18 +708,21 @@ export const SCREENS = [
   {
     name: 'GamePlayerShell-mine',
     game: true,
+    frameGate: false,
     go: playerPanels(),
     clip: panelParts('my-player'),
   },
   {
     name: 'GamePlayerShell-mine-deck',
     game: true,
+    frameGate: false,
     go: playerPanels(),
     clip: '.player.my-player .deck',
   },
   {
     name: 'GamePlayerShell-mine-hover',
     game: true,
+    frameGate: false,
     go: playerPanels({ hover: true }),
     leave: leavePlayerPanels,
     clip: panelParts('my-player'),
@@ -719,6 +730,7 @@ export const SCREENS = [
   {
     name: 'GamePlayerShell-opponent',
     game: true,
+    frameGate: false,
     go: playerPanels(),
     clip: panelParts('opponent-player', '.user-details, .hand, .deck, .mana, .general-portrait'),
   },
