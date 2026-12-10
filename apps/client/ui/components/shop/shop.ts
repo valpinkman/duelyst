@@ -103,9 +103,21 @@ function scaled(path: string) {
   return RSX.getResourcePathForScale(path, CONFIG.resourceScaleCSS);
 }
 
-/** the formatPremiumCurrency helper: our own locale string around the value */
+/**
+ * the formatPremiumCurrency helper: our own locale string around the value,
+ * which it concatenated as is (a bundle with no price read "undefined", #109)
+ */
 function premiumPrice(value: unknown) {
-  return html`<strong>${value}</strong> ${i18next.t('common.currency_premium_plural')}`;
+  return html`<strong>${String(value)}</strong>${label('common.currency_premium_plural')}`;
+}
+
+/**
+ * A label after an icon or an amount, as the templates wrote it: one text
+ * node, the space included. Split into a static space and a bound word, the
+ * browser placed the word a sub-pixel apart (the screenshot diff saw it).
+ */
+function label(key: string, after = '') {
+  return ` ${i18next.t(key)}${after}`;
 }
 
 /** the value a Handlebars `{{x}}` wrote: nothing for null and undefined */
@@ -350,13 +362,12 @@ export class Shop extends LitElement {
             ${
               v.spirit_cost
                 ? html`<span class="soft-currency"
-                      ><strong>${v.spirit_cost}</strong>
-                      ${i18next.t('common.currency_spirit')}</span
+                      ><strong>${v.spirit_cost}</strong>${label('common.currency_spirit')}</span
                     >
                     <span class="or">/</span>`
                 : nothing
             }
-            <span class="hard-currency">${premiumPrice(text(v.price))}</span>
+            <span class="hard-currency">${premiumPrice(v.price)}</span>
           </div>
         </div>
         <div class="you-own-this"><i class="fa fa-check"></i></div>
@@ -423,7 +434,7 @@ export class Shop extends LitElement {
                     class="btn btn-clean btn-clean-secondary btn-buy"
                     @click=${() => this.#emit('shop-special-select', { sku: special.sku })}
                   >
-                    ${premiumPrice(text(special.price))}
+                    ${premiumPrice(special.price)}
                   </button>
                 </li>`,
             )}
@@ -456,15 +467,16 @@ export class Shop extends LitElement {
   #renderCategory([value, art, key]: [string, string, string]) {
     const hidden =
       (value === 'specials' && !this.hasSpecials) || (value === 'sales' && !this.hasSales);
-    const badge =
-      value === 'specials' || value === 'sales' ? html` <span class="badge">!</span>` : nothing;
+    const badged = value === 'specials' || value === 'sales';
     return html`<li class="shop-category">
       <button
         class="${value}${this.category === value ? ' active' : ''}${hidden ? ' hide' : ''}"
         data-value=${value}
         @click=${() => this.#emit('shop-category-select', { category: value })}
       >
-        <img src=${scaled(art)} /> ${i18next.t(key)}${badge}
+        <img src=${scaled(art)} />${label(key, badged ? ' ' : '')}${
+          badged ? html`<span class="badge">!</span>` : nothing
+        }
       </button>
     </li>`;
   }
@@ -489,25 +501,26 @@ export class Shop extends LitElement {
           <ul class="inventory-list">
             <li><span class="icon-gold"></span> <span class="gold-amount">${gold}</span></li>
             <li class="uppercase">
-              <i class="fa fa-circle icon-spirit"></i> <span class="spirit-amount">${spirit}</span>
-              ${i18next.t('common.currency_spirit')}
+              <i class="fa fa-circle icon-spirit"></i>
+              <span class="spirit-amount">${spirit}</span>${label('common.currency_spirit')}
             </li>
             <li class="hide">
-              <i class="fa fa-dot-circle-o"></i> <span class="spirit-orb-count">${orbCount}</span>
-              ${i18next.t('common.spirit_orb_plural')}
+              <i class="fa fa-dot-circle-o"></i>
+              <span class="spirit-orb-count">${orbCount}</span>${label('common.spirit_orb_plural')}
             </li>
           </ul>
           <ul class="inventory-list">
             <li class="premium-currency-amount">
-              <i class="fa icon-premium"></i> <span class="premium-amount">${premium}</span>
-              ${i18next.t('common.currency_premium_emphasized_plural')}
+              <i class="fa icon-premium"></i>
+              <span class="premium-amount">${premium}</span
+              >${label('common.currency_premium_emphasized_plural')}
             </li>
           </ul>
           <button class="btn-redeem-gift-code" @click=${() => this.#emit('redeem-gift-code', {})}>
-            <i class="fa fa-gift"></i> ${i18next.t('shop.gift_code_button_label')}
+            <i class="fa fa-gift"></i>${label('shop.gift_code_button_label')}
           </button>
           <button class="btn-get-help hide">
-            <i class="fa fa-question"></i> ${i18next.t('shop.help_button_label')}
+            <i class="fa fa-question"></i>${label('shop.help_button_label')}
           </button>
         </div>
       </div>

@@ -295,7 +295,7 @@ describe('<duelyst-shop> (#107)', () => {
       'formatPremiumCurrency',
       (value: unknown) =>
         new Handlebars.SafeString(
-          '<strong>' + (value ?? '') + '</strong> ' + i18next.t('common.currency_premium_plural'),
+          '<strong>' + value + '</strong> ' + i18next.t('common.currency_premium_plural'),
         ),
     );
     Handlebars.registerHelper('rarityNameForId', (id: number) => RARITIES[id].name);
@@ -341,6 +341,26 @@ describe('<duelyst-shop> (#107)', () => {
     });
     expect(shapeOf(host)).toEqual(shapeOf(old));
     expect(el.isOwned(PRODUCTS[3])).toBe(true);
+  });
+
+  it('writes each label beside its amount as one text node, the space included', async () => {
+    const { el } = await mount(grid());
+    // a static space and a bound word drew the word a sub-pixel apart
+    const words = (parent: Element) =>
+      [...parent.childNodes]
+        .filter((n) => n.nodeType === 3 && n.textContent!.trim() !== '')
+        .map((n) => n.textContent);
+    expect(words(el.querySelector('.premium-currency-amount')!)).toEqual([' DIAMONDS']);
+    expect(words(el.querySelector('.inventory-list .uppercase')!)).toEqual([' Spirit']);
+    expect(words(el.querySelector('.soft-currency')!)).toEqual([' Spirit']);
+    expect(words(el.querySelector('.hard-currency')!)).toEqual([' Diamonds']);
+    expect(words(el.querySelector('.shop-menu .specials')!)).toEqual([' Specials ']);
+  });
+
+  it('prints a missing price as the old helper did (#109)', async () => {
+    const { el } = await mount(grid());
+    const bundle = el.querySelectorAll('.hard-currency strong')[3];
+    expect(bundle.textContent).toBe('undefined');
   });
 
   it('has no tabs when every product is in one sub-category', async () => {

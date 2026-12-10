@@ -96,7 +96,9 @@ function shapeProduct(source) {
     iconUrl = RSX.getResourcePathForScale(source.icon_image_url, CONFIG.resourceScaleCSS);
   }
 
-  var rarity = SDK.RarityFactory.rarityForIdentifier(source.rarity_id);
+  // only products with a rarity: the factory logs an error for a missing one
+  // (bundles have none), and the old view looked it up only while searching
+  var rarity = source.rarity_id ? SDK.RarityFactory.rarityForIdentifier(source.rarity_id) : null;
   var viewRarity = view.rarity_id ? SDK.RarityFactory.rarityForIdentifier(view.rarity_id) : null;
   return {
     source: source,
