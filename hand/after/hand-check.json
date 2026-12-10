@@ -1,0 +1,308 @@
+{
+  "results": [
+    {
+      "item": "a: opens on spirit orbs; orb hint appears ~1 s later",
+      "ok": true,
+      "details": {
+        "activeCategory": [
+          "spirit-orbs"
+        ],
+        "orbTabs": {
+          "tabs": [
+            "core",
+            "shimzar",
+            "combined_unlockables",
+            "firstwatch",
+            "wartech",
+            "coreshatter"
+          ],
+          "active": [
+            "core"
+          ]
+        },
+        "hintEarly": 0,
+        "hintAfterMs": 784,
+        "hint": {
+          "tip": true,
+          "count": 1,
+          "leftOfFirst": true,
+          "vOverlap": true,
+          "tipX": [
+            230,
+            445
+          ],
+          "text": "Each Orb contains 5 cards. At least 1 card will be RARE or better."
+        }
+      }
+    },
+    {
+      "item": "b: orb tab switches; hint re-shown on the new tab",
+      "ok": true,
+      "details": {
+        "active": [
+          "shimzar"
+        ],
+        "hintAtClick": 0,
+        "hint": {
+          "tip": true,
+          "count": 1,
+          "leftOfFirst": true,
+          "vOverlap": true,
+          "tipX": [
+            241,
+            456
+          ],
+          "text": "Each Orb contains 5 cards. At least 1 card will be RARE or better."
+        }
+      }
+    },
+    {
+      "item": "c: each category activates and lists products",
+      "ok": true,
+      "details": {
+        "emotes": {
+          "activeCategory": [
+            "emotes"
+          ],
+          "subTabs": [
+            "All",
+            "Lyonar",
+            "Songhai",
+            "Vetruvian",
+            "Abyssian",
+            "Magmar",
+            "Vanar",
+            "Neutral"
+          ],
+          "activeSub": [
+            "All"
+          ],
+          "items": 207,
+          "purchased": 0
+        },
+        "profile-icons": {
+          "activeCategory": [
+            "profile-icons"
+          ],
+          "subTabs": [
+            "All",
+            "Lyonar",
+            "Songhai",
+            "Vetruvian",
+            "Abyssian",
+            "Magmar",
+            "Vanar",
+            "Neutral"
+          ],
+          "activeSub": [
+            "All"
+          ],
+          "items": 113,
+          "purchased": 0
+        },
+        "card-backs": {
+          "activeCategory": [
+            "card-backs"
+          ],
+          "subTabs": [
+            "All",
+            ""
+          ],
+          "activeSub": [
+            "All"
+          ],
+          "items": 6,
+          "purchased": 0
+        },
+        "card-skins": {
+          "activeCategory": [
+            "card-skins"
+          ],
+          "subTabs": [
+            "All",
+            "MK2 Generals",
+            "Festive",
+            "Boss"
+          ],
+          "activeSub": [
+            "All"
+          ],
+          "items": 67,
+          "purchased": 0
+        },
+        "battle-maps": {
+          "activeCategory": [
+            "battle-maps"
+          ],
+          "subTabs": [
+            "All",
+            ""
+          ],
+          "activeSub": [
+            "All"
+          ],
+          "items": 4,
+          "purchased": 0
+        },
+        "bundles": {
+          "activeCategory": [
+            "bundles"
+          ],
+          "subTabs": [
+            "All",
+            "Emotes"
+          ],
+          "activeSub": [
+            "All"
+          ],
+          "items": 20,
+          "purchased": 0
+        }
+      }
+    },
+    {
+      "item": "d: sub-category filters; first tab restores the full list",
+      "ok": true,
+      "details": {
+        "tabs": [
+          "All",
+          "Lyonar",
+          "Songhai",
+          "Vetruvian",
+          "Abyssian",
+          "Magmar",
+          "Vanar",
+          "Neutral"
+        ],
+        "all": 207,
+        "sub": {
+          "tab": [
+            "Songhai"
+          ],
+          "items": 32
+        },
+        "back": {
+          "tab": [
+            "All"
+          ],
+          "items": 207
+        }
+      }
+    },
+    {
+      "item": "e: search filters after the debounce; clear restores",
+      "ok": true,
+      "details": {
+        "all": 113,
+        "at150ms": 113,
+        "at1150ms": 12,
+        "afterClear": 113,
+        "fieldAfterClear": "",
+        "clearVisible": false
+      }
+    },
+    {
+      "item": "f: overflowing grid shows a scrollbar and wheel-scrolls",
+      "ok": true,
+      "details": {
+        "category": "emotes",
+        "before": {
+          "scrollable": true,
+          "overflow": true,
+          "scrollHeight": 11520,
+          "clientHeight": 720,
+          "scrollTop": 0,
+          "barShown": true,
+          "barScrollTop": 0
+        },
+        "after": {
+          "scrollable": true,
+          "overflow": true,
+          "scrollHeight": 11520,
+          "clientHeight": 720,
+          "scrollTop": 400,
+          "barShown": true,
+          "barScrollTop": 400
+        }
+      }
+    },
+    {
+      "item": "g: purchase dialog opens on an unowned product; Cancel closes it, nothing spent",
+      "ok": true,
+      "details": {
+        "dlgText": "Happy Healing Mystic Emote Let your joy bubble to the surface! 750 SPIRIT CRAFT × GOLD Quantity CANCEL PURCHASE",
+        "dlgGone": true,
+        "wallet": {
+          "gold": 2450,
+          "orbs": 1
+        },
+        "newErrors": []
+      }
+    },
+    {
+      "item": "h: buy one orb pack for gold; wallet and sidebar update",
+      "ok": true,
+      "details": {
+        "product": "1 Spirit Orb",
+        "priceText": "1 Spirit Orb 50 GOLD",
+        "walletBefore": {
+          "gold": 2450,
+          "orbs": 1
+        },
+        "walletAfter": {
+          "gold": 2400,
+          "orbs": 2
+        },
+        "sidebarBefore": {
+          "gold": "2450",
+          "orbs": "1",
+          "premium": "0"
+        },
+        "sidebarAfter": {
+          "gold": "2400",
+          "orbs": "2",
+          "premium": "0"
+        }
+      }
+    },
+    {
+      "item": "i: gift code dialog opens and closes, shop still up",
+      "ok": true,
+      "details": {
+        "closedBy": "button",
+        "shopStill": true
+      }
+    },
+    {
+      "item": "j: back button (after gift code dialog) returns to the main menu",
+      "ok": true,
+      "details": {
+        "back": true,
+        "shopGone": false
+      }
+    }
+  ],
+  "errors": [
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [c] RarityFactory.rarityForIdentifier - Unknown rarity identifier: undefined",
+    "CONSOLE [g] Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+  ]
+}
