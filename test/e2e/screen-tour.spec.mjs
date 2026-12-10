@@ -339,9 +339,15 @@ test.describe('screen tour', () => {
       );
     });
     await visit('GameLayout');
-    await visit('GamePlayer1Layout');
-    await visit('GamePlayer2Layout');
-    // a click on a general's portrait opens its popover (game_player.ts);
+    await visit('GamePlayerShell');
+    // the census names player 1's panel; player 2's is the same shell
+    await expect
+      .soft(
+        page.locator('#app-game-player2-region > .player .general-portrait').first(),
+        'GamePlayerShell (player 2) .general-portrait',
+      )
+      .toBeVisible();
+    // a click on a general's portrait opens its popover (game_player_shell.ts);
     // opening the opponent's closes mine, as any click in the game does
     const openPopover = (which) => () =>
       page

@@ -4,7 +4,7 @@
  * Marionette shell for the opponent's <duelyst-player-popover>, the Mute menu
  * (docs/BACKBONE_REMOVAL_PLAN.md §3.3, issue #94).
  *
- * game_player.ts shows this in its `.popover-region` for the other player
+ * game_player_shell.ts shows this in its `.popover-region` for the other player
  * (and for both when spectating), calls show() when the general's portrait is
  * clicked, and game.ts calls showEmote() for an AI's emote. The shell keeps
  * the old layout's class names, which game.scss positions; the element inside
@@ -94,7 +94,7 @@ var OpponentPlayerPopoverShell = Backbone.Marionette.ItemView.extend({
 
   /* endregion MUTE */
 
-  /* region API (game_player.ts, game.ts) */
+  /* region API (game_player_shell.ts, game.ts) */
 
   show: function () {
     this.stopShowingEmote();

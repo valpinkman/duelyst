@@ -36,8 +36,7 @@ var DuelystFirebase = require('../../extensions/duelyst_firebase');
 var { dbRef } = require('../../../firebase');
 var i18next = require('i18next');
 const Chroma = require('@duelyst/common/chroma');
-var GamePlayer2Layout = require('./game_player2');
-var GamePlayer1Layout = require('./game_player1');
+var GamePlayerShell = require('../../shells/game_player_shell');
 
 var GameLayout = Backbone.Marionette.LayoutView.extend({
   id: 'app-game',
@@ -896,13 +895,15 @@ var GameLayout = Backbone.Marionette.LayoutView.extend({
             // when the bottom deck (hand) is active, show the rest of the UI
             var uiPromises = [
               this.player1Region.show(
-                new GamePlayer1Layout({
+                new GamePlayerShell({
+                  player: 1,
                   model: new Backbone.Model(),
                   collection: new Backbone.Collection(),
                 }),
               ),
               this.player2Region.show(
-                new GamePlayer2Layout({
+                new GamePlayerShell({
+                  player: 2,
                   model: new Backbone.Model(),
                   collection: new Backbone.Collection(),
                 }),

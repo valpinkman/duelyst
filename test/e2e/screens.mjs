@@ -289,33 +289,27 @@ export const SCREENS = [
     landmark: '#app-game',
   },
   {
-    name: 'GamePlayerLayout',
-    file: `${UI}/views/layouts/game_player.ts`,
-    status: 'abstract',
-    concrete: ['GamePlayer1Layout', 'GamePlayer2Layout'],
-  },
-  {
-    name: 'GamePlayer1Layout',
-    kind: 'subclass',
-    file: `${UI}/views/layouts/game_player1.ts`,
+    // both panels: game.ts shows one per player (#99); the tour checks the
+    // second one itself, since a census entry names one landmark
+    name: 'GamePlayerShell',
+    kind: 'Shell',
+    file: `${UI}/shells/game_player_shell.ts`,
     status: 'toured',
-    landmark: '#app-game-player1',
+    // the id comes from the `player` option, so the census holds the class
+    landmark: '#app-game-player1-region > .player',
+    landmarkDeclares: '.player',
+    // only <duelyst-game-player> renders the portrait
+    visible: '.general-portrait',
+    visibleDeclaredIn: `${UI}/components/game-player/game-player.ts`,
   },
   {
-    name: 'GamePlayer2Layout',
-    kind: 'subclass',
-    file: `${UI}/views/layouts/game_player2.ts`,
-    status: 'toured',
-    landmark: '#app-game-player2',
-  },
-  {
-    // game_player.ts shows it for my own player; the tour opens it the way a
+    // game_player_shell.ts shows it for my own player; the tour opens it the way a
     // click on the general's portrait does (popoverView.show())
     name: 'MyPlayerPopoverShell',
     kind: 'Shell',
     file: `${UI}/shells/my_player_popover_shell.ts`,
     status: 'toured',
-    // .my-player is also toggled on the player panel itself (game_player.ts),
+    // .my-player is also toggled on the player panel itself (game_player_shell.ts),
     // so scope to the popover region
     landmark: '.popover-region > .player-popover.my-player',
     landmarkDeclares: '.player-popover.my-player',
