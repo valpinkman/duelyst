@@ -1,0 +1,303 @@
+{
+  "accounts": {
+    "userA": "hand98amxgxnbci",
+    "renamedTo": "hand98nmxgxnwl7",
+    "registered": "hand98rmxgxpbi2"
+  },
+  "results": [
+    {
+      "group": "Change username",
+      "item": "Escape cancels when not submitting",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "group": "Change username",
+      "item": "invalid name shows the tooltip",
+      "ok": true,
+      "details": {
+        "tip": "3 to 18 alphanumeric characters"
+      }
+    },
+    {
+      "group": "Change username",
+      "item": "typing clears the tooltip (re-validates 0.5 s later)",
+      "ok": true,
+      "details": {
+        "tooltipsRightAfterKeystroke": 0,
+        "after900ms": "3 to 18 alphanumeric characters"
+      }
+    },
+    {
+      "group": "Change username",
+      "item": "Enter with a valid new name submits (one-moment panel)",
+      "ok": true,
+      "details": {
+        "phase": "submitted"
+      }
+    },
+    {
+      "group": "Change username",
+      "item": "close button hidden while submitting",
+      "ok": true,
+      "details": {
+        "closeHidden": true
+      }
+    },
+    {
+      "group": "Change username",
+      "item": "Escape ignored while submitting",
+      "ok": true,
+      "details": {
+        "phase": "submitted"
+      }
+    },
+    {
+      "group": "Change username",
+      "item": "success panel shows",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "group": "Change username",
+      "item": "dialog closes ~3 s after success",
+      "ok": true,
+      "details": {
+        "seconds": "3.07"
+      }
+    },
+    {
+      "group": "Change username",
+      "item": "profile shows the new name",
+      "ok": true,
+      "details": {
+        "shown": "hand98nmxgxnwl7",
+        "newName": "hand98nmxgxnwl7"
+      }
+    },
+    {
+      "group": "Change username",
+      "item": "already-changed-this-month variant shows OK (no input)",
+      "ok": true,
+      "details": {
+        "okVisible": true,
+        "noInput": true
+      }
+    },
+    {
+      "group": "Change username",
+      "item": "OK closes it",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "group": "Change avatar",
+      "item": "owned icon submits, success, profile portrait updated",
+      "ok": true,
+      "details": {
+        "picked": "20002",
+        "sent": {
+          "portrait_id": 20002
+        },
+        "status": 200,
+        "imgBefore": "resources/profile_icons/tree.jpg",
+        "imgAfter": "resources/profile_icons/bloodmoon.jpg"
+      }
+    },
+    {
+      "group": "Change avatar",
+      "item": "purchasable icon opens the purchase confirm dialog",
+      "ok": true,
+      "details": {
+        "avatarDialogReplaced": true
+      }
+    },
+    {
+      "group": "Change avatar",
+      "item": "cancelling the purchase reopens the avatar dialog (no purchase made)",
+      "ok": true,
+      "details": {
+        "purchaseGone": true
+      }
+    },
+    {
+      "group": "Battle map",
+      "item": "popover appears after ~1 s",
+      "ok": true,
+      "details": {
+        "notThereAtOpen": true,
+        "seconds": "1.29",
+        "openedViaButton": false
+      }
+    },
+    {
+      "group": "Battle map",
+      "item": "popover is left of the RANDOM button",
+      "ok": true,
+      "details": {
+        "tipRight": 417.5,
+        "rndLeft": 420,
+        "tipMidY": 244,
+        "rndMidY": 244
+      }
+    },
+    {
+      "group": "Battle map",
+      "item": "picking RANDOM submits, success panel",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "group": "Battle map",
+      "item": "deck select's battle map icon updates (updateSelectedBattlemapIcon ran; RANDOM = ? icon)",
+      "ok": true,
+      "details": {
+        "updates": 1,
+        "battleMapId": null,
+        "iconHidden": null
+      }
+    },
+    {
+      "group": "Redeem gift code",
+      "item": "<3 chars shows the tooltip",
+      "ok": true,
+      "details": {
+        "tip": "redeem_gift_code_modal.min_char_requirement_error"
+      }
+    },
+    {
+      "group": "Redeem gift code",
+      "item": "bogus code goes to the error panel with the server message",
+      "ok": false,
+      "details": {
+        "status": 400,
+        "serverMsg": null,
+        "panelMsg": "redeem_gift_code_modal.failed_to_redeem_error"
+      }
+    },
+    {
+      "group": "Redeem gift code",
+      "item": "back to the form with the message as the field tooltip",
+      "ok": true,
+      "details": {
+        "tip": "redeem_gift_code_modal.failed_to_redeem_error"
+      }
+    },
+    {
+      "group": "Redeem gift code",
+      "item": "Cancel button closes the modal",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "group": "Collection soft reset",
+      "item": "wrong password -> error panel",
+      "ok": true,
+      "details": {
+        "status": 403,
+        "serverMsg": "Inventory soft wipes are no longer available.",
+        "panelMsg": "Inventory soft wipes are no longer available.",
+        "openedViaButton": false
+      }
+    },
+    {
+      "group": "Collection soft reset",
+      "item": "then the tooltip on the password field",
+      "ok": false,
+      "details": {
+        "tip": null
+      }
+    },
+    {
+      "group": "Collection soft reset",
+      "item": "Cancel closes it",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "group": "Registration",
+      "item": "taken username tooltip",
+      "ok": true,
+      "details": {
+        "tip": "Username already exists",
+        "tried": "pr98v030027"
+      }
+    },
+    {
+      "group": "Registration",
+      "item": "short password tooltip",
+      "ok": true,
+      "details": {
+        "tip": "Minimum 8 characters"
+      }
+    },
+    {
+      "group": "Registration",
+      "item": "mismatched passwords tooltip on the confirm field",
+      "ok": true,
+      "details": {
+        "tip": "Passwords must match"
+      }
+    },
+    {
+      "group": "Registration",
+      "item": "\"did a friend refer you?\" reveals the referral field",
+      "ok": true,
+      "details": {
+        "refHiddenBefore": true,
+        "refVisible": true,
+        "btnHidden": true
+      }
+    },
+    {
+      "group": "Registration",
+      "item": "valid registration succeeds and logs in",
+      "ok": true,
+      "details": {
+        "username": "hand98rmxgxpbi2"
+      }
+    },
+    {
+      "group": "errors",
+      "item": "0 console / page errors",
+      "ok": false,
+      "details": {
+        "errors": [
+          "CONSOLE [after Change avatar: owned icon submits, success, profile portrait updated] Failed to load resource: net::ERR_NAME_NOT_RESOLVED {\"url\":\"http://cdn.flaticon.com/png/256/22205.png\",\"line\":0,\"column\":0,\"lineNumber\":0,\"columnNumber\":0}",
+          "CONSOLE [after Redeem gift code: <3 chars shows the tooltip] Failed to load resource: the server responded with a status of 400 (Bad Request) {\"url\":\"http://localhost:3098/api/me/gift_codes\",\"line\":0,\"column\":0,\"lineNumber\":0,\"columnNumber\":0}",
+          "CONSOLE [after Redeem gift code: Cancel button closes the modal] Failed to load resource: the server responded with a status of 403 (Forbidden) {\"url\":\"http://localhost:3098/api/me/inventory/card_collection/soft_wipe\",\"line\":0,\"column\":0,\"lineNumber\":0,\"columnNumber\":0}",
+          "CONSOLE [after Collection soft reset: Cancel closes it] Failed to load resource: the server responded with a status of 401 (Unauthorized) {\"url\":\"http://localhost:3098/session/username_available\",\"line\":0,\"column\":0,\"lineNumber\":0,\"columnNumber\":0}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-faction-progression/-P8SknevbiR4A4QBpQCu/1/stats: Error: permission_denied at /user-faction-progression/-P8SknevbiR4A4QBpQCu/1/stats: Client doesn't have permission to access the desired data.\n    at errorForServerCode ( {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/portraits: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/portraits: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://localhost {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/spirit-orbs: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/spirit-orbs: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://local {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-faction-progression/-P8SknevbiR4A4QBpQCu/4/stats: Error: permission_denied at /user-faction-progression/-P8SknevbiR4A4QBpQCu/4/stats: Client doesn't have permission to access the desired data.\n    at errorForServerCode ( {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/matchmaking/development/invites/to/-P8SknevbiR4A4QBpQCu: Error: permission_denied at /matchmaking/development/invites/to/-P8SknevbiR4A4QBpQCu: Client doesn't have permission to access the desired data.\n    at errorForServerCo {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-twitch-rewards/-P8SknevbiR4A4QBpQCu/status: Error: permission_denied at /user-twitch-rewards/-P8SknevbiR4A4QBpQCu/status: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://local {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/cosmetic-chest-keys: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/cosmetic-chest-keys: Client doesn't have permission to access the desired data.\n    at errorForServerCo {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/card-lore: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/card-lore: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://localhost {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/codex: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/codex: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://localhost:3098/du {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/rift-tickets: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/rift-tickets: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://loc {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/card-collection: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/card-collection: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/cosmetic-inventory: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/cosmetic-inventory: Client doesn't have permission to access the desired data.\n    at errorForServerCode {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-faction-progression/-P8SknevbiR4A4QBpQCu/2/stats: Error: permission_denied at /user-faction-progression/-P8SknevbiR4A4QBpQCu/2/stats: Client doesn't have permission to access the desired data.\n    at errorForServerCode ( {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-bosses-defeated/-P8SknevbiR4A4QBpQCu: Error: permission_denied at /user-bosses-defeated/-P8SknevbiR4A4QBpQCu: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://localhost:3098/du {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-stats/-P8SknevbiR4A4QBpQCu: Error: permission_denied at /user-stats/-P8SknevbiR4A4QBpQCu: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://localhost:3098/duelyst.js:7482:33)\n   {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-achievements/-P8SknevbiR4A4QBpQCu/completed: Error: permission_denied at /user-achievements/-P8SknevbiR4A4QBpQCu/completed: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://loc {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-achievements/-P8SknevbiR4A4QBpQCu/status: Error: permission_denied at /user-achievements/-P8SknevbiR4A4QBpQCu/status: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://localhost {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-achievements/-P8SknevbiR4A4QBpQCu/progress: Error: permission_denied at /user-achievements/-P8SknevbiR4A4QBpQCu/progress: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://local {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-progression/-P8SknevbiR4A4QBpQCu/game-counter-rewards: Error: permission_denied at /user-progression/-P8SknevbiR4A4QBpQCu/game-counter-rewards: Client doesn't have permission to access the desired data.\n    at errorForSe {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-quests/-P8SknevbiR4A4QBpQCu/daily/current/generated_at: Error: permission_denied at /user-quests/-P8SknevbiR4A4QBpQCu/daily/current/generated_at: Client doesn't have permission to access the desired data.\n    at errorFor {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/cosmetic-chests: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/cosmetic-chests: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-faction-progression/-P8SknevbiR4A4QBpQCu/3/stats: Error: permission_denied at /user-faction-progression/-P8SknevbiR4A4QBpQCu/3/stats: Client doesn't have permission to access the desired data.\n    at errorForServerCode ( {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-progression/-P8SknevbiR4A4QBpQCu/game-counter: Error: permission_denied at /user-progression/-P8SknevbiR4A4QBpQCu/game-counter: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http:/ {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/wallet: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/wallet: Client doesn't have permission to access the desired data.\n    at errorForServerCode (http://localhost:3098/ {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-faction-progression/-P8SknevbiR4A4QBpQCu/5/stats: Error: permission_denied at /user-faction-progression/-P8SknevbiR4A4QBpQCu/5/stats: Client doesn't have permission to access the desired data.\n    at errorForServerCode ( {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-quests/-P8SknevbiR4A4QBpQCu/daily/current/quests: Error: permission_denied at /user-quests/-P8SknevbiR4A4QBpQCu/daily/current/quests: Client doesn't have permission to access the desired data.\n    at errorForServerCode ( {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/gauntlet-tickets: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/gauntlet-tickets: Client doesn't have permission to access the desired data.\n    at errorForServerCode (ht {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-inventory/-P8SknevbiR4A4QBpQCu/spirit-orb-total: Error: permission_denied at /user-inventory/-P8SknevbiR4A4QBpQCu/spirit-orb-total: Client doesn't have permission to access the desired data.\n    at errorForServerCode (ht {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}",
+          "CONSOLE [after Registration: \"did a friend refer you?\" reveals the referral field] Firebase read cancelled for https://duelyst-ci-default-rtdb.firebaseio.com/user-faction-progression/-P8SknevbiR4A4QBpQCu/6/stats: Error: permission_denied at /user-faction-progression/-P8SknevbiR4A4QBpQCu/6/stats: Client doesn't have permission to access the desired data.\n    at errorForServerCode ( {\"url\":\"http://localhost:3098/duelyst.js\",\"line\":377010,\"column\":11,\"lineNumber\":377010,\"columnNumber\":11}"
+        ]
+      }
+    }
+  ]
+}

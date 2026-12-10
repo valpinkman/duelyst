@@ -1,0 +1,26 @@
+{
+  "threshold": 0.1,
+  "maxDiff": 0.5,
+  "maxDiffDom": 0.05,
+  "rows": [
+    {
+      "name": "41-RegistrationShell-invalid.dom",
+      "percent": 1.1485460069444444,
+      "changed": 10585,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": true
+    },
+    {
+      "name": "41-RegistrationShell-invalid",
+      "percent": 1.1280381944444446,
+      "changed": 10396,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.5,
+      "fail": true
+    }
+  ],
+  "failures": 2
+}

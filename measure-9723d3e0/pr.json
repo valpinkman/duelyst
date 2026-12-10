@@ -1,0 +1,62 @@
+{
+ "label": "pr",
+ "bm": {
+  "popover": {
+   "x": 202.5,
+   "y": 202,
+   "w": 215,
+   "h": 84,
+   "right": 417.5,
+   "midY": 244
+  },
+  "arrow": {
+   "x": 409.4,
+   "y": 236.5,
+   "w": 7,
+   "h": 14,
+   "right": 416.4,
+   "midY": 243.5
+  },
+  "random": {
+   "x": 420,
+   "y": 189,
+   "w": 200,
+   "h": 110,
+   "right": 620,
+   "midY": 244
+  },
+  "popoverClass": "tooltip change-battlemap-popover left in",
+  "popoverParent": "DUELYST-CHANGE-BATTLE-MAP."
+ },
+ "reg": {
+  "tooltip": {
+   "x": 817.5,
+   "y": 349,
+   "w": 165,
+   "h": 38.6,
+   "right": 982.5,
+   "midY": 368.3
+  },
+  "tooltipCount": 1,
+  "password": {
+   "x": 465,
+   "y": 348.5,
+   "w": 350,
+   "h": 40,
+   "right": 815,
+   "midY": 368.5
+  },
+  "confirm": {
+   "x": 465,
+   "y": 398.5,
+   "w": 350,
+   "h": 40,
+   "right": 815,
+   "midY": 418.5
+  },
+  "tooltipPrevSibling": "INPUT.form-control password",
+  "tooltipParent": "DIV.form-group has-error",
+  "tooltipStyle": "top: 29.5px; left: 350px; display: block;"
+ },
+ "pageErrors": []
+}

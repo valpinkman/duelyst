@@ -1,0 +1,170 @@
+{
+  "threshold": 0.1,
+  "maxDiff": 0.5,
+  "maxDiffDom": 0.05,
+  "rows": [
+    {
+      "name": "02-MainMenuItemView.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "02-MainMenuItemView",
+      "percent": 0.06857638888888888,
+      "changed": 632,
+      "sizeChanged": false,
+      "noise": 0.0749782986111111,
+      "limit": 0.5,
+      "fail": false
+    },
+    {
+      "name": "17-ChangePortraitShell.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "17-ChangePortraitShell",
+      "percent": 0.017578125,
+      "changed": 162,
+      "sizeChanged": false,
+      "noise": 0.019639756944444444,
+      "limit": 0.5,
+      "fail": false
+    },
+    {
+      "name": "18-ChangeUsernameShell.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "18-ChangeUsernameShell",
+      "percent": 0.09244791666666667,
+      "changed": 852,
+      "sizeChanged": false,
+      "noise": 0.10611979166666667,
+      "limit": 0.5,
+      "fail": false
+    },
+    {
+      "name": "19-ChangeUsernameShell-invalid.dom",
+      "percent": 0.12163628472222222,
+      "changed": 1121,
+      "sizeChanged": false,
+      "noise": 0.08604600694444443,
+      "limit": 0.17209201388888887,
+      "fail": false
+    },
+    {
+      "name": "19-ChangeUsernameShell-invalid",
+      "percent": 0.7661675347222222,
+      "changed": 7061,
+      "sizeChanged": false,
+      "noise": 0.8236762152777778,
+      "limit": 1.6473524305555556,
+      "fail": false
+    },
+    {
+      "name": "20-RedeemGiftCodeShell.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "20-RedeemGiftCodeShell",
+      "percent": 0.12608506944444445,
+      "changed": 1162,
+      "sizeChanged": false,
+      "noise": 0.00010850694444444444,
+      "limit": 0.5,
+      "fail": false
+    },
+    {
+      "name": "21-RedeemGiftCodeShell-invalid.dom",
+      "percent": 0.0636935763888889,
+      "changed": 587,
+      "sizeChanged": false,
+      "noise": 0.07280815972222222,
+      "limit": 0.14561631944444445,
+      "fail": false
+    },
+    {
+      "name": "21-RedeemGiftCodeShell-invalid",
+      "percent": 0.087890625,
+      "changed": 810,
+      "sizeChanged": false,
+      "noise": 0.1310763888888889,
+      "limit": 0.5,
+      "fail": false
+    },
+    {
+      "name": "22-AccountInventoryResetShell.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "22-AccountInventoryResetShell",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0.04069010416666667,
+      "limit": 0.5,
+      "fail": false
+    },
+    {
+      "name": "23-AccountInventoryResetShell-invalid.dom",
+      "percent": 0.06195746527777778,
+      "changed": 571,
+      "sizeChanged": false,
+      "noise": 0.06043836805555556,
+      "limit": 0.12087673611111112,
+      "fail": false
+    },
+    {
+      "name": "23-AccountInventoryResetShell-invalid",
+      "percent": 0.0595703125,
+      "changed": 549,
+      "sizeChanged": false,
+      "noise": 0.2523871527777778,
+      "limit": 0.5047743055555556,
+      "fail": false
+    },
+    {
+      "name": "24-ChangeBattleMapShell.dom",
+      "percent": 0.9530164930555555,
+      "changed": 8783,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": true
+    },
+    {
+      "name": "24-ChangeBattleMapShell",
+      "percent": 1.1778428819444444,
+      "changed": 10855,
+      "sizeChanged": false,
+      "noise": 0.6463758680555556,
+      "limit": 1.2927517361111112,
+      "fail": false
+    }
+  ],
+  "failures": 1
+}

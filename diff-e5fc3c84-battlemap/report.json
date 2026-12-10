@@ -1,0 +1,44 @@
+{
+  "threshold": 0.1,
+  "maxDiff": 0.5,
+  "maxDiffDom": 0.05,
+  "rows": [
+    {
+      "name": "02-MainMenuItemView.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0.1420355902777778,
+      "limit": 0.2840711805555556,
+      "fail": false
+    },
+    {
+      "name": "02-MainMenuItemView",
+      "percent": 1.2136501736111112,
+      "changed": 11185,
+      "sizeChanged": false,
+      "noise": 1.3414713541666667,
+      "limit": 2.6829427083333335,
+      "fail": false
+    },
+    {
+      "name": "24-ChangeBattleMapShell.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "24-ChangeBattleMapShell",
+      "percent": 0.02289496527777778,
+      "changed": 211,
+      "sizeChanged": false,
+      "noise": 0.02289496527777778,
+      "limit": 0.5,
+      "fail": false
+    }
+  ],
+  "failures": 0
+}
