@@ -1,0 +1,2 @@
+  ✓  1 [chromium] › test/e2e/screen-tour.spec.mjs:103:3 › screen tour › visits every screen in one logged-in session (1.9m)
+  1 passed (2.0m)

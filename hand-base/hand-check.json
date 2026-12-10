@@ -1,0 +1,792 @@
+{
+  "setupErrors": [],
+  "a_mulligan": {
+    "dialog": {
+      "display": "flex",
+      "visibility": "visible",
+      "opacity": "1",
+      "effOpacity": 1,
+      "box": [
+        346,
+        0,
+        589,
+        720
+      ],
+      "cls": "modal duelyst-modal",
+      "text": "Choose Starting Hand Click to replace up to 2 cards. Confirm Opponent connecting Opponent connected",
+      "style": null
+    },
+    "confirm": {
+      "display": "inline-block",
+      "visibility": "visible",
+      "opacity": "1",
+      "effOpacity": 1,
+      "box": [
+        553,
+        602,
+        174,
+        58
+      ],
+      "cls": "btn btn-clean btn-clean-confirm confirm",
+      "text": "Confirm",
+      "style": null
+    },
+    "previews": [
+      {
+        "box": [
+          70,
+          70,
+          600,
+          80
+        ],
+        "display": "block",
+        "effOpacity": 1,
+        "text": "You",
+        "img": "resources/profile_icons/tree.jpg",
+        "html": "<div class=\"app-game-player-profile-preview\"><div class=\"profile-summary \"> <img class=\"portrait\" src=\"resources/profile_icons/tree.jpg\"> <div class=\"user-details\"> <div class=\"username\">You</div> </div> </div> <ul class=\"ribbons\"> <!-- ribbon item views go here --> </ul> </div>"
+      }
+    ],
+    "slots": [
+      {
+        "x": 360,
+        "y": 360,
+        "card": "Bloodshard Golem",
+        "idx": 0,
+        "selected": false
+      },
+      {
+        "x": 500,
+        "y": 360,
+        "card": "Facestriker",
+        "idx": 1,
+        "selected": false
+      },
+      {
+        "x": 640,
+        "y": 360,
+        "card": "Lysian Brawler",
+        "idx": 2,
+        "selected": false
+      },
+      {
+        "x": 780,
+        "y": 360,
+        "card": "Sunstone Bracers",
+        "idx": 3,
+        "selected": false
+      },
+      {
+        "x": 920,
+        "y": 360,
+        "card": "Lysian Brawler",
+        "idx": 4,
+        "selected": false
+      },
+      {
+        "x": 0,
+        "y": 720,
+        "card": null,
+        "idx": null,
+        "selected": false
+      }
+    ],
+    "view": "child"
+  },
+  "f_inspect_during_mulligan": {
+    "ok": true,
+    "hovered": {
+      "x": 500,
+      "y": 360,
+      "card": "Facestriker",
+      "idx": 1,
+      "selected": false
+    },
+    "before": [
+      1
+    ],
+    "during": [
+      0
+    ],
+    "after": [
+      1
+    ],
+    "samples": [
+      [
+        [
+          0.83,
+          "block"
+        ]
+      ],
+      [
+        [
+          0,
+          "block"
+        ]
+      ],
+      [
+        [
+          0,
+          "block"
+        ]
+      ],
+      [
+        [
+          0,
+          "block"
+        ]
+      ],
+      [
+        [
+          0,
+          "block"
+        ]
+      ],
+      [
+        [
+          0,
+          "block"
+        ]
+      ]
+    ],
+    "back": [
+      [
+        [
+          0,
+          "block"
+        ]
+      ],
+      [
+        [
+          0,
+          "block"
+        ]
+      ],
+      [
+        [
+          1,
+          "block"
+        ]
+      ],
+      [
+        [
+          1,
+          "block"
+        ]
+      ],
+      [
+        [
+          1,
+          "block"
+        ]
+      ],
+      [
+        [
+          1,
+          "block"
+        ]
+      ],
+      [
+        [
+          1,
+          "block"
+        ]
+      ],
+      [
+        [
+          1,
+          "block"
+        ]
+      ]
+    ]
+  },
+  "a_replace_and_confirm": {
+    "ok": true,
+    "mulligan": [
+      0
+    ],
+    "handBefore": [
+      "Bloodshard Golem",
+      "Facestriker",
+      "Lysian Brawler",
+      "Sunstone Bracers",
+      "Lysian Brawler",
+      null
+    ],
+    "handAfter": [
+      "Lysian Brawler",
+      "Facestriker",
+      "Lysian Brawler",
+      "Sunstone Bracers",
+      "Lysian Brawler",
+      null
+    ],
+    "fade": [
+      [
+        1,
+        1,
+        "flex"
+      ],
+      [
+        104,
+        0.84,
+        "flex"
+      ],
+      [
+        722,
+        "gone",
+        null
+      ],
+      [
+        825,
+        "gone",
+        null
+      ],
+      [
+        928,
+        "gone",
+        null
+      ],
+      [
+        1031,
+        "gone",
+        null
+      ],
+      [
+        1132,
+        "gone",
+        null
+      ],
+      [
+        1235,
+        "gone",
+        null
+      ],
+      [
+        1338,
+        "gone",
+        null
+      ],
+      [
+        1442,
+        "gone",
+        null
+      ],
+      [
+        1545,
+        "gone",
+        null
+      ],
+      [
+        1648,
+        "gone",
+        null
+      ]
+    ],
+    "dialogAfter": null,
+    "previewsAfter": []
+  },
+  "c_ai_glhf": {
+    "ok": true,
+    "text": "GLHF"
+  },
+  "b_active_game": {
+    "ok": true,
+    "parts": {
+      "#app-game": {
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "effOpacity": 1,
+        "box": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "cls": "",
+        "text": "You Hand 5 / 6 Deck 22 / 40 2 / 2 25 Default Faction Other Hello GLHF Well Played Oops Argeon Highmayne Hand 1 / 6 Deck 13 / 40 3 / 3 25 GLHF Mute End Turn",
+        "style": null
+      },
+      "#app-game-content": {
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "effOpacity": 1,
+        "box": [
+          0,
+          0,
+          1280,
+          0
+        ],
+        "cls": "",
+        "text": "You Hand 5 / 6 Deck 22 / 40 2 / 2 25 Default Faction Other Hello GLHF Well Played Oops Argeon Highmayne Hand 1 / 6 Deck 13 / 40 3 / 3 25 GLHF Mute End Turn",
+        "style": null
+      },
+      "#app-game-topbar": {
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "effOpacity": 1,
+        "box": [
+          0,
+          0,
+          1280,
+          194
+        ],
+        "cls": "",
+        "text": "",
+        "style": null
+      },
+      "#app-game-bottombar": {
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "effOpacity": 1,
+        "box": [
+          0,
+          526,
+          1280,
+          194
+        ],
+        "cls": "",
+        "text": "End Turn",
+        "style": null
+      },
+      ".submit-turn": {
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "effOpacity": 1,
+        "box": [
+          1008,
+          576,
+          255,
+          102
+        ],
+        "cls": "submit-turn my-turn",
+        "text": "End Turn",
+        "style": "transform: translate(100.8rem, -2.75rem);"
+      },
+      ".player.my-player": {
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "effOpacity": 1,
+        "box": [
+          13,
+          1,
+          1280,
+          720
+        ],
+        "cls": "player my-player current-player",
+        "text": "You Hand 5 / 6 Deck 22 / 40 2 / 2 25 Default Faction Other Hello GLHF Well Played Oops",
+        "style": "transform: translate(1.25rem, 0.05rem);"
+      },
+      ".player.opponent-player": {
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "effOpacity": 1,
+        "box": [
+          -12,
+          1,
+          1280,
+          720
+        ],
+        "cls": "player opponent-player",
+        "text": "Argeon Highmayne Hand 1 / 6 Deck 13 / 40 3 / 3 25 GLHF Mute",
+        "style": "transform: translate(-1.25rem, 0.05rem);"
+      },
+      ".timer-container": {
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "0",
+        "effOpacity": 0,
+        "box": [
+          178,
+          558,
+          840,
+          16
+        ],
+        "cls": "timer-container",
+        "text": "",
+        "style": "transform: translate(17.8rem, -14.65rem); width: 84rem;"
+      },
+      "#app-game-choose-hand": null,
+      "#app-game-starting-hand": null
+    },
+    "myTurn": {
+      "cls": "submit-turn my-turn",
+      "text": "End Turn"
+    },
+    "hover": {
+      "cls": "submit-turn my-turn",
+      "text": "End Turn"
+    },
+    "hoverErrors": [],
+    "enemy": {
+      "cls": "submit-turn enemy-turn",
+      "text": "Enemy Turn"
+    },
+    "back": {
+      "cls": "submit-turn my-turn",
+      "text": "End Turn"
+    }
+  },
+  "d_followup": {
+    "ok": true,
+    "content0": 1,
+    "prompt": {
+      "display": "flex",
+      "visibility": "visible",
+      "opacity": "1",
+      "effOpacity": 1,
+      "box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "cls": "modal duelyst-modal",
+      "text": "Choose a Target Click a highlighted space to complete CANCEL SKIP",
+      "style": null
+    },
+    "content": [
+      0,
+      "block"
+    ],
+    "utility": "0/block",
+    "prompt2": null,
+    "content2": [
+      1,
+      "block"
+    ],
+    "utility2": "1/block"
+  },
+  "e_turn_timer": {
+    "ok": true,
+    "on": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "effOpacity": 1,
+      "box": [
+        178,
+        558,
+        840,
+        16
+      ],
+      "cls": "timer-container active",
+      "text": "",
+      "style": "transform: translate(17.8rem, -14.65rem); width: 84rem;"
+    },
+    "bar": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "effOpacity": 1,
+      "box": [
+        443,
+        564,
+        561,
+        5
+      ],
+      "cls": "timer-bar",
+      "text": "",
+      "style": "transform: translateX(100%) scaleX(-0.35);"
+    },
+    "off": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "0",
+      "effOpacity": 0,
+      "box": [
+        178,
+        558,
+        840,
+        16
+      ],
+      "cls": "timer-container",
+      "text": "",
+      "style": "transform: translate(17.8rem, -14.65rem); width: 84rem;"
+    }
+  },
+  "g_resize": {
+    "ok": true,
+    "rows": [
+      {
+        "vp": {
+          "width": 1280,
+          "height": 720
+        },
+        "lastSlot": {
+          "x": 935,
+          "y": 644,
+          "card": "Windblade Adept",
+          "idx": 5,
+          "selected": false
+        },
+        "endTurn": [
+          1008,
+          576,
+          255,
+          102
+        ],
+        "endTurnStyle": "transform: translate(100.8rem, -2.75rem);",
+        "bottombarStyle": null,
+        "timer": [
+          178,
+          558,
+          840,
+          16
+        ],
+        "gapEndTurnToLastSlot": 73,
+        "endTurnMidYMinusSlotY": -17
+      },
+      {
+        "vp": {
+          "width": 1600,
+          "height": 900
+        },
+        "lastSlot": {
+          "x": 1125,
+          "y": 797,
+          "card": "Windblade Adept",
+          "idx": 5,
+          "selected": false
+        },
+        "endTurn": [
+          1208,
+          729,
+          255,
+          102
+        ],
+        "endTurnStyle": "transform: translate(120.8rem, -5.45rem);",
+        "bottombarStyle": null,
+        "timer": [
+          298,
+          711,
+          920,
+          16
+        ],
+        "gapEndTurnToLastSlot": 83,
+        "endTurnMidYMinusSlotY": -17
+      }
+    ]
+  },
+  "h_concede": {
+    "ok": true,
+    "snag": true,
+    "via": "ui",
+    "timeline": [
+      {
+        "s": 0,
+        "view": "child",
+        "appGame": true,
+        "bottombar": true
+      },
+      {
+        "s": 1.5,
+        "view": "child",
+        "appGame": true,
+        "bottombar": true
+      },
+      {
+        "s": 3,
+        "view": "child",
+        "appGame": true,
+        "bottombar": false
+      },
+      {
+        "s": 4.5,
+        "view": "child",
+        "appGame": true,
+        "bottombar": false
+      },
+      {
+        "s": 6,
+        "view": null,
+        "appGame": true,
+        "bottombar": false
+      },
+      {
+        "s": 7.5,
+        "view": "child",
+        "appGame": false,
+        "bottombar": false
+      },
+      {
+        "s": 9,
+        "view": "child",
+        "appGame": false,
+        "bottombar": false
+      },
+      {
+        "s": 10.5,
+        "view": "child",
+        "appGame": false,
+        "bottombar": false
+      },
+      {
+        "s": 12,
+        "view": "child",
+        "appGame": false,
+        "bottombar": false
+      },
+      {
+        "s": 13.5,
+        "view": "child",
+        "appGame": false,
+        "bottombar": false
+      }
+    ],
+    "reachedMenu": true,
+    "leftovers": {
+      "appGame": false,
+      "duelystGame": false,
+      "timer": false,
+      "followup": false,
+      "previews": 0,
+      "tooltips": 0
+    },
+    "view": "child"
+  },
+  "mainConsoleErrors": [],
+  "i_tutorial_lesson1": {
+    "ok": true,
+    "intro": {
+      "display": "block",
+      "visibility": "visible",
+      "opacity": "1",
+      "effOpacity": 1,
+      "box": [
+        0,
+        0,
+        1280,
+        720
+      ],
+      "cls": "",
+      "text": "Knowledge is Power 2 Minutes Summon your Minions and defeat the enemy General. Start!",
+      "style": null
+    },
+    "introText": "KNOWLEDGE IS POWER 2 Minutes Summon your Minions and defeat the enemy General. START!",
+    "instr": [
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": null,
+        "bottombar": false,
+        "overlay": ""
+      },
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": "This is your [General]!",
+        "bottombar": true,
+        "overlay": ""
+      },
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": "This is your [General]!",
+        "bottombar": true,
+        "overlay": ""
+      },
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": "This is your [General]!",
+        "bottombar": true,
+        "overlay": ""
+      },
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": "This is your [General]!",
+        "bottombar": true,
+        "overlay": ""
+      },
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": "This is your [General]!",
+        "bottombar": true,
+        "overlay": ""
+      },
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": "This is your [General]!",
+        "bottombar": true,
+        "overlay": ""
+      },
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": "This is your [General]!",
+        "bottombar": true,
+        "overlay": ""
+      },
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": "This is your [General]!",
+        "bottombar": true,
+        "overlay": ""
+      },
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": "This is your [General]!",
+        "bottombar": true,
+        "overlay": ""
+      },
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": "This is your [General]!",
+        "bottombar": true,
+        "overlay": ""
+      },
+      {
+        "status": "active",
+        "view": "child",
+        "instruction": "This is your [General]!",
+        "bottombar": true,
+        "overlay": ""
+      }
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ]
+  },
+  "i_tutorial_quit": {
+    "ok": true,
+    "via": "ui",
+    "view": "child",
+    "over": false
+  },
+  "i_tutorial_lesson4_mulligan": {
+    "ok": true,
+    "type": "LessonFour",
+    "hidden": [
+      0,
+      "opacity: 0; pointer-events: none;"
+    ],
+    "shown": [
+      1,
+      ""
+    ],
+    "hiddenAgain": [
+      0,
+      "opacity: 0; pointer-events: none;"
+    ],
+    "mulligan": [
+      4
+    ],
+    "status": "active"
+  },
+  "tutorialConsoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+}
