@@ -341,6 +341,18 @@ export const SCREENS = [
     landmark: '.shop-layout',
   },
   {
+    name: 'ShopSpiritOrbsCollectionShell',
+    kind: 'Shell',
+    file: `${UI}/shells/shop_spirit_orbs_collection_shell.ts`,
+    status: 'toured',
+    // the shop's default category, in its product region (#105)
+    landmark: '.shop-layout .shop-spirit-orbs-container',
+    landmarkDeclares: '.shop-spirit-orbs-container',
+    // only <duelyst-spirit-orbs> renders the card-set tabs
+    visible: 'duelyst-spirit-orbs .sub-category-menu',
+    visibleDeclaredIn: `${UI}/components/shop/spirit-orbs.ts`,
+  },
+  {
     name: 'WatchShell',
     kind: 'Shell',
     file: `${UI}/shells/watch_shell.ts`,
@@ -360,13 +372,15 @@ export const SCREENS = [
     visibleDeclaredIn: `${UI}/templates/layouts/booster_pack_collection.hbs`,
   },
   {
-    name: 'ShopSpiritOrbsModalView',
-    file: `${UI}/views2/shop/shop_spirit_orbs_modal.ts`,
+    name: 'ShopSpiritOrbsModalShell',
+    kind: 'Shell',
+    file: `${UI}/shells/shop_spirit_orbs_modal_shell.ts`,
     status: 'toured',
     landmark: '.shop-spirit-orbs-modal',
-    // shop.scss sizes only the dialog, so the root has no box of its own
-    visible: '.modal-dialog',
-    visibleDeclaredIn: `${UI}/views2/shop/templates/shop_spirit_orbs_modal.hbs`,
+    // shop.scss sizes only the dialog, so the root has no box of its own;
+    // only <duelyst-spirit-orbs-modal> renders it (#105)
+    visible: 'duelyst-spirit-orbs-modal .modal-dialog',
+    visibleDeclaredIn: `${UI}/components/shop/spirit-orbs-modal.ts`,
   },
 
   // --- in game -------------------------------------------------------------

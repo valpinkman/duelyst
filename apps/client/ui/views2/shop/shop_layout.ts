@@ -27,7 +27,7 @@ var RedeemGiftCodeShell = require('../../shells/redeem_gift_code_shell');
 var Session = require('../../../session2');
 
 var ShopProductCollectionView = require('./shop_product_collection_view');
-var ShopSpiritOrbsCollectionView = require('./shop_spirit_orbs_collection_view');
+var ShopSpiritOrbsCollectionShell = require('../../shells/shop_spirit_orbs_collection_shell');
 var ShopSpecialsView = require('./shop_specials_view');
 var Template = require('./templates/shop_layout.hbs');
 
@@ -274,7 +274,7 @@ var ShopLayout = Backbone.Marionette.LayoutView.extend({
         });
         break;
       default:
-        productCollectionView = new ShopSpiritOrbsCollectionView({ model: new Backbone.Model() });
+        productCollectionView = new ShopSpiritOrbsCollectionShell({ model: new Backbone.Model() });
         break;
     }
 
