@@ -154,9 +154,14 @@ export class ChangeBattleMap extends FormPrompt {
 
   /**
    * Place the popover where Bootstrap's tooltip('show') did with placement
-   * `left` and the shell's root as its container: vertically centred on the
-   * first button, its border box ending at the button's left edge (plus its
-   * own top/left margins), in its offset parent's coordinates, unrounded.
+   * `left` and the shell's root as its container. Bootstrap computed the
+   * target box from the first button (vertically centred, ending at its left
+   * edge, plus the popover's own margins), then moved the popover there with
+   * jQuery's offset setter AFTER adding `in`: the setter measures the popover
+   * as it is drawn, and `in` starts its slide-in animation at
+   * translateX(-5rem), so the popover always came to rest 5rem right of the
+   * target, over the first button (#91, kept on purpose). Measuring this
+   * element's box the same way reproduces that. Unrounded, like the forms.
    */
   protected updated() {
     super.updated();
@@ -166,12 +171,14 @@ export class ChangeBattleMap extends FormPrompt {
     tip.style.top = '0px';
     tip.style.left = '0px';
     tip.style.display = 'block';
-    const parent = tip.offsetParent as HTMLElement | null;
-    if (parent == null) return;
+    if (tip.offsetParent == null) return;
+    const style = getComputedStyle(tip);
+    const marginTop = parseInt(style.marginTop, 10) || 0;
+    const marginLeft = parseInt(style.marginLeft, 10) || 0;
     const field = anchor.getBoundingClientRect();
-    const box = parent.getBoundingClientRect();
-    const top = field.top - box.top - parent.clientTop + field.height / 2 - tip.offsetHeight / 2;
-    const left = field.left - box.left - parent.clientLeft - tip.offsetWidth;
+    const drawn = tip.getBoundingClientRect();
+    const top = field.top + field.height / 2 - tip.offsetHeight / 2 + marginTop - drawn.top;
+    const left = field.left - tip.offsetWidth + marginLeft - drawn.left;
     tip.style.top = `${top}px`;
     tip.style.left = `${left}px`;
   }

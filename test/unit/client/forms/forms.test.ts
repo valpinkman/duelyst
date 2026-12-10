@@ -436,6 +436,49 @@ describe('form-prompt kit (#91)', () => {
       expect(submit).toHaveBeenCalledWith({ cosmeticId: null });
       expect(el.querySelector('.change-battlemap-popover')).toBeNull();
     });
+
+    it('battle map: the popover lands where jQuery put it, 5rem right of its target because of the slide-in', async () => {
+      // happy-dom does no layout: give the first button and the popover the
+      // boxes a browser would, with the popover drawn at translateX(-50px)
+      // (its animation's first frame) while it sits at left 0.
+      vi.useFakeTimers();
+      const rect = (left: number, top: number, width: number, height: number) =>
+        ({ left, top, width, height, right: left + width, bottom: top + height }) as DOMRect;
+      const proto = HTMLElement.prototype;
+      const fakes: Record<string, unknown> = {
+        offsetParent: document.body,
+        offsetWidth: 215,
+        offsetHeight: 60,
+      };
+      const saved = Object.keys(fakes).map(
+        (key) => [key, Object.getOwnPropertyDescriptor(proto, key)] as const,
+      );
+      for (const [key, value] of Object.entries(fakes)) {
+        Object.defineProperty(proto, key, { configurable: true, get: () => value });
+      }
+      const spies = [
+        vi.spyOn(proto, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+          if (this.matches('[data-popover]')) return rect(100 - 50, 40, 215, 60);
+          return rect(500, 300, 120, 100);
+        }),
+      ];
+      try {
+        const el = await mount(battleMap.TAG, { cosmetics: COSMETICS });
+        vi.advanceTimersByTime(battleMap.POPOVER_DELAY);
+        await el.updateComplete;
+        const pop = el.querySelector('[data-popover]') as HTMLElement;
+        // target: left 500 - 215 = 285, top 300 + 50 - 30 = 320; jQuery moves
+        // the drawn box (50, 40) there: css left 235, top 280
+        expect(pop.style.left).toBe('235px');
+        expect(pop.style.top).toBe('280px');
+      } finally {
+        for (const s of spies) s.mockRestore();
+        for (const [key, descriptor] of saved) {
+          if (descriptor) Object.defineProperty(proto, key, descriptor);
+          else delete (proto as any)[key];
+        }
+      }
+    });
   });
 
   it('leaves no timer behind when removed mid-way', async () => {
