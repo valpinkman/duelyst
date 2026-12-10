@@ -1,0 +1,291 @@
+{
+  "user": "hand92mxgvscz0",
+  "results": [
+    {
+      "group": "real flow",
+      "item": "tutorial skip confirm opens (ConfirmDialogShell) and Cancel closes it",
+      "ok": true,
+      "details": {
+        "text": "Are you sure you want to skip? You will NOT be able to attempt tutorial lessons again. CANCEL OK"
+      }
+    },
+    {
+      "group": "real flow",
+      "item": "tutorial skip confirm OK proceeds to the main menu",
+      "ok": true,
+      "details": {
+        "user": "hand92mxgvscz0"
+      }
+    },
+    {
+      "group": "Error dialog",
+      "item": "default title \"We hit a snag!\"",
+      "ok": true,
+      "details": {
+        "title": "We hit a snag!"
+      }
+    },
+    {
+      "group": "Error dialog",
+      "item": "HTML in message renders as HTML",
+      "ok": true,
+      "details": {
+        "bCount": 1,
+        "iCount": 1,
+        "msgText": "Plain bold part and italic"
+      }
+    },
+    {
+      "group": "Error dialog",
+      "item": "X button: closes and fires cancel",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "cancel"
+        ]
+      }
+    },
+    {
+      "group": "Error dialog",
+      "item": "OK button: closes and fires cancel",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "cancel"
+        ]
+      }
+    },
+    {
+      "group": "Error dialog",
+      "item": "backdrop click: closes and fires cancel",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "cancel"
+        ]
+      }
+    },
+    {
+      "group": "Error dialog",
+      "item": "Escape key: closes and fires cancel",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "cancel"
+        ]
+      }
+    },
+    {
+      "group": "Error dialog",
+      "item": "Enter key: closes and fires cancel",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "cancel"
+        ]
+      }
+    },
+    {
+      "group": "Error dialog",
+      "item": "custom background applied to .dialog-background",
+      "ok": true,
+      "details": {
+        "inline": "background:rgb(120, 0, 0);",
+        "computed": "rgb(120, 0, 0)"
+      }
+    },
+    {
+      "group": "Activity dialog",
+      "item": "default text \"One moment...\"",
+      "ok": true,
+      "details": {
+        "aText": "One moment..."
+      }
+    },
+    {
+      "group": "Activity dialog",
+      "item": "no cancel button by default",
+      "ok": true,
+      "details": {
+        "cancelButtons": 0
+      }
+    },
+    {
+      "group": "Activity dialog",
+      "item": "NavigationManager.destroyDialogView closes it",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "group": "Activity dialog",
+      "item": "allowCancel: cancel button fires cancel and closes",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "cancel"
+        ]
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "title/message escaped as text",
+      "ok": true,
+      "details": {
+        "ct": "<b>T</b> & co",
+        "cm": "<i>m</i> <script>x</script>",
+        "cTags": 0
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "default button labels Cancel / OK",
+      "ok": true,
+      "details": {
+        "labels": [
+          "CANCEL",
+          "OK"
+        ]
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "buttonLabel replaces OK",
+      "ok": true,
+      "details": {
+        "labels": [
+          "Cancel",
+          "Do it"
+        ]
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "Cancel button: fires cancel and closes",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "cancel"
+        ]
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "X button: fires cancel and closes",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "cancel"
+        ]
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "click outside the box: fires cancel and closes",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "cancel"
+        ]
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "Escape key: fires cancel and closes",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "cancel"
+        ]
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "confirm button: fires confirm and closes",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "confirm"
+        ]
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "Enter key: fires confirm and closes",
+      "ok": true,
+      "details": {
+        "open": false,
+        "evts": [
+          "confirm"
+        ]
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "showDialogForConfirmation resolves on confirm",
+      "ok": true,
+      "details": {
+        "result": "resolved"
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "showDialogForConfirmation rejects on cancel",
+      "ok": true,
+      "details": {
+        "result": "rejected"
+      }
+    },
+    {
+      "group": "Confirm dialog",
+      "item": "no confirm dialog left after showDialogForConfirmation",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "group": "real flow",
+      "item": "Settings > Logout opens the confirm dialog",
+      "ok": true,
+      "details": {
+        "title": "Are you sure you want to logout?"
+      }
+    },
+    {
+      "group": "real flow",
+      "item": "Logout confirm: Cancel closes it and keeps the session",
+      "ok": true,
+      "details": {
+        "stillIn": true
+      }
+    },
+    {
+      "group": "real flow",
+      "item": "Logout confirm: OK logs out (login screen back)",
+      "ok": true,
+      "details": {}
+    },
+    {
+      "group": "errors",
+      "item": "0 console errors / page errors",
+      "ok": false,
+      "details": {
+        "consoleErrors": [
+          "undefined"
+        ],
+        "pageErrors": [
+          "[after real flow: tutorial skip confirm opens (ConfirmDialogShell) and Cancel closes it] undefined :: "
+        ]
+      }
+    }
+  ]
+}

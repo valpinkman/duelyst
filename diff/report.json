@@ -1,0 +1,134 @@
+{
+  "threshold": 0.1,
+  "maxDiff": 0.5,
+  "maxDiffDom": 0.05,
+  "rows": [
+    {
+      "name": "02-MainMenuItemView.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "02-MainMenuItemView",
+      "percent": 0.0700954861111111,
+      "changed": 646,
+      "sizeChanged": false,
+      "noise": 2.0797526041666665,
+      "limit": 4.159505208333333,
+      "fail": false
+    },
+    {
+      "name": "10-ErrorDialogShell.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "10-ErrorDialogShell",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.5,
+      "fail": false
+    },
+    {
+      "name": "11-ErrorDialogShell-title-background.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "11-ErrorDialogShell-title-background",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.5,
+      "fail": false
+    },
+    {
+      "name": "12-ActivityDialogShell.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "12-ActivityDialogShell",
+      "percent": 0.4159071180555555,
+      "changed": 3833,
+      "sizeChanged": false,
+      "noise": 0.19694010416666666,
+      "limit": 0.5,
+      "fail": false
+    },
+    {
+      "name": "13-ActivityDialogShell-cancel.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "13-ActivityDialogShell-cancel",
+      "percent": 0.505099826388889,
+      "changed": 4655,
+      "sizeChanged": false,
+      "noise": 0.3198784722222222,
+      "limit": 0.6397569444444444,
+      "fail": false
+    },
+    {
+      "name": "14-ConfirmDialogShell.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "14-ConfirmDialogShell",
+      "percent": 0.3725043402777778,
+      "changed": 3433,
+      "sizeChanged": false,
+      "noise": 0.4455295138888889,
+      "limit": 0.8910590277777778,
+      "fail": false
+    },
+    {
+      "name": "15-ConfirmDialogShell-label.dom",
+      "percent": 0,
+      "changed": 0,
+      "sizeChanged": false,
+      "noise": 0,
+      "limit": 0.05,
+      "fail": false
+    },
+    {
+      "name": "15-ConfirmDialogShell-label",
+      "percent": 0.642361111111111,
+      "changed": 5920,
+      "sizeChanged": false,
+      "noise": 0.5396050347222223,
+      "limit": 1.0792100694444446,
+      "fail": false
+    }
+  ],
+  "failures": 0
+}
