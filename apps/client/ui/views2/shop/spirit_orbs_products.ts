@@ -3,8 +3,8 @@
 /*
  * What the old ShopSpiritOrbsCollectionView read from the shop data and the
  * managers, for the two shells that host <duelyst-spirit-orbs> (issue #105):
- * shells/shop_spirit_orbs_modal_shell.ts and
- * shells/shop_spirit_orbs_collection_shell.ts. Kept out of shells/ because it
+ * shells/shop_spirit_orbs_modal_shell.ts and shells/shop_shell.ts (#107).
+ * Kept out of shells/ because it
  * is not a shell (test/unit/misc/screen_census.js counts that folder).
  */
 

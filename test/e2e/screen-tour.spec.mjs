@@ -332,9 +332,22 @@ test.describe('screen tour', () => {
 
     // --- the other main-menu destinations ---------------------------------
     await visit('CodexShell', () => inApp(page, (seam) => seam.App.showCodex()));
-    await visit('ShopLayout', () => inApp(page, (seam) => seam.App.showShop()));
-    // the shop opens on its spirit orbs category (#105)
-    await visit('ShopSpiritOrbsCollectionShell');
+    await visit('ShopShell', async () => {
+      await inApp(page, (seam) => seam.App.showShop());
+      // every category once, so a console error in any of them fails the
+      // tour, then back to the spirit orbs the shop opens on (#107)
+      for (const category of [
+        'emotes',
+        'profile-icons',
+        'card-backs',
+        'card-skins',
+        'battle-maps',
+        'bundles',
+        'spirit-orbs',
+      ]) {
+        await page.locator(`.shop-layout .shop-menu button[data-value='${category}']`).click();
+      }
+    });
     await visit('WatchShell', () => inApp(page, (seam) => seam.App.showWatch()));
     await visit('BoosterPackCollectionLayout', () =>
       inApp(page, (seam) => seam.App.showBoosterPackUnlock()),

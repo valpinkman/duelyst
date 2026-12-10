@@ -148,6 +148,19 @@ const collectionMode = (mode) => async (page) => {
   );
 };
 
+/**
+ * The shop, freshly shown, on one category clicked in its menu (#107); the
+ * markup is the same on both sides of the port.
+ */
+const shop = (category) => async (page) => {
+  await mainMenu(page);
+  await show('showShop')(page);
+  await page.waitForSelector('.shop-layout .shop-menu');
+  if (!category) return;
+  await page.locator(`.shop-layout .shop-menu button[data-value='${category}']`).click();
+  await page.waitForSelector('.shop-layout .product-list .shop-product-item');
+};
+
 /** Back to browsing: discards the empty new deck the way the app does. */
 const backToBrowsing = (page) =>
   inApp(page, () => window.NavigationManager.getInstance().getContentView()?.startBrowsingMode?.());
@@ -852,7 +865,31 @@ export const SCREENS = [
   { name: 'DeckLayout', go: collectionMode('new-deck'), leave: backToBrowsing },
   { name: 'DeckCardBackSelectView', go: collectionMode('card-back'), leave: backToBrowsing },
   { name: 'CodexLayout', go: show('showCodex') },
-  { name: 'ShopLayout', go: show('showShop') },
+  // the shop opens on its spirit orbs category, the orb hint shown a second later
+  { name: 'ShopShell', go: shop() },
+  // every other category, picked from the menu the way a player does (#107)
+  { name: 'ShopShell-emotes', go: shop('emotes') },
+  { name: 'ShopShell-profile-icons', go: shop('profile-icons') },
+  { name: 'ShopShell-card-backs', go: shop('card-backs') },
+  { name: 'ShopShell-card-skins', go: shop('card-skins') },
+  { name: 'ShopShell-battle-maps', go: shop('battle-maps') },
+  { name: 'ShopShell-bundles', go: shop('bundles') },
+  {
+    name: 'ShopShell-subcategory',
+    go: async (page) => {
+      await shop('emotes')(page);
+      await page.locator('.shop-layout .sub-category-menu li').nth(2).click();
+    },
+  },
+  {
+    name: 'ShopShell-search',
+    go: async (page) => {
+      await shop('profile-icons')(page);
+      await page.locator('.shop-layout .search-input-field').pressSequentially('lyo');
+      // the field filters half a second after the last key
+      await page.waitForTimeout(1_000);
+    },
+  },
   { name: 'WatchShell', go: show('showWatch') },
   { name: 'BoosterPackCollectionLayout', go: show('showBoosterPackUnlock') },
   {

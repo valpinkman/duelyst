@@ -335,22 +335,14 @@ export const SCREENS = [
     visibleDeclaredIn: `${UI}/components/codex/codex.ts`,
   },
   {
-    name: 'ShopLayout',
-    file: `${UI}/views2/shop/shop_layout.ts`,
+    name: 'ShopShell',
+    kind: 'Shell',
+    file: `${UI}/shells/shop_shell.ts`,
     status: 'toured',
     landmark: '.shop-layout',
-  },
-  {
-    name: 'ShopSpiritOrbsCollectionShell',
-    kind: 'Shell',
-    file: `${UI}/shells/shop_spirit_orbs_collection_shell.ts`,
-    status: 'toured',
-    // the shop's default category, in its product region (#105)
-    landmark: '.shop-layout .shop-spirit-orbs-container',
-    landmarkDeclares: '.shop-spirit-orbs-container',
-    // only <duelyst-spirit-orbs> renders the card-set tabs
-    visible: 'duelyst-spirit-orbs .sub-category-menu',
-    visibleDeclaredIn: `${UI}/components/shop/spirit-orbs.ts`,
+    // only <duelyst-shop> renders the category menu (#107)
+    visible: 'duelyst-shop .shop-menu',
+    visibleDeclaredIn: `${UI}/components/shop/shop.ts`,
   },
   {
     name: 'WatchShell',
